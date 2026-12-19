@@ -58,11 +58,19 @@ func _read(lines: Array) -> void:
 		)
 		_check(main.get_node("narrative").get_node("%speaker").text == line.speaker, "Speaker")
 		var blocks: TextureRect = main.get_node("narrative").get_node("%jiaobei")
+		var hand: TextureRect = main.get_node("narrative").get_node("%hand")
 		if line.get("id") == "prologue_intro_dizzy":
-			_check(blocks.modulate.a == 0.0, "Fade starts transparent")
+			_check(main.get_node("narrative/%reveal").modulate.a == 0.0, "Fade starts transparent")
 			_check(blocks.is_visible_in_tree() and blocks.texture != null, "Reveal blocks")
+			_check(
+				hand.is_visible_in_tree() and hand.get_index() < blocks.get_index(),
+				"Hand behind blocks"
+			)
 		elif line.get("id") == "prologue_intro_devotion" or game.phase != PHASE.PROLOGUE:
-			_check(not blocks.visible, "Hide blocks outside reveal")
+			_check(
+				not blocks.is_visible_in_tree() and not hand.is_visible_in_tree(),
+				"Hide hand and blocks outside reveal"
+			)
 		var words: RichTextLabel = main.get_node("narrative").get_node("%words")
 		if words.get_total_character_count() > 0 and words.visible_characters != -1:
 			var index: int = main.get_node("narrative").index
@@ -354,6 +362,7 @@ func _play(route: String, good: bool) -> void:
 	var hand: TextureRect = main.get_node("altar").get_node("%hand")
 	_check(hand.texture != null, "Altar hand")
 	_check_sheet(hand)
+	_check(hand.size == hand.texture.get_size(), "Original hand size")
 	_check_sheet(reveal)
 	for picture in main.get_node("altar/%jiaobei").get_children():
 		_check_sheet(picture)
@@ -362,7 +371,8 @@ func _play(route: String, good: bool) -> void:
 		"Horizontally centered hand"
 	)
 	_check(
-		hand.get_global_rect().end.y == altar_background.get_global_rect().end.y, "Hand at bottom"
+		hand.get_global_rect().end.y - 11 == altar_background.get_global_rect().end.y,
+		"Hand at bottom excluding transparent padding"
 	)
 	_check(main.get_node("altar").get_node("%jiaobei").z_index > hand.z_index, "Blocks above hand")
 	var caption: Control = main.get_node("altar").get_node("%caption")
@@ -384,20 +394,19 @@ func _play(route: String, good: bool) -> void:
 	game.choose_route("invalid")
 	await process_frame
 	await process_frame
-	var table := resting.get_global_rect()
-	for choice in ["good", "bad"]:
-		var button: Rect2 = main.get_node("altar/%" + choice).get_global_rect()
-		_check(button.end.y > table.end.y and not button.intersects(table), "Beside blocks")
-	_check(main.get_node("altar/%message").global_position.y > table.end.y, "Prompt below blocks")
 	var baseline: float = main.get_node("altar/%good").get_global_rect().end.y
 	_check(baseline < main.get_node("altar/%message").global_position.y, "Offerings above prompt")
 	for day in range(1, game.config.total_days + 1):
 		await process_frame
 		await process_frame
-		_check(not hand.is_visible_in_tree() and resting.is_visible_in_tree(), "Table blocks")
+		_check(
+			not hand.is_visible_in_tree() and not blocks.is_visible_in_tree(),
+			"Hide hand and blocks during offering"
+		)
 		var altar := main.get_node("altar")
 		for choice in ["good", "bad"]:
 			var button: Button = altar.get_node("%" + choice)
+			_check(button.is_visible_in_tree(), "Visible offering")
 			_check(button.get_global_rect().end.y == baseline, "Shared offering baseline")
 			if day <= 2 and route == "lust" and good:
 				for i in 3:
@@ -445,7 +454,7 @@ func _play(route: String, good: bool) -> void:
 				)
 		var prompt: Label = altar.get_node("%message")
 		_check(prompt.text == story.ui.offer, "Offering prompt")
-		_check(resting.position.y == altar.offering_y_offset, "Table offset")
+		_check(not altar.get_node("%caption").visible, "Hide altar caption")
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")
 		_check(game.baseline == locked and bar.is_visible_in_tree(), "Locked bias")
 		_check(is_equal_approx(bar.value, locked / 100.0), "Daily bar position")
@@ -494,6 +503,7 @@ func _play(route: String, good: bool) -> void:
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
 		_check(prompt.text.is_empty(), "No result message")
 		for picture in blocks.get_children():
+			_check(picture.size == picture.texture.get_size(), "Original block size")
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
 		_press("altar", "proceed")
 		if day == 1:

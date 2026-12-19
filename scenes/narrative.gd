@@ -20,7 +20,7 @@ var _fade: Tween
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	if _fade:
 		_fade.kill()
-	%jiaobei.visible = false
+	%reveal.visible = false
 	source = phase
 	lines = dialogue
 	index = 0
@@ -45,10 +45,10 @@ func _show_line() -> void:
 	%speaker.text = line.speaker
 	var id: String = line.get("id", "")
 	if id == "prologue_intro_dizzy":
-		%jiaobei.modulate.a = 0.0
-		%jiaobei.show()
+		%reveal.modulate.a = 0.0
+		%reveal.show()
 		_fade = create_tween()
-		_fade.tween_property(%jiaobei, "modulate:a", 1.0, fade_duration)
+		_fade.tween_property(%reveal, "modulate:a", 1.0, fade_duration)
 	_show_words(line.text, id == "prologue_intro_devotion")
 	var background := NarrativeLoader.texture(line.get("background", ""))
 	%background.texture = background if background else _default_background

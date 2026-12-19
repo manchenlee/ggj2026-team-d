@@ -11,7 +11,6 @@ const CHOCOLATE := preload("res://assets/offerings/chocolate.png")
 const POTATO_CHIPS := preload("res://assets/offerings/potato_chips.png")
 
 @export_group("Jiaobei")
-@export var offering_y_offset: float = 44.0
 @export var roll_y_offset: float = 24.0
 @export_range(0.05, 2.0, 0.05) var result_duration: float = 0.4
 
@@ -103,11 +102,11 @@ func _show_jiaobei(game: GameManager) -> void:
 	if not rolling and _result_motion:
 		_result_motion.kill()
 		_result_motion = null
-	%jiaobei.visible = choosing or rolling
-	%caption.visible = not %jiaobei.visible and %objects.get_child_count() == 0
+	%jiaobei.visible = rolling
+	%caption.visible = not choosing and not rolling and %objects.get_child_count() == 0
 	%objects.visible = not rolling
-	%jiaobei_default.visible = choosing or game.result.is_empty()
-	%jiaobei_default.position.y = offering_y_offset if choosing else roll_y_offset
+	%jiaobei_default.visible = rolling and game.result.is_empty()
+	%jiaobei_default.position.y = roll_y_offset
 	%jiaobei_positive.visible = rolling and game.result == "positive"
 	%jiaobei_negative.visible = rolling and game.result == "negative"
 	if was_ready and rolling and not game.result.is_empty():

@@ -5,16 +5,11 @@
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
 [ext_resource type="Script" uid="uid://dkuxuo3302al" path="res://scenes/environment_layer.gd" id="environment"]
-[ext_resource type="Texture2D" uid="uid://byqhtdyx7dvi7" path="res://assets/divination/hand_idle.png" id="hand_idle"]
+[ext_resource type="PackedScene" path="res://scenes/hand.tscn" id="hand"]
 [ext_resource type="Texture2D" uid="uid://bxjvfgtsdllsx" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
 [ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
-
-[sub_resource type="AtlasTexture" id="frame_hand_idle"]
-atlas = ExtResource("hand_idle")
-region = Rect2(0, 0, 824, 666)
-filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_jiaobei_default"]
 atlas = ExtResource("jiaobei_default")
@@ -39,8 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-offering_y_offset = 88.0
-roll_y_offset = 224.0
+roll_y_offset = 180.0
 
 [node name="environment" type="CanvasLayer" parent="." unique_id=1693988330]
 layer = -1
@@ -50,23 +44,8 @@ script = ExtResource("environment")
 unique_name_in_owner = true
 anchors_preset = 15
 
-[node name="hand" type="TextureRect" parent="." unique_id=2018196741]
+[node name="hand" parent="." unique_id=2018196741 instance=ExtResource("hand")]
 unique_name_in_owner = true
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -344.0
-offset_top = -552.0
-offset_right = 344.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-texture = SubResource("frame_hand_idle")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("looping_sheet")
 
 [node name="status" type="Label" parent="." unique_id=606761536]
 unique_name_in_owner = true
@@ -132,10 +111,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -210.0
-offset_right = 170.0
-offset_bottom = 210.0
+offset_left = -282.5
+offset_top = -346.5
+offset_right = 282.5
+offset_bottom = 346.5
 mouse_filter = 2
 
 [node name="jiaobei_default" type="TextureRect" parent="content/display/jiaobei" unique_id=2035165353]
@@ -149,20 +128,21 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("looping_sheet")
 
-[node name="choices" type="Control" parent="content/display/jiaobei/jiaobei_default" unique_id=578540751]
+[node name="choices" type="Control" parent="content/display" unique_id=578540751]
 unique_name_in_owner = true
 z_index = 2
 anchors_preset = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -60.0
-offset_top = 50.0
-offset_right = 60.0
-offset_bottom = 50.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = 348.0
+offset_right = 230.0
+offset_bottom = 348.0
 mouse_filter = 2
 
-[node name="good" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1270901196]
+[node name="good" type="Button" parent="content/display/choices" unique_id=1270901196]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = -360.0
@@ -173,7 +153,7 @@ theme_override_font_sizes/font_size = 34
 tooltip_text = "巧克力"
 text = "白供品"
 
-[node name="bad" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1920766284]
+[node name="bad" type="Button" parent="content/display/choices" unique_id=1920766284]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_left = 1.0
