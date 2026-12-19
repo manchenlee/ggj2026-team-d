@@ -278,6 +278,8 @@ func _play(route: String, good: bool) -> void:
 				await create_timer(altar.hover_duration + 0.05).timeout
 				_check(button.scale == Vector2.ONE, "Hover reset")
 			if day == 1:
+				var item := "巧克力" if choice == "good" else "洋芋片"
+				_check(button.tooltip_text == item, "D1 offering tooltip")
 				var file := "chocolate.png" if choice == "good" else "potato_chips.png"
 				_check(button.icon == load("res://assets/offerings/" + file), "D1 " + choice)
 				_check(button.flat and button.text.is_empty(), "Image offering")
@@ -290,6 +292,7 @@ func _play(route: String, good: bool) -> void:
 					"Native icon"
 				)
 			else:
+				_check(button.tooltip_text.is_empty(), "Clear D1 tooltip")
 				_check(button.size == Vector2(360, 86), "Original offering size")
 				_check(
 					button.icon == null and not button.flat and button.text != "", "Text offering"

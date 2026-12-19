@@ -24,6 +24,8 @@ var _result_motion: Tween
 
 @onready var _good_label: String = %good.text
 @onready var _bad_label: String = %bad.text
+@onready var _good_item: String = %good.tooltip_text
+@onready var _bad_item: String = %bad.tooltip_text
 
 
 func _ready() -> void:
@@ -42,8 +44,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%status.text = ui.day % [game.day, game.config.total_days, ui[game.route]]
 	%probability_bar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION]
 	if game.phase == PHASE.OFFERING:
-		_set_offering(%good, _good_label, CHOCOLATE if game.day == 1 else null)
-		_set_offering(%bad, _bad_label, POTATO_CHIPS if game.day == 1 else null)
+		_set_offering(%good, _good_label, _good_item, CHOCOLATE if game.day == 1 else null)
+		_set_offering(%bad, _bad_label, _bad_item, POTATO_CHIPS if game.day == 1 else null)
 		%probability_bar.show_bias(game.locked_bias, false)
 	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
 		%probability_bar.show_bias(game.preview_bias, true)
@@ -55,12 +57,12 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%message.text = ui.offer if %choices.visible else ""
 
 
-func _set_offering(button: Button, label: String, art: Texture2D) -> void:
+func _set_offering(button: Button, label: String, item: String, art: Texture2D) -> void:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.icon = art
 	button.flat = art != null
 	button.text = "" if art else label
-	button.tooltip_text = label if art else ""
+	button.tooltip_text = item if art else ""
 
 
 func _reset_hover(button: Button) -> void:
