@@ -168,7 +168,7 @@ custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
-text = "良好供品"
+text = "白供品"
 
 [node name="bad" type="Button" parent="content/choices" unique_id=1920766284]
 unique_name_in_owner = true
@@ -176,7 +176,7 @@ custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
-text = "不良供品"
+text = "黑供品"
 
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
 unique_name_in_owner = true
