@@ -6,7 +6,9 @@ const COLUMNS := 16
 
 
 static func install(screen: Control, story: NarrativeLoader) -> void:
-	var content := str([story.ui, story.prologue, story.dreams, story.miracles, story.endings])
+	var content := str(
+		[story.ui, story.prologue, story.day_one, story.dreams, story.miracles, story.endings]
+	)
 	for node in screen.find_children("*", "Control"):
 		if node is Button or node is Label:
 			content += node.text

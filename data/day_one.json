@@ -1,0 +1,481 @@
+{
+  "intro": {
+    "dialogue": [
+      {
+        "id": "day_one_intro_wish",
+        "text": "用僅剩的力氣，吼出內心最渴望的渴求後——",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": "DAY1供品"
+      },
+      {
+        "id": "day_one_intro_request",
+        "text": "「女人，獻上你的供品吧。」",
+        "scene": "神明廳",
+        "speaker": "筊杯",
+        "cue": "[2選1選擇供品]\n\nDAY1\n→一小顆有點融化的巧克力(+白天鵝)\n→一包只剩下碎屑的洋芋片(+黑天鵝)"
+      }
+    ]
+  },
+  "good": {
+    "dialogue": [
+      {
+        "id": "day_one_good_chocolate",
+        "text": "東翻西找，翻出一小顆有點融化的巧克力給祂",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": "(供品的文字想變色)選完之後開始擲筊"
+      },
+      {
+        "id": "day_one_good_question",
+        "text": "「你的願望只值一顆……化掉的巧克力嗎？」",
+        "scene": "神明廳",
+        "speaker": "筊杯",
+        "cue": ""
+      },
+      {
+        "id": "day_one_good_reply",
+        "text": "「這是我手邊僅剩能吃的了......」",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_good_grant",
+        "text": "「女人，如你所願。」",
+        "scene": "神明廳",
+        "speaker": "筊杯",
+        "cue": ""
+      },
+      {
+        "id": "day_one_good_silence",
+        "text": "而後筊杯沒再發出聲音......",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": "  DAY1供品結束"
+      }
+    ]
+  },
+  "bad": {
+    "dialogue": [
+      {
+        "id": "day_one_bad_chips",
+        "text": "東翻西找，翻出一包只剩下碎屑的洋芋片 給祂",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": "(供品的文字想變色)選完之後開始擲筊"
+      },
+      {
+        "id": "day_one_bad_question",
+        "text": "「你的願望只值一包……洋芋片吃剩的碎屑嗎？」",
+        "scene": "神明廳",
+        "speaker": "筊杯",
+        "cue": ""
+      },
+      {
+        "id": "day_one_bad_reply",
+        "text": "「這是我手邊僅剩能吃的了......」",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_bad_grant",
+        "text": "「女人，如你所願。」",
+        "scene": "神明廳",
+        "speaker": "筊杯",
+        "cue": ""
+      },
+      {
+        "id": "day_one_bad_silence",
+        "text": "而後筊杯沒再發出聲音......",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": " DAY1供品結束"
+      }
+    ]
+  },
+  "bedtime": {
+    "dialogue": [
+      {
+        "id": "day_one_bedtime_suspicion",
+        "text": "可疑的筊杯，不僅長出羽毛，還會說話，實在太詭異了。",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": "DAY1回房間"
+      },
+      {
+        "id": "day_one_bedtime_trust",
+        "text": "可事到如今，除了相信，是神明的指引，我好像也沒有選擇了......",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_bedtime_exhaustion",
+        "text": "大概是連思考都過於耗費心神，我連僅存的能量都被榨乾，眼皮失去撐開的力氣，我就這樣空著肚子去找周公下棋。",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_bedtime_hunger",
+        "text": "現在的我，應該連周公我都能把他拆解吃進肚。",
+        "scene": "神明廳",
+        "speaker": "我",
+        "cue": ""
+      }
+    ]
+  },
+  "power": {
+    "dialogue": [
+      {
+        "id": "day_one_power_opening",
+        "text": "……",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_wake",
+        "text": "張開眼睛，我發現自己搖搖晃晃坐在半空中，\n直面著澄清的藍天。",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_crowd",
+        "text": "放眼望去，從神殿外牆到天邊的山稜全擠滿了人，\n他們極力壓抑興奮，可到了我腳下，仍不禁如沸水鼓譟。",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_surprise",
+        "text": "哎呀？",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_voice",
+        "text": "似乎聽見了我的聲音，\n底下陡然歸於寧靜，接著傳來一波波錯落的吆喝──",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_call",
+        "text": "「──教主大人！」",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_chant",
+        "text": "「教主大人！」「教主大人！！」「教主大人！！！」",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_air",
+        "text": "（高處的空氣原來這麼清新啊。）",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_ground",
+        "text": "（遙遠的地面上萬頭攢動，大家一邊歡呼，\n一邊焦急地等我的神諭。）",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_authority",
+        "text": "（這就是，萬人之上的感覺嗎……）",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_wait",
+        "text": "我故意等到最洪亮的嚷聲變得嘶啞，才慢悠悠開口。",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_will",
+        "text": "各位，我帶著神的意旨來了！",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_echo",
+        "text": "我堅定的聲音無比清晰地穿過眾人的喧嘩：",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_journey",
+        "text": "汝等千里跋涉來到這邊，\n要嘛是獲了罪的，要嘛是犯了罪的。",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_sins",
+        "text": "小則不簽聯絡簿，大則在火鍋加芋頭；\n汝等因罪經受的苦難，黑天額全都看在眼裡！",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_witness",
+        "text": "沒錯，祂看到了！\n大愛的祂敢於直視、並接納纏身於汝等的污穢。",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_regret",
+        "text": "所以，別再心懷憾恨！\n獻上虔誠的供奉，讓黑天額包容汝等的罪過吧！",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_creed",
+        "text": "這就是黑天額魔神教的使命！黑天額魔神教──",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_praise",
+        "text": "「偉大！！！」",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_gifts",
+        "text": "歡聲雷動間，信徒爭相向前，匍匐著獻上豪奢的供奉──",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_pottery",
+        "text": "請教主大人收下這份陶紅隱園的地契。",
+        "scene": "戶外",
+        "speaker": "信徒Ａ",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_business",
+        "text": "我國內國外有好幾家天鵝牧場，全都可以轉到教主大人名下！",
+        "scene": "戶外",
+        "speaker": "信徒Ｂ",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_priest",
+        "text": "身前的祭司微笑著攙扶起信徒，命下人將供奉收入倉庫。\n我不經意瞥見那人的臉孔──",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_familiar",
+        "text": "什麼嘛，生著一張令人懷念的臉。\n害我都有點愧疚了呢。",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_memory",
+        "text": "不過……是誰來著？",
+        "scene": "戶外",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_power_closing",
+        "text": "……",
+        "scene": "戶外",
+        "speaker": "",
+        "cue": ""
+      }
+    ]
+  },
+  "lust": {
+    "dialogue": [
+      {
+        "id": "day_one_lust_opening",
+        "text": "……",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": "張開眼睛黑幕淡出"
+      },
+      {
+        "id": "day_one_lust_wake",
+        "text": "張開眼睛，我發現自己坐在一張豪華的大沙發上，四周有好幾位擁有養眼身材的男信徒們。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_grill",
+        "text": "桌上的烤肉還在滋滋作響，酒杯才見底，就有人替我斟滿。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_sleeve",
+        "text": "坐在我旁邊的男人挽起袖子，低頭替我切肉──他的手臂甚至比我的大腿還粗。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_offer",
+        "text": "妳要吃哪一塊？",
+        "scene": "男公關俱樂部",
+        "speaker": "男人Ａ",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_choice",
+        "text": "這、一、塊。",
+        "scene": "男公關俱樂部",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_arm",
+        "text": "我指了指他的手臂。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_joke",
+        "text": "這……教主大人真愛開玩笑，啊哈哈。",
+        "scene": "男公關俱樂部",
+        "speaker": "男人Ａ",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_laughter",
+        "text": "哈哈哈哈哈……！！",
+        "scene": "男公關俱樂部",
+        "speaker": "大家",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_heat",
+        "text": "嗚、感覺身體有點熱……",
+        "scene": "男公關俱樂部",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_drink",
+        "text": "教主大人，您喝多了，先休息吧。",
+        "scene": "男公關俱樂部",
+        "speaker": "男人Ｂ",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_coat",
+        "text": "另一邊的男人將外套披到我肩上，而我也順勢靠著他。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_waiter",
+        "text": "有個服務生來收盤子，順手放下一杯水，推到我不用坐直就能拿到的程度。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_water",
+        "text": "這是開水，請用。",
+        "scene": "男公關俱樂部",
+        "speaker": "服務生",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_thanks",
+        "text": "謝、謝謝……",
+        "scene": "男公關俱樂部",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_glance",
+        "text": "我抬頭看了他一眼。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_familiar",
+        "text": "──總覺得，有點眼熟。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_distraction",
+        "text": "但當我想再看清楚一點時，又被人叫住敬一杯酒。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_gone",
+        "text": "等我轉回去時，服務生已經走了。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_pause",
+        "text": "……",
+        "scene": "男公關俱樂部",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_sip",
+        "text": "我啜飲了一口水，腦中那個模糊的臉始終拼湊不出來正確的外型。",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_memory",
+        "text": "想不起來……他到底是誰？",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_lust_closing",
+        "text": "……",
+        "scene": "男公關俱樂部",
+        "speaker": "",
+        "cue": "閉上眼睛黑幕淡入"
+      }
+    ]
+  }
+}

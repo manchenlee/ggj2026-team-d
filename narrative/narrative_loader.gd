@@ -2,6 +2,7 @@ class_name NarrativeLoader
 extends RefCounted
 
 var prologue: Dictionary
+var day_one: Dictionary
 var dreams: Dictionary
 var miracles: Dictionary
 var endings: Dictionary
@@ -27,6 +28,7 @@ func daily(table: Dictionary, game: GameManager) -> Dictionary:
 func load_all() -> bool:
 	ids.clear()
 	prologue = _read("prologue")
+	day_one = _read("day_one")
 	dreams = _read("dreams")
 	miracles = _read("miracles")
 	endings = _read("endings")
@@ -38,6 +40,24 @@ func load_all() -> bool:
 			return _invalid("ui/" + key)
 	if not _valid_prologue():
 		return _invalid("prologue")
+	return _load_day_one() and _valid_routes()
+
+
+func _load_day_one() -> bool:
+	for key in ["intro", "good", "bad", "bedtime", "power", "lust"]:
+		if not _identified_dialogue(_child(day_one, key)):
+			return _invalid("day_one/" + key)
+	for choice in ["good", "bad"]:
+		if day_one[choice].dialogue.size() != 5:
+			return _invalid("day_one/" + choice)
+	for route in ["power", "lust"]:
+		if not dreams.has(route) or not dreams[route] is Dictionary:
+			return _invalid("dreams/" + route)
+		dreams[route]["1"] = {"positive": day_one[route], "negative": day_one[route]}
+	return true
+
+
+func _valid_routes() -> bool:
 	for route in GameManager.ROUTES:
 		for suffix in ["_good", "_bad"]:
 			if not _dialogue(_child(endings, route + suffix)):
@@ -65,12 +85,18 @@ func _valid_prologue() -> bool:
 		if not _text(routes, route):
 			return _invalid("prologue/routes/" + route)
 	for section in sections:
-		if not _dialogue(section):
+		if not _identified_dialogue(section):
 			return false
-		for line in section.dialogue:
-			if not _text(line, "id") or ids.has(line.id):
-				return _invalid("prologue/" + str(line.get("id")))
-			ids[line.id] = true
+	return true
+
+
+func _identified_dialogue(section: Dictionary) -> bool:
+	if not _dialogue(section):
+		return false
+	for line in section.dialogue:
+		if not _text(line, "id") or ids.has(line.id):
+			return _invalid("dialogue/" + str(line.get("id")))
+		ids[line.id] = true
 	return true
 
 

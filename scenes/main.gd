@@ -47,6 +47,9 @@ func _render() -> void:
 			PHASE.PROLOGUE_CHOICE,
 			PHASE.PROLOGUE_BRANCH,
 			PHASE.ROUTE_SELECTION,
+			PHASE.REQUEST_OFFERING,
+			PHASE.PRESENT_OFFERING,
+			PHASE.OFFERING_REPLY,
 			PHASE.DREAM,
 			PHASE.ENDING
 		]
@@ -65,6 +68,13 @@ func _render() -> void:
 			$narrative.play(story.prologue.dialogue, game.phase)
 		PHASE.PROLOGUE_BRANCH:
 			$narrative.play(story.prologue.branches[game.prologue_action], game.phase)
+		PHASE.REQUEST_OFFERING:
+			$narrative.play(story.day_one.intro.dialogue, game.phase)
+		PHASE.PRESENT_OFFERING:
+			$narrative.play(story.day_one[game.offering].dialogue.slice(0, 1), game.phase)
+		PHASE.OFFERING_REPLY:
+			var reply: Array = story.day_one[game.offering].dialogue.slice(1)
+			$narrative.play(reply + story.day_one.bedtime.dialogue, game.phase)
 		PHASE.DREAM:
 			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase)
 		PHASE.MIRACLE:

@@ -9,8 +9,11 @@ enum Phase {
 	PROLOGUE_CHOICE,
 	PROLOGUE_BRANCH,
 	ROUTE_SELECTION,
+	REQUEST_OFFERING,
 	OFFERING,
+	PRESENT_OFFERING,
 	DIVINATION,
+	OFFERING_REPLY,
 	DREAM,
 	MIRACLE,
 	ENDING
@@ -61,6 +64,12 @@ func finish_dialogue(source: Phase) -> void:
 			_enter(Phase.PROLOGUE_CHOICE)
 		Phase.PROLOGUE_BRANCH:
 			_enter(Phase.ROUTE_SELECTION if prologue_action == "cast" else Phase.TITLE)
+		Phase.REQUEST_OFFERING:
+			_enter(Phase.OFFERING)
+		Phase.PRESENT_OFFERING:
+			_enter(Phase.DIVINATION)
+		Phase.OFFERING_REPLY:
+			_enter(Phase.DREAM)
 		Phase.DREAM:
 			_enter(Phase.MIRACLE)
 		Phase.ENDING:
@@ -76,7 +85,7 @@ func choose_action(value: String) -> void:
 func choose_route(value: String) -> void:
 	if phase == Phase.ROUTE_SELECTION and value in ROUTES:
 		route = value
-		_enter(Phase.OFFERING)
+		_enter(Phase.REQUEST_OFFERING)
 
 
 func hover_preview(choice: String) -> int:
@@ -89,7 +98,7 @@ func offer(value: String) -> void:
 	if phase == Phase.OFFERING and value in ["good", "bad"]:
 		offering = value
 		locked_probability = _shifted_baseline(value, config.offering_probability_offset)
-		_enter(Phase.DIVINATION)
+		_enter(Phase.PRESENT_OFFERING if day == 1 else Phase.DIVINATION)
 
 
 func roll() -> void:
@@ -101,7 +110,7 @@ func roll() -> void:
 
 func enter_dream() -> void:
 	if phase == Phase.DIVINATION and not result.is_empty():
-		_enter(Phase.DREAM)
+		_enter(Phase.OFFERING_REPLY if day == 1 else Phase.DREAM)
 
 
 func finish_miracle() -> void:

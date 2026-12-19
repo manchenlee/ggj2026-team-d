@@ -1,6 +1,6 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON。序章已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。序章及部分第一天劇本已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
 
 ## 更新序章
 
@@ -15,6 +15,16 @@ python3 tools/import_prologue.py ~/Downloads/序章.csv --godot /Applications/Go
 A–E 欄依序為角色、對話、場景、流程演出和無標題的選項欄。工具把台詞和按鈕轉成鍵與 zh_TW 欄，在暫存專案呼叫 LocalizationSync 的下載回呼，再由 Godot 匯入並逐字核對翻譯。只有驗證成功才替換 data/prologue.json。外掛保留在本機 addons，執行遊戲及 CI 不需要重新同步。
 
 試算表沒有 ID 欄，工具以各段的 KEYS 清單配對語意 ID。增刪或調換台詞時須同步調整清單並檢查差異，同段等量調換無法自動偵測。D 欄的擲筊、晚餐、燒對應 cast、eat、burn，E 欄用來核對選項與願望路線。選擇後先進入擲筊段，遇到燒掉它或吃掉它標記才切換匯入段落，空白註記沿用當前段落。scene、cue、options 保留原始資料，演出註記不會自動播放動畫。
+
+## 更新第一天
+
+依序提供「每天的共同事件」、「權慾線_DAY1夢境」、「愛慾線_DAY1夢境」三份 UTF-8 CSV，使用與序章相同的 Godot 和 LocalizationSync。
+
+```sh
+python3 -B tools/import_day_one.py common.csv power.csv lust.csv --godot /Applications/Godot.app/Contents/MacOS/Godot
+```
+
+共同事件只讀到第 17 列，兩張夢境讀取全部台詞。data/day_one.json 的 intro 為共同開場，good 為巧克力，bad 為洋芋片，bedtime 為兩種供品共用的睡前對話，power 和 lust 分別為兩條夢境。空白角色名保留為空字串。scene 與 cue 保存場景及演出註記。增刪或重排台詞時同步檢查 NAMES 語意 ID，匯入失敗會保留舊檔。
 
 ## 劇本
 

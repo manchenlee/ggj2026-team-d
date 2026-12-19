@@ -197,18 +197,23 @@ func _test_sequence(choices: Array, chances: Array, updated: Array) -> void:
 		run.choose_action("cast")
 		run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
 		run.choose_route("lust")
+		run.finish_dialogue(PHASE.REQUEST_OFFERING)
 		for i in choices.size():
 			var before := run.baseline
 			_check(run.hover_preview(choices[i]) == updated[i], "Hover day %d" % run.day)
 			run.offer(choices[i])
 			run.offer("bad" if choices[i] == "good" else "good")
 			_check(run.baseline == before and run.locked_probability == chances[i], "Lock")
+			if i == 0:
+				run.finish_dialogue(PHASE.PRESENT_OFFERING)
 			run.divination.forced_result = forced
 			run.roll()
 			run.roll()
 			_check(run.result == forced and run.history.size() == i + 1, "One result")
 			_check(run.baseline == updated[i], "Baseline day %d" % run.day)
 			run.enter_dream()
+			if run.day == 1:
+				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
 			run.finish_miracle()
 		run.finish_dialogue(PHASE.ENDING)
@@ -227,8 +232,10 @@ func _test_limits() -> void:
 		run.choose_action("cast")
 		run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
 		run.choose_route("lust")
+		run.finish_dialogue(PHASE.REQUEST_OFFERING)
 		_check(run.hover_preview(choice) == limit, "Clamp hover")
 		run.offer(choice)
+		run.finish_dialogue(PHASE.PRESENT_OFFERING)
 		_check(run.locked_probability == limit, "Clamp probability")
 		run.roll()
 		_check(run.result == ("positive" if high else "negative"), "Certain outcome")
@@ -250,9 +257,13 @@ func _test_carryover() -> void:
 			run.choose_action("cast")
 			run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
 			run.choose_route("lust")
+			run.finish_dialogue(PHASE.REQUEST_OFFERING)
 			run.offer(first)
+			run.finish_dialogue(PHASE.PRESENT_OFFERING)
 			run.roll()
 			run.enter_dream()
+			if run.day == 1:
+				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
 			run.finish_miracle()
 			run.offer("good")
@@ -309,6 +320,8 @@ func _play(route: String, good: bool) -> void:
 		"Keep wish prompt"
 	)
 	_press("narrative", route)
+	_check(game.phase == PHASE.REQUEST_OFFERING, "Request first offering")
+	_read(story.day_one.intro.dialogue)
 	await process_frame
 	var status: Label = main.get_node("altar").get_node("%status")
 	_check(status.get_global_rect().end.x < bar.global_position.x, "Status left of bias bar")
@@ -417,6 +430,10 @@ func _play(route: String, good: bool) -> void:
 		game.roll()
 		_check(game.result == "", "Early roll")
 		_press("altar", "bad" if good else "good")
+		if day == 1:
+			game.roll()
+			_check(game.result == "" and game.phase == PHASE.PRESENT_OFFERING, "Before roll")
+			_read(story.day_one[game.offering].dialogue.slice(0, 1))
 		game.offer("good" if good else "bad")
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
@@ -457,7 +474,16 @@ func _play(route: String, good: bool) -> void:
 		for picture in blocks.get_children():
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
 		_press("altar", "proceed")
-		_read(story.dreams[route][str(day)][result].dialogue)
+		if day == 1:
+			_check(game.phase == PHASE.OFFERING_REPLY, "After roll")
+			_read(story.day_one[game.offering].dialogue.slice(1))
+			_check(game.phase == PHASE.OFFERING_REPLY, "Shared bedtime before dream")
+			_read(story.day_one.bedtime.dialogue)
+		_check(game.phase == PHASE.DREAM, "Dream follows reply")
+		if day == 1 and route in ["power", "lust"]:
+			_read(story.day_one[route].dialogue)
+		else:
+			_read(story.dreams[route][str(day)][result].dialogue)
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		_check(prompt.text.is_empty(), "No miracle message")

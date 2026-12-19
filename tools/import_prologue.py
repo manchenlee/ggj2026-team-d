@@ -102,7 +102,7 @@ func _initialize():
 """
 READ = """extends SceneTree
 func _initialize():
-    var catalog = load("res://addons/localization_sync/csv/prologue/prologue.zh_TW.translation")
+    var catalog = load("res://addons/localization_sync/csv/{name}/{name}.zh_TW.translation")
     var texts = {}
     for key in JSON.parse_string(FileAccess.get_file_as_string("res://keys.json")):
         texts[key] = catalog.get_message(key)
@@ -120,6 +120,15 @@ def sync(story, godot):
         raise ValueError("Duplicate dialogue ID")
     for group in ("choices", "routes"):
         strings.update({f"prologue_{key}": value for key, value in story[group].items()})
+    catalog = sync_catalog(strings, godot, "prologue")
+    for line in lines:
+        line["text"] = catalog[line["id"]]
+    for group in ("choices", "routes"):
+        for key in story[group]:
+            story[group][key] = catalog[f"prologue_{key}"]
+
+
+def sync_catalog(strings, godot, name):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(["keys", "zh_TW"])
@@ -129,21 +138,17 @@ def sync(story, godot):
         (path / PLUGIN).parent.mkdir(parents=True)
         shutil.copy(ROOT / PLUGIN, path / PLUGIN)
         (path / "project.godot").write_text("config_version=5\n")
-        (path / "response.json").write_text(json.dumps([dict(Name="prologue", Data=buf.getvalue())]))
+        (path / "response.json").write_text(json.dumps([dict(Name=name, Data=buf.getvalue())]))
         (path / "keys.json").write_text(json.dumps(list(strings)))
         (path / "sync.gd").write_text(BRIDGE)
-        (path / "read.gd").write_text(READ)
+        (path / "read.gd").write_text(READ.replace("{name}", name))
         for args in (["-s", "sync.gd"], ["--import"], ["-s", "read.gd"]):
             subprocess.run([godot, "--headless", *args], cwd=path, check=True, timeout=60)
         catalog = json.loads((path / "texts.json").read_text(encoding="utf-8"))
     for key, value in strings.items():
         if not value.strip() or catalog.get(key) != value:
             raise ValueError(f"Missing or changed zh_TW translation for {key}")
-    for line in lines:
-        line["text"] = catalog[line["id"]]
-    for group in ("choices", "routes"):
-        for key in story[group]:
-            story[group][key] = catalog[f"prologue_{key}"]
+    return catalog
 
 
 if __name__ == "__main__":
