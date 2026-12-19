@@ -1,0 +1,39 @@
+name: Game checks
+on: pull_request
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint and format
+        run: |
+          python3 -m venv /tmp/gdtools
+          /tmp/gdtools/bin/pip install -r tools_requirements.txt
+          /tmp/gdtools/bin/gdlint config core narrative scenes tests
+          /tmp/gdtools/bin/gdformat --check config core narrative scenes tests
+      - name: Set up pinned Godot
+        run: |
+          version=$(cat .godot-version)
+          base="https://github.com/godotengine/godot/releases/download/$version-stable/Godot_v$version-stable"
+          curl -fLsS "$base"_linux.x86_64.zip -o /tmp/editor.zip
+          unzip -q /tmp/editor.zip -d /tmp
+          mv "/tmp/Godot_v$version-stable_linux.x86_64" /tmp/gdtools/bin/godot
+          echo /tmp/gdtools/bin >> "$GITHUB_PATH"
+          curl -fLsS "$base"_export_templates.tpz -o /tmp/templates.zip
+          unzip -q /tmp/templates.zip templates/web_nothreads_release.zip -d /tmp
+          mkdir -p ~/.local/share/godot/export_templates
+          mv /tmp/templates ~/.local/share/godot/export_templates/"$version.stable"
+      - name: Import and test
+        run: |
+          godot --version | grep '^4\.6\.2\.'
+          godot --headless --import
+          godot --headless --quit-after 3
+          timeout 60 godot --headless -s tests/game_test.gd > /tmp/results 2>&1 || { cat /tmp/results; exit 1; }
+          cat /tmp/results
+          grep '12 playthroughs, failures: 0' /tmp/results
+          ! grep 'ERROR:' /tmp/results
+      - name: Export Web
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates /tmp/web
+          godot --headless --export-release Web /tmp/web/index.html
+          test -s /tmp/web/index.pck

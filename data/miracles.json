@@ -1,0 +1,428 @@
+{
+  "lust": {
+    "1": {
+      "success": {
+        "objects": [
+          {
+            "id": "lust_day1_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 1 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "lust_day1_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 1 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "objects": [
+          {
+            "id": "lust_day2_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 2 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "lust_day2_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 2 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "objects": [
+          {
+            "id": "lust_day3_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 3 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "lust_day3_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 3 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "objects": [
+          {
+            "id": "lust_day4_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 4 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "lust_day4_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 4 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "objects": [
+          {
+            "id": "lust_day5_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 5 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "lust_day5_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】性慾・第 5 天・失敗奇蹟"
+          }
+        ]
+      }
+    }
+  },
+  "wealth": {
+    "1": {
+      "success": {
+        "objects": [
+          {
+            "id": "wealth_day1_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 1 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "wealth_day1_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 1 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "objects": [
+          {
+            "id": "wealth_day2_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 2 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "wealth_day2_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 2 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "objects": [
+          {
+            "id": "wealth_day3_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 3 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "wealth_day3_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 3 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "objects": [
+          {
+            "id": "wealth_day4_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 4 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "wealth_day4_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 4 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "objects": [
+          {
+            "id": "wealth_day5_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 5 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "wealth_day5_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】財慾・第 5 天・失敗奇蹟"
+          }
+        ]
+      }
+    }
+  },
+  "power": {
+    "1": {
+      "success": {
+        "objects": [
+          {
+            "id": "power_day1_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 1 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "power_day1_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 1 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "objects": [
+          {
+            "id": "power_day2_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 2 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "power_day2_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 2 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "objects": [
+          {
+            "id": "power_day3_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 3 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "power_day3_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 3 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "objects": [
+          {
+            "id": "power_day4_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 4 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "power_day4_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 4 天・失敗奇蹟"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "objects": [
+          {
+            "id": "power_day5_success",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 5 天・成功奇蹟"
+          }
+        ]
+      },
+      "failure": {
+        "objects": [
+          {
+            "id": "power_day5_failure",
+            "texture": "",
+            "position": [
+              0,
+              0
+            ],
+            "placeholder_label": "【暫代】權慾・第 5 天・失敗奇蹟"
+          }
+        ]
+      }
+    }
+  }
+}

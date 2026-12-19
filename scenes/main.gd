@@ -1,0 +1,79 @@
+extends CenterContainer
+
+const PHASE := GameManager.Phase
+
+@export var settings: GameConfig = preload("res://config/game_config.tres")
+var game: GameManager
+var story := NarrativeLoader.new()
+
+
+func _ready() -> void:
+	if not settings.is_valid() or not story.load_all():
+		push_error("BOOT_INVALID: check config/game_config.tres and data/*.json")
+		$error.show()
+		return
+	if OS.has_feature("web"):
+		preload("res://scenes/web_font.gd").install(self, story)
+	game = GameManager.new(settings.duplicate())
+	game.changed.connect(_render)
+	$title.get_node("%start").pressed.connect(game.start)
+	for route in GameManager.ROUTES:
+		$route_selection.get_node("%" + route).pressed.connect(game.choose_route.bind(route))
+	$narrative.completed.connect(game.finish_dialogue)
+	$altar.offered.connect(game.offer)
+	$altar.rolled.connect(game.roll)
+	$altar.dream_requested.connect(game.enter_dream)
+	$altar.miracle_finished.connect(game.finish_miracle)
+	set_process_unhandled_key_input(OS.is_debug_build() and settings.debug_enabled)
+	_render()
+
+
+func _render() -> void:
+	$title.visible = game.phase == PHASE.TITLE
+	$route_selection.visible = game.phase == PHASE.ROUTE_SELECTION
+	$narrative.visible = game.phase in [PHASE.PROLOGUE, PHASE.DREAM, PHASE.ENDING]
+	$altar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
+	if $altar.visible:
+		$altar.render(game, story.ui)
+	match game.phase:
+		PHASE.PROLOGUE:
+			$altar.clear_objects()
+			$narrative.play(story.prologue.dialogue, game.phase)
+		PHASE.DREAM:
+			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase)
+		PHASE.MIRACLE:
+			$altar.display_objects(
+				story.daily(story.miracles, game).objects, game.config.replace_miracles
+			)
+		PHASE.ENDING:
+			$narrative.play(story.endings[game.ending_id()].dialogue, game.phase)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not game or not event.is_pressed() or event.is_echo():
+		return
+	match event.keycode:
+		KEY_1:
+			game.divination.forced_result = "success"
+		KEY_2:
+			game.divination.forced_result = "failure"
+		KEY_0:
+			game.divination.forced_result = ""
+		KEY_3, KEY_5:
+			if game.phase == PHASE.TITLE:
+				game.config.total_days = 3 if event.keycode == KEY_3 else 5
+		KEY_I:
+			pass
+		_:
+			return
+	print(
+		"RUN_STATE ",
+		[
+			game.route,
+			game.day,
+			game.config.total_days,
+			PHASE.keys()[game.phase],
+			game.history,
+			game.divination.forced_result
+		]
+	)

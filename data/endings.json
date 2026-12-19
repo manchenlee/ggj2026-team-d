@@ -1,0 +1,50 @@
+{
+  "lust_good": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】性慾路線・好結局"
+      }
+    ]
+  },
+  "lust_bad": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】性慾路線・壞結局"
+      }
+    ]
+  },
+  "wealth_good": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】財慾路線・好結局"
+      }
+    ]
+  },
+  "wealth_bad": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】財慾路線・壞結局"
+      }
+    ]
+  },
+  "power_good": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】權慾路線・好結局"
+      }
+    ]
+  },
+  "power_bad": {
+    "dialogue": [
+      {
+        "speaker": "",
+        "text": "【暫代】權慾路線・壞結局"
+      }
+    ]
+  }
+}

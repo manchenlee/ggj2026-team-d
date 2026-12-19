@@ -1,0 +1,46 @@
+# 黑天鵝遊戲原型
+
+使用 Godot 4.6.2 開啟 project.godot，按 F5。桌面設計尺寸為 1920 × 1080，視窗縮放維持 16:9。主場景是 scenes/main.tscn。
+
+## 流程與分工
+
+1. 在 title 按開始遊戲。narrative 播放序章，route_selection 選定性慾、財慾或權慾。
+2. altar 每日只接受一份供品。擲筊一次後就記錄結果，按繼續進入夢境。
+3. narrative 根據路線、當天與當次結果播放夢境。返回祭壇後，當天的奇蹟會留在畫面上等待玩家按繼續。
+4. 非最後一天才增加天數。最後一天則依成功次數判定該路線的好壞結局。讀完回到標題，下次開始時清空紀錄及奇蹟。
+
+core/game_manager.gd 集中管理狀態與階段，成功與失敗次數分別用 history.count("success") 和 history.count("failure") 取得。core/divination.gd 獨立擲筊，可設定 rng.seed 重播亂數。scenes/main.gd 串接畫面訊號和資料。narrative/narrative_loader.gd 啟動時驗證離線內容。資料規格見 [DATA_FORMAT.md](DATA_FORMAT.md)。
+
+## 暫定參數
+
+在 Inspector 開啟 config/game_config.tres，修改並儲存，重新執行。預設值在 config/game_config.gd。
+
+| 欄位 | 預設 | 用途 |
+| --- | --- | --- |
+| total_days | 3 | 可設 1 到 5 天 |
+| good_probability | 0.8 | 良好供品成功率 |
+| bad_probability | 0.2 | 不良供品成功率，必須低於良好供品 |
+| success_fraction_to_exceed | 0.5 | 成功比例須嚴格超過此值，平手為壞結局 |
+| replace_miracles | true | 顯示新奇蹟時替換前次物件。關閉時請錯開各日座標 |
+| debug_enabled | false | 限除錯版本使用 |
+
+## 驗證
+
+開啟 debug_enabled 後，標題按 3 或 5 選天數。開始後每次擲筊前按 1 強制下一次成功、2 強制下一次失敗、0 恢復隨機。按 I 在輸出面板查看路線、日期、總天數、階段、歷史與下一次指定結果。三條路線各跑一次全成功及全失敗即可看到六個結局。
+
+將 Godot 4.6.2 執行檔放入 PATH 並命名為 godot。使用 tools_requirements.txt 指定的 gdtoolkit。從專案根目錄執行以下指令。
+
+```sh
+gdlint config core narrative scenes tests
+gdformat --check config core narrative scenes tests
+godot --headless --import
+godot --headless --quit-after 3
+godot --headless -s tests/game_test.gd
+mkdir -p /tmp/ggj_web
+godot --headless --export-release Web /tmp/ggj_web/index.html
+python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
+```
+
+測試交替指定成功與失敗，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查兩種供品的成功率。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
+
+既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。

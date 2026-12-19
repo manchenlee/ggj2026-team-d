@@ -1,0 +1,278 @@
+{
+  "lust": {
+    "1": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 1 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 1 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 2 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 2 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 3 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 3 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 4 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 4 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 5 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】性慾・第 5 天・失敗夢境"
+          }
+        ]
+      }
+    }
+  },
+  "wealth": {
+    "1": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 1 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 1 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 2 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 2 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 3 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 3 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 4 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 4 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 5 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】財慾・第 5 天・失敗夢境"
+          }
+        ]
+      }
+    }
+  },
+  "power": {
+    "1": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 1 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 1 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "2": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 2 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 2 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "3": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 3 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 3 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "4": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 4 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 4 天・失敗夢境"
+          }
+        ]
+      }
+    },
+    "5": {
+      "success": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 5 天・成功夢境"
+          }
+        ]
+      },
+      "failure": {
+        "dialogue": [
+          {
+            "speaker": "？？？",
+            "text": "【暫代】權慾・第 5 天・失敗夢境"
+          }
+        ]
+      }
+    }
+  }
+}
