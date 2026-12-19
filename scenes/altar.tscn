@@ -17,7 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-offering_y_offset = 144.0
+offering_y_offset = 88.0
 roll_y_offset = 224.0
 
 [node name="environment" type="CanvasLayer" parent="." unique_id=1693988330]
@@ -125,6 +125,35 @@ texture = ExtResource("jiaobei_default")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="choices" type="HBoxContainer" parent="content/display/jiaobei/jiaobei_default" unique_id=578540751]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -86.0
+offset_right = 420.0
+mouse_filter = 2
+theme_override_constants/separation = 460
+
+[node name="good" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1270901196]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "白供品"
+
+[node name="bad" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1920766284]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "黑供品"
+
 [node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei" unique_id=1007361120]
 unique_name_in_owner = true
 visible = false
@@ -155,28 +184,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="choices" type="HBoxContainer" parent="content" unique_id=578540751]
-unique_name_in_owner = true
-z_index = 2
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="good" type="Button" parent="content/choices" unique_id=1270901196]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 34
-text = "白供品"
-
-[node name="bad" type="Button" parent="content/choices" unique_id=1920766284]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 34
-text = "黑供品"
 
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
 unique_name_in_owner = true

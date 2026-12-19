@@ -35,11 +35,7 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%roll.visible = game.phase == PHASE.DIVINATION and game.result.is_empty()
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()
 	%finish.visible = game.phase == PHASE.MIRACLE
-	%message.text = ui.offer if game.offering.is_empty() else ui[game.offering]
-	if %finish.visible:
-		%message.text = ui.miracle
-	elif %proceed.visible:
-		%message.text = ui[game.result]
+	%message.text = ui.offer if %choices.visible else ""
 
 
 func _show_jiaobei(game: GameManager) -> void:

@@ -237,9 +237,18 @@ func _play(route: String, good: bool) -> void:
 	var resting: Control = blocks.get_node("jiaobei_default")
 
 	game.choose_route("invalid")
+	await process_frame
+	await process_frame
+	var table := resting.get_global_rect()
+	for choice in ["good", "bad"]:
+		var button: Rect2 = main.get_node("altar/%" + choice).get_global_rect()
+		_check(button.end.y == table.end.y and not button.intersects(table), "Beside blocks")
+	_check(main.get_node("altar/%message").global_position.y > table.end.y, "Prompt below blocks")
 	for day in range(1, game.config.total_days + 1):
 		_check(not hand.is_visible_in_tree() and resting.is_visible_in_tree(), "Table blocks")
 		var altar := main.get_node("altar")
+		var prompt: Label = altar.get_node("%message")
+		_check(prompt.text == story.ui.offer, "Offering prompt")
 		_check(resting.position.y == altar.offering_y_offset, "Table offset")
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")
 		_check(game.locked_bias == locked and bar.is_visible_in_tree(), "Locked bias")
@@ -277,13 +286,14 @@ func _play(route: String, good: bool) -> void:
 			_check(is_equal_approx(bar.value, locked / 100.0), "Animation after roll")
 		_check(game.history.size() == day and game.result == result, "Roll")
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
-		_check(main.get_node("altar").get_node("%message").text == story.ui[result], "Result label")
+		_check(prompt.text.is_empty(), "No result message")
 		for picture in blocks.get_children():
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
 		_press("altar", "proceed")
 		_read(story.dreams[route][str(day)][result].dialogue)
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
+		_check(prompt.text.is_empty(), "No miracle message")
 		var objects: Node = main.get_node("altar").get_node("%objects")
 		var expected: Array = story.miracles[route][str(day)][result].objects
 		_check(game.day == day and objects.get_child_count() == expected.size(), "Miracle")
