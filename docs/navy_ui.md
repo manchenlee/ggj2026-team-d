@@ -13,14 +13,14 @@ godot --headless --import
 
 Run the main scene or export Web after importing with Godot 4.6.2. The installer
 copies the seamless pattern, log panel, message frame and page indicator into
-`assets/ui/navy/` unchanged. The game applies them at startup. Builds made
+`assets/ui/navy/` unchanged. The page indicator is unused. Builds made
 without the pack use default controls. For a release, verify the pattern on
 the title screen and the speaker above the divider in the prologue.
 
 During dialogue, the background covers the 16:9 canvas and may crop at the
 edges. Lines without background art show the default pattern. Portraits keep
 their proportions behind the full-width bottom dialogue panel. Long lines
-scroll separately so the advance button stays visible.
+scroll independently. Click anywhere to advance unless a choice is pending.
 
 The altar uses the same full-screen pattern for offerings, divination and
 miracles. To use dedicated artwork, assign a texture to the background node

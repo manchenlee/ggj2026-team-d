@@ -9,10 +9,6 @@ var source: GameManager.Phase
 @onready var _default_background: Texture2D = %background.texture
 
 
-func _ready() -> void:
-	%advance.pressed.connect(_advance)
-
-
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	source = phase
 	lines = dialogue
@@ -20,9 +16,16 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	_show_line()
 
 
-func _advance() -> void:
-	if not visible or index >= lines.size():
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or %actions.visible or index >= lines.size():
 		return
+	if (
+		not event is InputEventMouseButton
+		or event.button_index != MOUSE_BUTTON_LEFT
+		or not event.pressed
+	):
+		return
+	get_viewport().set_input_as_handled()
 	index += 1
 	if index == lines.size():
 		completed.emit(source)

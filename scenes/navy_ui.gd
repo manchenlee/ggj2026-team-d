@@ -3,7 +3,7 @@ extends RefCounted
 const DIRECTORY := "res://assets/ui/navy/"
 
 
-static func install(screen: Control, dialogue: Control, advance: Button) -> Texture2D:
+static func install(screen: Control, dialogue: Control) -> Texture2D:
 	# A checkout without the licensed pack uses the prototype's default theme.
 	if not ResourceLoader.exists(DIRECTORY + "pattern.png"):
 		return null
@@ -30,6 +30,4 @@ static func install(screen: Control, dialogue: Control, advance: Button) -> Text
 	frame.texture_margin_bottom = 44
 	frame.set_content_margin_all(0)
 	dialogue.add_theme_stylebox_override("panel", frame)
-	advance.icon = load(DIRECTORY + "nextpage.png")
-	advance.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	return load(DIRECTORY + "pattern.png")

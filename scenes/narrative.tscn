@@ -38,16 +38,16 @@ grow_vertical = 0
 
 [node name="padding" type="MarginContainer" parent="dialogue"]
 theme_override_constants/margin_left = 96
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 96
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 18
 
 [node name="content" type="VBoxContainer" parent="dialogue/padding"]
 theme_override_constants/separation = 12
 
 [node name="speaker" type="Label" parent="dialogue/padding/content"]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 34
 text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -65,14 +65,8 @@ text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 size_flags_horizontal = 3
+size_flags_vertical = 3
 autowrap_mode = 3
-
-[node name="advance" type="Button" parent="dialogue/padding/content"]
-unique_name_in_owner = true
-theme_override_font_sizes/font_size = 34
-text = "下一句"
-size_flags_horizontal = 8
-custom_minimum_size = Vector2(220, 76)
 
 [node name="actions" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

@@ -212,70 +212,70 @@
       },
       {
         "id": "prologue_burn_lighter",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "這麼想著，轉身拿起桌上的打火機，把筊杯點燃，丟進金紙桶裡燒掉。",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_silence",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "......",
         "scene": "",
         "cue": ""
       },
       {
         "id": "prologue_burn_refusal",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "堅持以宗教謀生的你，不願踏出家門，改行謀求生路。",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_death",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "隨著逐漸消瘦的身軀，人生悄無聲息地落幕了......",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_odor",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "你的落魄以逐日漸強的氣味，震撼了周遭鄰居。",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_police",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "聽警察說，鄰居才得知原來你在家私設祭壇，創立「黑天額魔神教」，意圖吸引信徒，",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_loss",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "不僅沒成功吸收教徒，反倒把命搭了進去，",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_property",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "甚至讓此處成了棟凶宅，房價大幅下跌，左鄰右舍都快被氣死了。",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_neighbors",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "鄰里們氣死歸氣死，死的只有你。",
         "scene": "神明廳",
         "cue": "燒掉它"
       },
       {
         "id": "prologue_burn_end",
-        "speaker": "旁白",
+        "speaker": "",
         "text": "——燒掉結局——\n——BAD END——",
         "scene": "",
         "cue": ""

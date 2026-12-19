@@ -15,7 +15,7 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		preload("res://scenes/web_font.gd").install(self, story)
 	$backdrop/pattern.texture = preload("res://scenes/navy_ui.gd").install(
-		self, $narrative.get_node("%dialogue"), $narrative.get_node("%advance")
+		self, $narrative.get_node("%dialogue")
 	)
 	game = GameManager.new(settings.duplicate())
 	game.changed.connect(_render)
@@ -45,7 +45,6 @@ func _render() -> void:
 		in [PHASE.PROLOGUE, PHASE.PROLOGUE_CHOICE, PHASE.PROLOGUE_BRANCH, PHASE.DREAM, PHASE.ENDING]
 	)
 	$narrative.get_node("%actions").visible = game.phase == PHASE.PROLOGUE_CHOICE
-	$narrative.get_node("%advance").visible = game.phase != PHASE.PROLOGUE_CHOICE
 	$altar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
 	if $altar.visible:
 		$altar.render(game, story.ui)

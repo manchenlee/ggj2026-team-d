@@ -68,7 +68,7 @@ func _valid_prologue() -> bool:
 		if not _dialogue(section):
 			return false
 		for line in section.dialogue:
-			if not _text(line, "id") or ids.has(line.id) or not _text(line, "speaker"):
+			if not _text(line, "id") or ids.has(line.id):
 				return _invalid("prologue/" + str(line.get("id")))
 			ids[line.id] = true
 	return true

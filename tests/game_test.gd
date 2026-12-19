@@ -23,6 +23,16 @@ func _press(screen: String, id: String) -> void:
 	button.pressed.emit()
 
 
+func _click(position: Vector2) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = position
+	click.pressed = true
+	root.push_input(click, true)
+	click.pressed = false
+	root.push_input(click, true)
+
+
 func _read(lines: Array) -> void:
 	for line in lines:
 		if line.get("background", "") == "":
@@ -32,7 +42,8 @@ func _read(lines: Array) -> void:
 				"Default dialogue background"
 			)
 		_check(main.get_node("narrative").get_node("%words").text == line.text, line.text)
-		_press("narrative", "advance")
+		_check(main.get_node("narrative").get_node("%speaker").text == line.speaker, "Speaker")
+		_click(Vector2(500, 900) if line.speaker.is_empty() else Vector2(50, 50))
 
 
 func _run() -> void:
@@ -46,9 +57,8 @@ func _run() -> void:
 		quit(1)
 		return
 	if ResourceLoader.exists("res://assets/ui/navy/pattern.png"):
-		var advance: Button = main.get_node("narrative").get_node("%advance")
-		_check(advance.icon != null, "Missing Navy page indicator")
-		_check(advance.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
+		var start: Button = main.get_node("title").get_node("%start")
+		_check(start.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
 	_test_prologue()
 	_test_rng()
 	_test_carryover()
@@ -79,6 +89,8 @@ func _test_prologue() -> void:
 		_check(game.prologue_action.is_empty(), "Reset prologue")
 		_read(story.dialogue)
 		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Wait for choice")
+		_click(Vector2(50, 50))
+		_check(story.branches.burn.back().speaker == "", "Unnamed narrator")
 		game.choose_action("invalid")
 		game.choose_route("lust")
 		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Invalid choice")
@@ -149,10 +161,9 @@ func _play(route: String, good: bool) -> void:
 	_check(background.get_global_rect() == main.get_global_rect(), "Full scene background")
 	_check(dialogue.size.x == main.size.x, "Full width dialogue")
 	_check(dialogue.get_global_rect().end == main.get_global_rect().end, "Bottom dialogue")
-	_check(
-		dialogue.get_global_rect().encloses(narrative.get_node("%advance").get_global_rect()),
-		"Advance inside dialogue"
-	)
+	var words: Label = narrative.get_node("%words")
+	var scroll: Control = narrative.get_node("%scroll")
+	_check(words.size.y >= scroll.size.y, "Dialogue fills available height")
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
 	_read(story.prologue.dialogue)
 	_press("narrative", "cast")

@@ -42,6 +42,8 @@ def parse(rows):
         names = KEYS[section].split()
         if len(lines) >= len(names):
             raise ValueError(f"Unexpected line in {section} at {number}, check IDs")
+        if speaker.strip() == "旁白":
+            speaker = ""
         line = dict(id=f"prologue_{section}_{names[len(lines)]}", speaker=speaker,
                     text=text, scene=scene, cue=cue)
         lines.append(line)
