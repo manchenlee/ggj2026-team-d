@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
 [ext_resource type="Texture2D" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 
+[ext_resource type="Texture2D" path="res://assets/backgrounds/altar_background.jpg" id="background"]
+
 [node name="altar" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
+texture = ExtResource("background")
 stretch_mode = 6
 
 [node name="content" type="VBoxContainer" parent="."]

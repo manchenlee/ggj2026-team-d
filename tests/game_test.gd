@@ -130,7 +130,8 @@ func _play(route: String, good: bool) -> void:
 	_read(story.prologue.dialogue)
 	_press("route_selection", route)
 	await process_frame
-	var altar_background: Control = main.get_node("altar").get_node("%background")
+	var altar_background: TextureRect = main.get_node("altar").get_node("%background")
+	_check(altar_background.texture != null, "Altar background texture")
 	_check(altar_background.get_global_rect() == main.get_global_rect(), "Full altar background")
 	var caption: Control = main.get_node("altar").get_node("%caption")
 	var layer: Control = main.get_node("altar").get_node("%objects")
