@@ -524,7 +524,7 @@ func _play(route: String, good: bool) -> void:
 			_check(outcome.position.y > 0 and outcome.position.y < roll_y * 0.5, "Ease out")
 			await create_timer(altar.result_duration * 0.5 + bar.duration + 0.1).timeout
 			_check(is_zero_approx(outcome.position.y), "Result at original position")
-			_check(is_equal_approx(bar.value, locked / 100.0), "Animation after roll")
+			_check(is_equal_approx(bar.value, chance / 100.0), "Keep probability after roll")
 		_check(game.history.size() == day and game.result == result, "Roll")
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
 		_check(prompt.text.is_empty(), "No result message")

@@ -127,7 +127,6 @@ func _show_jiaobei(game: GameManager) -> void:
 		_result_motion = create_tween()
 		_result_motion.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_result_motion.tween_property(picture, "position:y", 0.0, result_duration)
-		_result_motion.tween_callback(%probability_bar.show_bias.bind(game.baseline, true))
 
 
 func clear_objects() -> void:
