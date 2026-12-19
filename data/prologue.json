@@ -1,12 +1,409 @@
 {
   "dialogue": [
     {
-      "speaker": "女主角",
-      "text": "【暫代】前導劇情"
+      "id": "prologue_intro_dawn",
+      "speaker": "我",
+      "text": "又是新的一天，朝陽冉冉升起，\n照在我臉上，我卻感受不到應有的溫暖。",
+      "scene": "神明廳",
+      "cue": "序章"
     },
     {
+      "id": "prologue_intro_hope",
+      "speaker": "我",
+      "text": "看不到任何的希望......",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_savings",
+      "speaker": "我",
+      "text": "戶頭裡的錢只剩零頭領不出來，家裡的食物也差不多要見底了。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_ration",
+      "speaker": "我",
+      "text": "每天小心翼翼搜刮家裡僅存的食物，連泡麵都分好幾餐吃......",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_hunger",
+      "speaker": "我",
+      "text": "我這樣算肚子餓死，還是被窮殺死呢？",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_fate",
+      "speaker": "我",
+      "text": "嗯......\n以我的情況來看殊途同歸吧......",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_cult",
+      "speaker": "我",
+      "text": "經營教團......我還是把事情想得太簡單了。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_followers",
+      "speaker": "我",
+      "text": "教主當是當了，但沒半個信徒，",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_offerings",
+      "speaker": "我",
+      "text": "沒有信徒，就沒有人「奉獻」，\n沒有人「奉獻」，教主我本人就要升天見真神了......",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_stomach",
+      "speaker": "我",
+      "text": "「咕嚕~~~~~~~~」",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_noise",
+      "speaker": "我",
+      "text": "乾！！！！！！肚子哀嚎的聲音都要被鄰居按門鈴兼報警了！！！！！",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_neighbor",
+      "speaker": "我",
+      "text": "我的好鄰居，如果我成為餓死鬼，我會綻放我最後的「芬芳」。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_police",
+      "speaker": "我",
+      "text": "記得幫我報警啊啊啊啊啊啊(ﾉД)`",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_pause",
+      "speaker": "我",
+      "text": "......",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_chance",
+      "speaker": "我",
+      "text": "不不不，在走到那一步前，我還有僅存的「那個」。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_religion",
+      "speaker": "我",
+      "text": "我創辦的「黑天額魔神教」，每天皆須向我供奉的神明「黑天額」來祈求獲得黑卡般的天價額度！",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_ritual",
+      "speaker": "我",
+      "text": "祈求的方式都是透過「供奉」與「擲筊」，誠心祈願、擲下筊杯，越是虔誠，願望越是可能實現！",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_devotion",
+      "speaker": "我",
+      "text": "也許我再虔誠一點！再虔誠一點！再虔誠一點！！！\n神明就會聽見我的祈求。",
+      "scene": "神明廳",
+      "cue": "此時桌上的筊杯變成天鵝筊杯\n(再虔誠一點每過一個標點符號，字就越來越大)"
+    },
+    {
+      "id": "prologue_intro_dizzy",
+      "speaker": "我",
+      "text": "......嗯？是餓昏頭了嗎？（拿起筊杯）",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_wings",
+      "speaker": "我",
+      "text": "筊杯怎麼......好像一對翅膀？？？",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_gift",
+      "speaker": "我",
+      "text": "神明啊，你是看我可憐，給我一對翅膀？\n怕我選擇障礙，還一黑一白，\n祢人真好。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_voice",
       "speaker": "？？？",
-      "text": "【暫代】許願前的對話"
+      "text": "「女人，給我擲筊！」",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_shock",
+      "speaker": "我",
+      "text": "！？！？！？！？！？",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_hallucination",
+      "speaker": "我",
+      "text": "我是餓瘋是不是？幻聽都出來了。",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_command",
+      "speaker": "？？？",
+      "text": "「女人，我即刻命令你！擲筊！」",
+      "scene": "神明廳",
+      "cue": ""
+    },
+    {
+      "id": "prologue_intro_protest",
+      "speaker": "我",
+      "text": "「蛤？」餓到幻聽就餓到幻聽，區區筊杯，這麼霸道是蝦毀？",
+      "scene": "神明廳",
+      "cue": "出現按鍵：聽聲音的話擲筊,把一對翅膀當晚餐, 燒毀！",
+      "options": "選項：\n→擲筊\n→燒掉它\n→吃掉它"
     }
-  ]
+  ],
+  "branches": {
+    "cast": [
+      {
+        "id": "prologue_cast_throw",
+        "speaker": "我",
+        "text": "反正今日份的筊還沒擲......\n（順著聲音，一如往常的擲筊，只是這次手上的筊杯是一對長著黑羽的翅膀。）",
+        "scene": "神明廳",
+        "cue": "播放擲筊動畫"
+      },
+      {
+        "id": "prologue_cast_desire",
+        "speaker": "筊杯",
+        "text": "「遵從你心底的最深處的聲音，說出你的慾望。」",
+        "scene": "神明廳",
+        "cue": "擲筊",
+        "options": "選項：\n→男人！（決定色慾路線）\n→錢！（決定財慾路線）\n→權力！（決定權慾路線）"
+      }
+    ],
+    "burn": [
+      {
+        "id": "prologue_burn_fear",
+        "speaker": "我",
+        "text": "哪來的筊杯會說話，太恐怖了吧......",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_lighter",
+        "speaker": "旁白",
+        "text": "這麼想著，轉身拿起桌上的打火機，把筊杯點燃，丟進金紙桶裡燒掉。",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_silence",
+        "speaker": "旁白",
+        "text": "......",
+        "scene": "",
+        "cue": ""
+      },
+      {
+        "id": "prologue_burn_refusal",
+        "speaker": "旁白",
+        "text": "堅持以宗教謀生的你，不願踏出家門，改行謀求生路。",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_death",
+        "speaker": "旁白",
+        "text": "隨著逐漸消瘦的身軀，人生悄無聲息地落幕了......",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_odor",
+        "speaker": "旁白",
+        "text": "你的落魄以逐日漸強的氣味，震撼了周遭鄰居。",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_police",
+        "speaker": "旁白",
+        "text": "聽警察說，鄰居才得知原來你在家私設祭壇，創立「黑天額魔神教」，意圖吸引信徒，",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_loss",
+        "speaker": "旁白",
+        "text": "不僅沒成功吸收教徒，反倒把命搭了進去，",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_property",
+        "speaker": "旁白",
+        "text": "甚至讓此處成了棟凶宅，房價大幅下跌，左鄰右舍都快被氣死了。",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_neighbors",
+        "speaker": "旁白",
+        "text": "鄰里們氣死歸氣死，死的只有你。",
+        "scene": "神明廳",
+        "cue": "燒掉它"
+      },
+      {
+        "id": "prologue_burn_end",
+        "speaker": "旁白",
+        "text": "——燒掉結局——\n——BAD END——",
+        "scene": "",
+        "cue": ""
+      }
+    ],
+    "eat": [
+      {
+        "id": "prologue_eat_hunger",
+        "speaker": "我",
+        "text": "餓扁了......（眼神直盯神桌上那一對翅膀，口水快流了下來）",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_prayer",
+        "speaker": "我",
+        "text": "吃飯皇帝大，這不就是我的祈求奏效，神明賜予食物給我了嗎？",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_chicken",
+        "speaker": "我",
+        "text": "對吧！這左看右看、上看下看都像是一對雞翅啊！！！",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_feast",
+        "speaker": "我",
+        "text": "360度無死角的肥美雞翅！！！",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_feathers",
+        "speaker": "我",
+        "text": "只要把上面的羽毛拔一拔，這一餐就有著落了......",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_cook",
+        "speaker": "我",
+        "text": "（手竟比腦還快！剩下對光潔的翅，於鍋中炙烤，散發致命、迷人的香氣......）",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_aroma",
+        "speaker": "我",
+        "text": "香爆！！！",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_crispy",
+        "speaker": "我",
+        "text": "（外皮煎到金黃酥脆，趕緊夾起，飢餓感大軍一擁而上，已管不上燙口，一口咬下。）",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_delicious",
+        "speaker": "我",
+        "text": "超、好、吃！！！！！！！",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_strange",
+        "speaker": "我",
+        "text": "雖然筊杯突然變成翅膀超怪，但吃起來實在太好吃了！\n在美味與充飢面前，怪異完全可以忽略不計，要是我餓死了也沒辦法在乎了啊。",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_thanks",
+        "speaker": "我",
+        "text": "「感謝黑天額魔神賜給我的雞翅。」以最誠摯的心，飽餐一頓。",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_satisfied",
+        "speaker": "我",
+        "text": "雖說份量不多，在餓死之前，能享用此等美味，圓滿了......",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_stomach",
+        "speaker": "我",
+        "text": "嗯？不是有吃了，怎麼肚子還在發出怪聲？",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_wail",
+        "speaker": "我",
+        "text": "還有點......像是哀號聲？",
+        "scene": "神明廳",
+        "cue": "吃掉它"
+      },
+      {
+        "id": "prologue_eat_meal",
+        "speaker": "我",
+        "text": "啊不管了，管我的下一餐有沒有著落比較重要。",
+        "scene": "神明廳",
+        "cue": ""
+      },
+      {
+        "id": "prologue_eat_end",
+        "speaker": "我",
+        "text": "——吃掉結局——\n——BAD END——",
+        "scene": "神明廳",
+        "cue": ""
+      }
+    ]
+  },
+  "choices": {
+    "cast": "聽聲音的話擲筊",
+    "eat": "把一對翅膀當晚餐",
+    "burn": "燒毀！"
+  },
+  "routes": {
+    "lust": "男人！",
+    "wealth": "錢！",
+    "power": "權力！"
+  }
 }

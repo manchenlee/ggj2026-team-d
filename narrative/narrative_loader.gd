@@ -36,7 +36,7 @@ func load_all() -> bool:
 	):
 		if not _text(ui, key):
 			return _invalid("ui/" + key)
-	if not _dialogue(prologue):
+	if not _valid_prologue():
 		return _invalid("prologue")
 	for route in GameManager.ROUTES:
 		for suffix in ["_good", "_bad"]:
@@ -49,6 +49,28 @@ func load_all() -> bool:
 					return _invalid("dreams/" + key)
 				if not _objects(_branch(miracles, route, str(day), result)):
 					return _invalid("miracles/" + key)
+	return true
+
+
+func _valid_prologue() -> bool:
+	var branches := _child(prologue, "branches")
+	var choices := _child(prologue, "choices")
+	var routes := _child(prologue, "routes")
+	var sections := [prologue]
+	for action in GameManager.ACTIONS:
+		if not _text(choices, action) or not branches.get(action) is Array:
+			return _invalid("prologue/" + action)
+		sections.append({"dialogue": branches[action]})
+	for route in GameManager.ROUTES:
+		if not _text(routes, route):
+			return _invalid("prologue/routes/" + route)
+	for section in sections:
+		if not _dialogue(section):
+			return false
+		for line in section.dialogue:
+			if not _text(line, "id") or ids.has(line.id) or not _text(line, "speaker"):
+				return _invalid("prologue/" + str(line.get("id")))
+			ids[line.id] = true
 	return true
 
 

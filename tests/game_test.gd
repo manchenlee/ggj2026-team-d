@@ -49,6 +49,7 @@ func _run() -> void:
 		var advance: Button = main.get_node("narrative").get_node("%advance")
 		_check(advance.icon != null, "Missing Navy page indicator")
 		_check(advance.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
+	_test_prologue()
 	_test_rng()
 	_test_carryover()
 	_debug_key(KEY_2)
@@ -69,6 +70,24 @@ func _debug_key(key: Key) -> void:
 	event.keycode = key
 	event.pressed = true
 	root.push_input(event)
+
+
+func _test_prologue() -> void:
+	var story: Dictionary = main.story.prologue
+	for action in ["burn", "eat"]:
+		_press("title", "start")
+		_check(game.prologue_action.is_empty(), "Reset prologue")
+		_read(story.dialogue)
+		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Wait for choice")
+		game.choose_action("invalid")
+		game.choose_route("lust")
+		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Invalid choice")
+		_check(
+			main.get_node("narrative").get_node("%" + action).text == story.choices[action], action
+		)
+		_press("narrative", action)
+		_read(story.branches[action])
+		_check(game.phase == PHASE.TITLE and game.history.is_empty(), "Bad end " + action)
 
 
 func _test_rng() -> void:
@@ -102,6 +121,8 @@ func _test_carryover() -> void:
 			run.divination.rng.seed = i
 			run.start()
 			run.finish_dialogue(PHASE.PROLOGUE)
+			run.choose_action("cast")
+			run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
 			run.choose_route("lust")
 			run.offer(first)
 			run.roll()
@@ -134,6 +155,13 @@ func _play(route: String, good: bool) -> void:
 	)
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
 	_read(story.prologue.dialogue)
+	_press("narrative", "cast")
+	_read(story.prologue.branches.cast)
+	_check(game.phase == PHASE.ROUTE_SELECTION and game.history.is_empty(), "Wish selection")
+	_check(
+		main.get_node("route_selection").get_node("%" + route).text == story.prologue.routes[route],
+		route
+	)
 	_press("route_selection", route)
 	await process_frame
 	var status: Label = main.get_node("altar").get_node("%status")

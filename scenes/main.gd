@@ -20,8 +20,14 @@ func _ready() -> void:
 	game = GameManager.new(settings.duplicate())
 	game.changed.connect(_render)
 	$title.get_node("%start").pressed.connect(game.start)
+	for action in GameManager.ACTIONS:
+		var button: Button = $narrative.get_node("%" + action)
+		button.text = story.prologue.choices[action]
+		button.pressed.connect(game.choose_action.bind(action))
 	for route in GameManager.ROUTES:
-		$route_selection.get_node("%" + route).pressed.connect(game.choose_route.bind(route))
+		var button: Button = $route_selection.get_node("%" + route)
+		button.text = story.prologue.routes[route]
+		button.pressed.connect(game.choose_route.bind(route))
 	$narrative.completed.connect(game.finish_dialogue)
 	$altar.offered.connect(game.offer)
 	$altar.rolled.connect(game.roll)
@@ -34,7 +40,12 @@ func _ready() -> void:
 func _render() -> void:
 	$title.visible = game.phase == PHASE.TITLE
 	$route_selection.visible = game.phase == PHASE.ROUTE_SELECTION
-	$narrative.visible = game.phase in [PHASE.PROLOGUE, PHASE.DREAM, PHASE.ENDING]
+	$narrative.visible = (
+		game.phase
+		in [PHASE.PROLOGUE, PHASE.PROLOGUE_CHOICE, PHASE.PROLOGUE_BRANCH, PHASE.DREAM, PHASE.ENDING]
+	)
+	$narrative.get_node("%actions").visible = game.phase == PHASE.PROLOGUE_CHOICE
+	$narrative.get_node("%advance").visible = game.phase != PHASE.PROLOGUE_CHOICE
 	$altar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
 	if $altar.visible:
 		$altar.render(game, story.ui)
@@ -42,6 +53,8 @@ func _render() -> void:
 		PHASE.PROLOGUE:
 			$altar.clear_objects()
 			$narrative.play(story.prologue.dialogue, game.phase)
+		PHASE.PROLOGUE_BRANCH:
+			$narrative.play(story.prologue.branches[game.prologue_action], game.phase)
 		PHASE.DREAM:
 			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase)
 		PHASE.MIRACLE:

@@ -3,15 +3,28 @@ extends RefCounted
 
 signal changed
 
-enum Phase { TITLE, PROLOGUE, ROUTE_SELECTION, OFFERING, DIVINATION, DREAM, MIRACLE, ENDING }
+enum Phase {
+	TITLE,
+	PROLOGUE,
+	PROLOGUE_CHOICE,
+	PROLOGUE_BRANCH,
+	ROUTE_SELECTION,
+	OFFERING,
+	DIVINATION,
+	DREAM,
+	MIRACLE,
+	ENDING
+}
 
 const NEUTRAL := 50
+const ACTIONS := ["cast", "eat", "burn"]
 const ROUTES := ["lust", "wealth", "power"]
 const RESULTS := ["positive", "negative"]
 
 var config: GameConfig
 var divination := Divination.new()
 var phase := Phase.TITLE
+var prologue_action := ""
 var route := ""
 var day := 1
 var offering := ""
@@ -36,6 +49,7 @@ func _init(settings: GameConfig) -> void:
 func start() -> void:
 	if phase != Phase.TITLE or not config.is_valid():
 		return
+	prologue_action = ""
 	route = ""
 	day = 1
 	offering = ""
@@ -50,11 +64,19 @@ func finish_dialogue(source: Phase) -> void:
 		return
 	match phase:
 		Phase.PROLOGUE:
-			_enter(Phase.ROUTE_SELECTION)
+			_enter(Phase.PROLOGUE_CHOICE)
+		Phase.PROLOGUE_BRANCH:
+			_enter(Phase.ROUTE_SELECTION if prologue_action == "cast" else Phase.TITLE)
 		Phase.DREAM:
 			_enter(Phase.MIRACLE)
 		Phase.ENDING:
 			_enter(Phase.TITLE)
+
+
+func choose_action(value: String) -> void:
+	if phase == Phase.PROLOGUE_CHOICE and value in ACTIONS:
+		prologue_action = value
+		_enter(Phase.PROLOGUE_BRANCH)
 
 
 func choose_route(value: String) -> void:

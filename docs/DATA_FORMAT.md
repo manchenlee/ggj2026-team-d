@@ -1,10 +1,22 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON 暫代資料。這批原型資料可直接調整後重啟測試。正式劇本以 AGENTS.md 指定的試算表為準，待欄位確認後依團隊流程以 LocalizationSync 同步支援的內容。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。序章已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+
+## 更新序章
+
+從 [劇本試算表](https://docs.google.com/spreadsheets/d/1aBYPqxKUKs0q1oFaLDVhRhbtwn5MSdrZr2QSAjKOEGI/edit?gid=0) 的「序章」分頁下載 CSV。使用 Godot 4.6.2 與本機已安裝的 LocalizationSync 1.0.0，在專案根目錄執行以下指令。若 godot 已在 PATH，可省略 --godot 參數。
+
+```sh
+python3 tools/import_prologue.py ~/Downloads/序章.csv --godot /Applications/Godot.app/Contents/MacOS/Godot
+```
+
+A–E 欄依序為角色、對話、場景、流程演出和無標題的選項欄。工具把台詞和按鈕轉成鍵與 zh_TW 欄，在暫存專案呼叫 LocalizationSync 的下載回呼，再由 Godot 匯入並逐字核對翻譯。只有驗證成功才替換 data/prologue.json。外掛保留在本機 addons，執行遊戲及 CI 不需要重新同步。
+
+試算表沒有 ID 欄，工具以各段的 KEYS 清單配對語意 ID。增刪或調換台詞時須同步調整清單並檢查差異，同段等量調換無法自動偵測。D 欄的擲筊、晚餐、燒對應 cast、eat、burn，E 欄用來核對選項與願望路線。選擇後先進入擲筊段，遇到燒掉它或吃掉它標記才切換匯入段落，空白註記沿用當前段落。scene、cue、options 保留原始資料，演出註記不會自動播放動畫。
 
 ## 劇本
 
-- prologue.json 根物件含 dialogue。
+- prologue.json 的 dialogue 是共通台詞，choices 是按鈕文案，branches 依動作索引台詞，routes 是願望按鈕文案。
 - dreams.json 依序以 lust、wealth、power 其中之一，字串 "1" 到 "5"，以及 positive 或 negative 索引。即使只玩三天也需保留五天資料。
 - endings.json 使用路線加 _good 或 _bad，例如 wealth_good。
 - ui.json 管理祭壇的動態文字，day 依序保留 %d、%d、%s。固定按鈕文字在各場景。
