@@ -153,6 +153,8 @@ func _play(route: String, good: bool) -> void:
 			await create_timer(bar.duration * 0.5).timeout
 			var distance := absf(bar.value * 100 - locked)
 			_check(distance > 0 and distance < 5, "Intermediate animation position")
+		var blocks := main.get_node("altar").get_node("%jiaobei")
+		_check(blocks.get_node("jiaobei_default").is_visible_in_tree(), "Default blocks")
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_press("altar", "roll")
@@ -165,6 +167,8 @@ func _play(route: String, good: bool) -> void:
 		_check(game.history.size() == day and game.result == result, "Roll")
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
 		_check(main.get_node("altar").get_node("%message").text == story.ui[result], "Result label")
+		for picture in blocks.get_children():
+			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
 		_press("altar", "proceed")
 		_read(story.dreams[route][str(day)][result].dialogue)
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")

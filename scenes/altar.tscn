@@ -4,6 +4,10 @@
 
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
 
+[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
+[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
+[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
+
 [node name="altar" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,6 +65,47 @@ vertical_alignment = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 unique_name_in_owner = true
+
+[node name="jiaobei" type="Control" parent="content/display"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -210.0
+offset_right = 170.0
+offset_bottom = 210.0
+mouse_filter = 2
+
+[node name="jiaobei_default" type="TextureRect" parent="content/display/jiaobei"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("jiaobei_default")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("jiaobei_positive")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="jiaobei_negative" type="TextureRect" parent="content/display/jiaobei"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("jiaobei_negative")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="message" type="Label" parent="content"]
 unique_name_in_owner = true

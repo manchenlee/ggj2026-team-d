@@ -23,6 +23,12 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%probability_bar.show_bias(game.locked_bias, false)
 	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
 		%probability_bar.show_bias(game.preview_bias, true)
+	%jiaobei.visible = game.phase == PHASE.DIVINATION
+	%caption.visible = not %jiaobei.visible and %objects.get_child_count() == 0
+	%objects.visible = not %jiaobei.visible
+	%jiaobei_default.visible = game.result.is_empty()
+	%jiaobei_positive.visible = game.result == "positive"
+	%jiaobei_negative.visible = game.result == "negative"
 	%choices.visible = game.phase == PHASE.OFFERING
 	%roll.visible = game.phase == PHASE.DIVINATION and game.result.is_empty()
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()
