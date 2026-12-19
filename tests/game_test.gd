@@ -25,6 +25,12 @@ func _press(screen: String, id: String) -> void:
 
 func _read(lines: Array) -> void:
 	for line in lines:
+		if line.get("background", "") == "":
+			var background: TextureRect = main.get_node("narrative").get_node("%background")
+			_check(
+				background.texture == main.get_node("altar").get_node("%background").texture,
+				"Default dialogue background"
+			)
 		_check(main.get_node("narrative").get_node("%words").text == line.text, line.text)
 		_press("narrative", "advance")
 
@@ -137,7 +143,7 @@ func _play(route: String, good: bool) -> void:
 	_check(altar_background.texture != null, "Altar background texture")
 	_check(altar_background.get_global_rect() == main.get_global_rect(), "Full altar background")
 	var hand: TextureRect = main.get_node("altar").get_node("%hand")
-	_check(hand.texture != null and hand.is_visible_in_tree(), "Altar hand")
+	_check(hand.texture != null, "Altar hand")
 	_check(
 		hand.get_global_rect().get_center().x == altar_background.get_global_rect().get_center().x,
 		"Horizontally centered hand"
@@ -150,8 +156,22 @@ func _play(route: String, good: bool) -> void:
 	var layer: Control = main.get_node("altar").get_node("%objects")
 	_check(layer.size.y > 0 and layer.size == caption.size, "Altar object layer")
 	_check(layer.get_global_rect().get_center().x == main.size.x / 2, "Centered altar")
+	var blocks := main.get_node("altar").get_node("%jiaobei")
+	for ui in [
+		status,
+		bar,
+		main.get_node("altar/%message"),
+		main.get_node("altar/%roll"),
+		main.get_node("altar/%choices"),
+		main.get_node("altar/%proceed")
+	]:
+		_check(blocks.z_index < ui.z_index, "Blocks below " + ui.name)
+	var resting: Control = blocks.get_node("jiaobei_default")
 	game.choose_route("invalid")
 	for day in range(1, game.config.total_days + 1):
+		_check(not hand.is_visible_in_tree() and resting.is_visible_in_tree(), "Table blocks")
+		var altar := main.get_node("altar")
+		_check(resting.position.y == altar.offering_y_offset, "Table offset")
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")
 		_check(game.locked_bias == locked and bar.is_visible_in_tree(), "Locked bias")
 		_check(is_equal_approx(bar.value, locked / 100.0), "Daily bar position")
@@ -167,16 +187,24 @@ func _play(route: String, good: bool) -> void:
 			await create_timer(bar.duration * 0.5).timeout
 			var distance := absf(bar.value * 100 - locked)
 			_check(distance > 0 and distance < 5, "Intermediate animation position")
-		var blocks := main.get_node("altar").get_node("%jiaobei")
+		_check(hand.is_visible_in_tree(), "Hands ready")
+		var roll_y := resting.position.y
+		_check(roll_y == altar.roll_y_offset, "Ready offset")
 		_check(blocks.get_node("jiaobei_default").is_visible_in_tree(), "Default blocks")
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_press("altar", "roll")
+		var outcome: Control = blocks.get_node("jiaobei_" + result)
+		_check(not hand.is_visible_in_tree(), "Hide hand at result")
+		_check(outcome.position.y == roll_y, "Start at ready position")
 		game.roll()
 		locked = target
 		_check(game.locked_bias == locked and game.preview_bias == locked, "Commit once")
 		if route == "lust" and day <= 2:
-			await create_timer(bar.duration + 0.1).timeout
+			await create_timer(altar.result_duration * 0.5).timeout
+			_check(outcome.position.y > 0 and outcome.position.y < roll_y * 0.5, "Ease out")
+			await create_timer(maxf(bar.duration, altar.result_duration) * 0.5 + 0.1).timeout
+			_check(is_zero_approx(outcome.position.y), "Result at original position")
 			_check(is_equal_approx(bar.value, locked / 100.0), "Animation after roll")
 		_check(game.history.size() == day and game.result == result, "Roll")
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
@@ -185,6 +213,7 @@ func _play(route: String, good: bool) -> void:
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
 		_press("altar", "proceed")
 		_read(story.dreams[route][str(day)][result].dialogue)
+		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		var objects: Node = main.get_node("altar").get_node("%objects")
 		var expected: Array = story.miracles[route][str(day)][result].objects

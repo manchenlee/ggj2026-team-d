@@ -7,6 +7,13 @@ signal miracle_finished
 
 const PHASE := GameManager.Phase
 
+@export_group("Jiaobei")
+@export var offering_y_offset: float = 44.0
+@export var roll_y_offset: float = 24.0
+@export_range(0.05, 2.0, 0.05) var result_duration: float = 0.4
+
+var _result_motion: Tween
+
 
 func _ready() -> void:
 	%good.pressed.connect(offered.emit.bind("good"))
@@ -23,12 +30,7 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%probability_bar.show_bias(game.locked_bias, false)
 	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
 		%probability_bar.show_bias(game.preview_bias, true)
-	%jiaobei.visible = game.phase == PHASE.DIVINATION
-	%caption.visible = not %jiaobei.visible and %objects.get_child_count() == 0
-	%objects.visible = not %jiaobei.visible
-	%jiaobei_default.visible = game.result.is_empty()
-	%jiaobei_positive.visible = game.result == "positive"
-	%jiaobei_negative.visible = game.result == "negative"
+	_show_jiaobei(game)
 	%choices.visible = game.phase == PHASE.OFFERING
 	%roll.visible = game.phase == PHASE.DIVINATION and game.result.is_empty()
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()
@@ -38,6 +40,31 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%message.text = ui.miracle
 	elif %proceed.visible:
 		%message.text = ui[game.result]
+
+
+func _show_jiaobei(game: GameManager) -> void:
+	var choosing := game.phase == PHASE.OFFERING
+	var rolling := game.phase == PHASE.DIVINATION
+	var was_ready: bool = %hand.visible
+	%hand.visible = rolling and game.result.is_empty()
+	if not rolling and _result_motion:
+		_result_motion.kill()
+		_result_motion = null
+	%jiaobei.visible = choosing or rolling
+	%caption.visible = not %jiaobei.visible and %objects.get_child_count() == 0
+	%objects.visible = not rolling
+	%jiaobei_default.visible = choosing or game.result.is_empty()
+	%jiaobei_default.position.y = offering_y_offset if choosing else roll_y_offset
+	%jiaobei_positive.visible = rolling and game.result == "positive"
+	%jiaobei_negative.visible = rolling and game.result == "negative"
+	if was_ready and rolling and not game.result.is_empty():
+		var picture: TextureRect = (
+			%jiaobei_positive if %jiaobei_positive.visible else %jiaobei_negative
+		)
+		picture.position.y = %jiaobei_default.position.y
+		_result_motion = create_tween()
+		_result_motion.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_result_motion.tween_property(picture, "position:y", 0.0, result_duration)
 
 
 func clear_objects() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6o30q0vf107d"
-path="res://.godot/imported/altar_background.jpg-9feb369741c931aa08e6f631dcd96d7f.ctex"
+uid="uid://cpmi1ukjbs2im"
+path="res://.godot/imported/altar_background.png-6a45f0c53762d669d81e7b084728473d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/altar_background.jpg"
-dest_files=["res://.godot/imported/altar_background.jpg-9feb369741c931aa08e6f631dcd96d7f.ctex"]
+source_file="res://assets/backgrounds/altar_background.png"
+dest_files=["res://.godot/imported/altar_background.png-6a45f0c53762d669d81e7b084728473d.ctex"]
 
 [params]
 

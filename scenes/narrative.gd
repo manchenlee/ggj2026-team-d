@@ -6,6 +6,8 @@ var lines: Array
 var index: int
 var source: GameManager.Phase
 
+@onready var _default_background: Texture2D = %background.texture
+
 
 func _ready() -> void:
 	%advance.pressed.connect(_advance)
@@ -33,5 +35,6 @@ func _show_line() -> void:
 	%speaker.text = line.speaker
 	%words.text = line.text
 	%scroll.scroll_vertical = 0
-	%background.texture = NarrativeLoader.texture(line.get("background", ""))
+	var background := NarrativeLoader.texture(line.get("background", ""))
+	%background.texture = background if background else _default_background
 	%portrait.texture = NarrativeLoader.texture(line.get("portrait", ""))

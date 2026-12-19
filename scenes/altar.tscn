@@ -1,36 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6mtrojbu25x0"]
 
-[ext_resource type="Script" path="res://scenes/altar.gd" id="1"]
-
+[ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cpmi1ukjbs2im" path="res://assets/backgrounds/altar_background.png" id="background"]
+[ext_resource type="Texture2D" uid="uid://byqhtdyx7dvi7" path="res://assets/divination/hand_idle.png" id="hand_idle"]
+[ext_resource type="Texture2D" uid="uid://bxjvfgtsdllsx" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
+[ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
+[ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
 
-[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
-[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
-[ext_resource type="Texture2D" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
-
-[ext_resource type="Texture2D" path="res://assets/backgrounds/altar_background.jpg" id="background"]
-
-[ext_resource type="Texture2D" path="res://assets/divination/hand_idle.png" id="hand_idle"]
-
-[node name="altar" type="Control"]
+[node name="altar" type="Control" unique_id=1927281594]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+offering_y_offset = 144.0
+roll_y_offset = 224.0
 
-[node name="background" type="TextureRect" parent="."]
+[node name="background" type="TextureRect" parent="." unique_id=2116940929]
 unique_name_in_owner = true
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-expand_mode = 1
 texture = ExtResource("background")
+expand_mode = 1
 stretch_mode = 6
 
-[node name="hand" type="TextureRect" parent="."]
+[node name="hand" type="TextureRect" parent="." unique_id=2018196741]
 unique_name_in_owner = true
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -41,20 +42,24 @@ offset_right = 344.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-expand_mode = 1
 texture = ExtResource("hand_idle")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="status" type="Label" parent="."]
+[node name="status" type="Label" parent="." unique_id=606761536]
+z_index = 2
 unique_name_in_owner = true
+layout_mode = 0
 offset_left = 40.0
 offset_top = 32.0
 theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 44
 
-[node name="probability_bar" type="Control" parent="."]
+[node name="probability_bar" type="Control" parent="." unique_id=1329199343]
+z_index = 2
 unique_name_in_owner = true
+anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -440.0
@@ -64,7 +69,8 @@ offset_bottom = 102.0
 mouse_filter = 2
 script = ExtResource("2")
 
-[node name="content" type="VBoxContainer" parent="."]
+[node name="content" type="VBoxContainer" parent="." unique_id=1398367827]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -74,27 +80,32 @@ offset_right = 620.0
 offset_bottom = -64.0
 theme_override_constants/separation = 26
 
-[node name="display" type="Control" parent="content"]
+[node name="display" type="Control" parent="content" unique_id=741052815]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
 
-[node name="caption" type="Label" parent="content/display"]
+[node name="caption" type="Label" parent="content/display" unique_id=413157203]
+z_index = 2
+unique_name_in_owner = true
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-unique_name_in_owner = true
 theme_override_font_sizes/font_size = 54
 text = "祭壇"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="objects" type="Control" parent="content/display"]
+[node name="objects" type="Control" parent="content/display" unique_id=515070895]
+unique_name_in_owner = true
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-unique_name_in_owner = true
 
-[node name="jiaobei" type="Control" parent="content/display"]
-z_index = 1
+[node name="jiaobei" type="Control" parent="content/display" unique_id=1168617552]
 unique_name_in_owner = true
+z_index = 1
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -105,8 +116,9 @@ offset_right = 170.0
 offset_bottom = 210.0
 mouse_filter = 2
 
-[node name="jiaobei_default" type="TextureRect" parent="content/display/jiaobei"]
+[node name="jiaobei_default" type="TextureRect" parent="content/display/jiaobei" unique_id=2035165353]
 unique_name_in_owner = true
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -114,9 +126,10 @@ texture = ExtResource("jiaobei_default")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei"]
+[node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei" unique_id=1007361120]
 unique_name_in_owner = true
 visible = false
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -124,9 +137,10 @@ texture = ExtResource("jiaobei_positive")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="jiaobei_negative" type="TextureRect" parent="content/display/jiaobei"]
+[node name="jiaobei_negative" type="TextureRect" parent="content/display/jiaobei" unique_id=2012389909]
 unique_name_in_owner = true
 visible = false
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -134,48 +148,59 @@ texture = ExtResource("jiaobei_negative")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="message" type="Label" parent="content"]
+[node name="message" type="Label" parent="content" unique_id=278219950]
+z_index = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
 theme_override_font_sizes/font_size = 34
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
-custom_minimum_size = Vector2(0, 70)
 
-[node name="choices" type="HBoxContainer" parent="content"]
+[node name="choices" type="HBoxContainer" parent="content" unique_id=578540751]
+z_index = 2
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 28
 
-[node name="good" type="Button" parent="content/choices"]
+[node name="good" type="Button" parent="content/choices" unique_id=1270901196]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
 text = "良好供品"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 86)
 
-[node name="bad" type="Button" parent="content/choices"]
+[node name="bad" type="Button" parent="content/choices" unique_id=1920766284]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
 text = "不良供品"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 86)
 
-[node name="roll" type="Button" parent="content"]
+[node name="roll" type="Button" parent="content" unique_id=1906886808]
+z_index = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
 text = "擲筊"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 84)
 
-[node name="proceed" type="Button" parent="content"]
+[node name="proceed" type="Button" parent="content" unique_id=1094005541]
+z_index = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 34
 text = "繼續"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 84)
 
-[node name="finish" type="Button" parent="content"]
+[node name="finish" type="Button" parent="content" unique_id=2087375041]
+z_index = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "繼續"
-custom_minimum_size = Vector2(0, 84)
