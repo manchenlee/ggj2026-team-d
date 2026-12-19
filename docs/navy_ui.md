@@ -15,10 +15,11 @@ Run the main scene or export Web after importing with Godot 4.6.2. The installer
 copies the original PNGs unchanged into `assets/ui/navy/`. The full bundle
 adds `textwindow.png` and the decorative speaker divider (`nametag.png`).
 Speaker names, dialogue, choices and buttons use 40 px text. Speaker names
-and dialogue are inset 48 px from both ends of the divider. Narration hides the divider. Append-only installs retain the older
+and dialogue are inset 48 px from both ends of the divider. Narration keeps
+the divider and leaves the speaker row blank. Append-only installs retain the older
 message frame. All buttons and choices use the original `log_panel.png`
 with color changes for hover, pressed and disabled states.
-Verify that narration hides the speaker row and both sets of three choices
+Verify that narration preserves the dialogue position and both sets of three choices
 stack vertically above the panel.
 
 During dialogue, the background covers the 16:9 canvas and may crop at the

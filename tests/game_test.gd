@@ -85,10 +85,11 @@ func _read(lines: Array) -> void:
 		else:
 			_check(displayed.get_parsed_text() == expected, line.text)
 		_check(displayed.get_line_count() <= 2, "Two dialogue lines: " + line.text)
-		_check(main.get_node("narrative").get_node("%speaker").text == line.speaker, "Speaker")
+		var speaker: Label = main.get_node("narrative/%speaker")
+		_check(speaker.visible and speaker.text == line.speaker, "Reserve speaker row")
 		if ResourceLoader.exists("res://assets/ui/navy/speaker_divider.png"):
 			var divider: TextureRect = main.get_node("narrative/%speaker_divider")
-			_check(divider.visible == (not line.speaker.is_empty()), "Speaker divider")
+			_check(divider.visible, "Speaker divider")
 		var blocks: TextureRect = main.get_node("narrative").get_node("%jiaobei")
 		var hand: TextureRect = main.get_node("narrative").get_node("%hand")
 		if line.get("id") == "prologue_intro_dizzy":
@@ -558,11 +559,24 @@ func _play(route: String, good: bool) -> void:
 			_check(game.phase == PHASE.OFFERING_REPLY, "Shared bedtime before dream")
 			_read(story.day_one.bedtime.dialogue)
 		await _check_fade(PHASE.DREAM)
+		var bgm: AudioStreamPlayer = main.get_node("bgm")
+		_check(bgm.bus == &"BGM" and AudioServer.get_bus_index(&"SFX") > 0, "Audio buses")
+		_check(bgm.playing == (day == 1), "Dream music timing")
 		if day == 1:
+			var tracks := {
+				"lust": "shallow_night_blue", "wealth": "yume_no_youna_jikan", "power": "noel"
+			}
+			_check(bgm.stream.resource_path.ends_with("/%s.ogg" % tracks[route]), "Dream music")
+			_check(bgm.stream.loop, "Dream music loops")
 			_read(story.day_one[route].dialogue)
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
 		await _check_fade(PHASE.MIRACLE)
+		if day == 1:
+			_check(
+				bgm.playing and bgm.stream.resource_path.ends_with("/asa_no_machinami.ogg"),
+				"Morning music"
+			)
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		_check(prompt.text.is_empty(), "No miracle message")

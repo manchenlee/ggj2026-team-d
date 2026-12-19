@@ -2,6 +2,13 @@ extends MarginContainer
 
 const PHASE := GameManager.Phase
 
+const DAY_ONE_MUSIC := {
+	"lust": preload("res://assets/audio/bgm/shallow_night_blue.ogg"),
+	"wealth": preload("res://assets/audio/bgm/yume_no_youna_jikan.ogg"),
+	"power": preload("res://assets/audio/bgm/noel.ogg"),
+}
+const DAY_TWO_MORNING := preload("res://assets/audio/bgm/asa_no_machinami.ogg")
+
 const DAY_ONE_BACKGROUNDS := {
 	"wealth": preload("res://assets/backgrounds/dream_d1_wealth.png"),
 	"power": preload("res://assets/backgrounds/dream_d1_power.png"),
@@ -51,6 +58,7 @@ func _on_game_changed() -> void:
 
 
 func _render() -> void:
+	_update_music()
 	$title.visible = game.phase == PHASE.TITLE
 	var choosing_route := game.phase == PHASE.ROUTE_SELECTION
 	$narrative.visible = (
@@ -101,6 +109,23 @@ func _render() -> void:
 			)
 		PHASE.ENDING:
 			$narrative.play(story.endings[game.ending_id()].dialogue, game.phase)
+
+
+func _update_music() -> void:
+	var track: AudioStream
+	if game.day == 1 and game.phase == PHASE.DREAM:
+		track = DAY_ONE_MUSIC.get(game.route)
+	elif game.day == 1 and game.phase == PHASE.MIRACLE:
+		track = DAY_TWO_MORNING
+	elif game.day == 2 and game.phase in [PHASE.OFFERING, PHASE.DIVINATION]:
+		track = DAY_TWO_MORNING
+	var player: AudioStreamPlayer = $bgm
+	if player.stream == track:
+		return
+	player.stop()
+	player.stream = track
+	if track:
+		player.play()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

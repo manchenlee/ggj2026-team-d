@@ -46,8 +46,7 @@ func _input(event: InputEvent) -> void:
 func _show_line() -> void:
 	var line: Dictionary = lines[index]
 	%speaker.text = line.speaker
-	%speaker.visible = not line.speaker.is_empty()
-	%speaker_divider.visible = %speaker.visible and %speaker_divider.texture != null
+	%speaker_divider.visible = %speaker_divider.texture != null
 	var id: String = line.get("id", "")
 	if id == "prologue_intro_dizzy":
 		%reveal.modulate.a = 0.0
