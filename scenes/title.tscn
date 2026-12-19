@@ -12,14 +12,6 @@ text = "黑天鵝"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="subtitle" type="Label" parent="."]
-unique_name_in_owner = true
-theme_override_font_sizes/font_size = 34
-text = "敘事遊戲原型"
-horizontal_alignment = 1
-vertical_alignment = 1
-custom_minimum_size = Vector2(0, 90)
-
 [node name="start" type="Button" parent="."]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34

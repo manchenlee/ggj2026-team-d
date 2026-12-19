@@ -1,7 +1,7 @@
 class_name GameConfig
 extends Resource
 
-@export_range(1, 50) var offering_shift: int = 5
+@export_range(1, 50) var offering_shift: int = 10
 @export_range(1, 5) var total_days: int = 3
 @export_range(0, 1, 0.01) var good_offering_positive_probability: float = 0.8
 @export_range(0, 1, 0.01) var bad_offering_positive_probability: float = 0.2

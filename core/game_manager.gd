@@ -33,8 +33,7 @@ var preview_bias: int:
 	get:
 		if offering.is_empty() or not result.is_empty():
 			return locked_bias
-		var shift := config.offering_shift if offering == "good" else -config.offering_shift
-		return clampi(locked_bias + shift, 0, 100)
+		return bias_for(offering)
 
 var history: Array[String] = []
 var result: String:
@@ -83,6 +82,11 @@ func choose_route(value: String) -> void:
 	if phase == Phase.ROUTE_SELECTION and value in ROUTES:
 		route = value
 		_enter(Phase.OFFERING)
+
+
+func bias_for(choice: String) -> int:
+	var shift := config.offering_shift if choice == "good" else -config.offering_shift
+	return clampi(locked_bias + shift, 0, 100)
 
 
 func offer(value: String) -> void:

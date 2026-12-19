@@ -145,7 +145,7 @@ func _test_carryover() -> void:
 	var settings := GameConfig.new()
 	settings.offering_shift = 0
 	_check(not settings.is_valid(), "Zero shift accepted")
-	settings.offering_shift = 5
+	settings.offering_shift = 10
 	for first in ["good", "bad"]:
 		var positives := 0
 		for i in 10000:
@@ -164,8 +164,8 @@ func _test_carryover() -> void:
 			run.offer("good")
 			run.roll()
 			positives += int(run.result == "positive")
-			_check(run.locked_bias == (60 if first == "good" else 50), "Two-day shift")
-		var expected := 0.85 if first == "good" else 0.75
+			_check(run.locked_bias == (70 if first == "good" else 50), "Two-day shift")
+		var expected := 0.90 if first == "good" else 0.70
 		_check(absf(positives / 10000.0 - expected) < 0.02, "Carryover " + first)
 
 
@@ -270,13 +270,20 @@ func _play(route: String, good: bool) -> void:
 		for choice in ["good", "bad"]:
 			var button: Button = altar.get_node("%" + choice)
 			_check(button.get_global_rect().end.y == baseline, "Shared offering baseline")
-			if day == 1 and route == "lust" and good:
+			if day <= 2 and route == "lust" and good:
 				button.mouse_entered.emit()
 				await create_timer(altar.hover_duration + 0.05).timeout
-				_check(button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom")
+				var delta: float = (bar.value * 100 - locked) * (1 if choice == "good" else -1)
+				_check(delta > 0 and delta < 10, "Partial hover in offering direction")
+				_check(game.preview_bias == locked and game.offering == "", "Visual only")
+				if day == 1:
+					_check(
+						button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom"
+					)
 				button.mouse_exited.emit()
 				await create_timer(altar.hover_duration + 0.05).timeout
 				_check(button.scale == Vector2.ONE, "Hover reset")
+				_check(is_equal_approx(bar.value, locked / 100.0), "Bar reset")
 			if day == 1:
 				var item := "巧克力" if choice == "good" else "洋芋片"
 				_check(button.tooltip_text == item, "D1 offering tooltip")
@@ -309,12 +316,12 @@ func _play(route: String, good: bool) -> void:
 		game.offer("good" if good else "bad")
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
-		var target := locked + (-5 if good else 5)
+		var target := locked + (-10 if good else 10)
 		_check(game.locked_bias == locked and game.preview_bias == target, "Preview only")
 		if route == "lust" and day == 1:
 			await create_timer(bar.duration * 0.5).timeout
 			var distance := absf(bar.value * 100 - locked)
-			_check(distance > 0 and distance < 5, "Intermediate animation position")
+			_check(distance > 0 and distance < 10, "Intermediate animation position")
 		_check(hand.is_visible_in_tree(), "Hands ready")
 		var roll_y := resting.position.y
 		_check(roll_y == altar.roll_y_offset, "Ready offset")

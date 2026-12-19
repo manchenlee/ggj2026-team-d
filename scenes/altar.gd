@@ -19,6 +19,9 @@ const POTATO_CHIPS := preload("res://assets/offerings/potato_chips.png")
 @export_range(1.0, 1.2, 0.01) var hover_scale: float = 1.05
 @export_range(0.05, 0.5, 0.01) var hover_duration: float = 0.15
 
+@export_range(0.05, 0.5, 0.05) var hover_bias_fraction: float = 0.3
+
+var _game: GameManager
 var _hover_motion: Dictionary[Button, Tween] = {}
 var _result_motion: Tween
 
@@ -41,6 +44,7 @@ func _ready() -> void:
 
 
 func render(game: GameManager, ui: Dictionary) -> void:
+	_game = game
 	%status.text = ui.day % [game.day, game.config.total_days, ui[game.route]]
 	%probability_bar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION]
 	if game.phase == PHASE.OFFERING:
@@ -73,7 +77,14 @@ func _reset_hover(button: Button) -> void:
 
 
 func _hover_offering(button: Button, hovered: bool) -> void:
-	if not button.icon or not button.is_visible_in_tree():
+	if not _game or _game.phase != PHASE.OFFERING or not button.is_visible_in_tree():
+		return
+	var target_bias := float(_game.locked_bias)
+	if hovered:
+		var choice := "good" if button == %good else "bad"
+		target_bias = lerpf(target_bias, _game.bias_for(choice), hover_bias_fraction)
+	%probability_bar.show_bias(target_bias, true, hover_duration)
+	if not button.icon:
 		return
 	if _hover_motion.has(button):
 		_hover_motion[button].kill()

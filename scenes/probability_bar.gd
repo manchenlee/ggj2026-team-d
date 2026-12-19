@@ -10,7 +10,7 @@ var value := 0.5:
 var _motion: Tween
 
 
-func show_bias(points: int, animate: bool) -> void:
+func show_bias(points: float, animate: bool, seconds: float = duration) -> void:
 	var target := points / 100.0
 	if _motion:
 		_motion.kill()
@@ -19,7 +19,7 @@ func show_bias(points: int, animate: bool) -> void:
 		return
 	_motion = create_tween()
 	_motion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_motion.tween_property(self, "value", target, duration)
+	_motion.tween_property(self, "value", target, seconds)
 
 
 func _draw() -> void:
@@ -34,14 +34,5 @@ func _draw() -> void:
 	draw_line(pointer, pointer + Vector2(0, 22), accent, 4)
 	draw_colored_polygon(
 		PackedVector2Array([pointer + Vector2(-10, -14), pointer + Vector2(10, -14), pointer]),
-		accent
-	)
-	draw_string(
-		get_theme_default_font(),
-		Vector2(pointer.x - 30, 30),
-		str(roundi(value * 100)),
-		HORIZONTAL_ALIGNMENT_CENTER,
-		60,
-		28,
 		accent
 	)
