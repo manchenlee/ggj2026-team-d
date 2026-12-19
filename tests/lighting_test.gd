@@ -112,6 +112,11 @@ func _test_production(packed: PackedScene, ui_path: String) -> void:
 	root.add_child(screen)
 	var background: TextureRect = screen.get_node("%background")
 	var manager := background.get_node("ambient_lighting")
+	var shared := preload("res://scenes/altar_background.tscn").instantiate()
+	var defaults := shared.get_node("ambient_lighting")
+	for key in ["lighting_enabled", "target_background", "ambient_color", "ambient_strength"]:
+		_check(manager.get(key) == defaults.get(key), screen.name + " shared " + key)
+	shared.free()
 	var layer := background.get_canvas_layer_node()
 	var ui := screen.get_node(ui_path) as Control
 	_check(screen.is_editable_instance(manager), screen.name + " editable lighting")
@@ -122,8 +127,19 @@ func _test_production(packed: PackedScene, ui_path: String) -> void:
 	screen.hide()
 	_check(not layer.visible and not background.is_visible_in_tree(), "Hidden background")
 	screen.show()
-	manager.lighting_enabled = true
 	await process_frame
+	var lights := manager.get_node("generated_lights")
+	_check(
+		manager.lighting_enabled and lights.visible and lights.get_child_count(true) > 0,
+		"Default candles"
+	)
+	var original := background.texture
+	background.texture = GradientTexture2D.new()
+	await process_frame
+	_check(not lights.visible and not manager.get_node("canvas_modulate").visible, "Other artwork")
+	background.texture = original
+	await process_frame
+	_check(lights.visible, "Candles restored")
 	_check(background.is_visible_in_tree() and ui.is_visible_in_tree(), "Screen restored")
 	var ambient := manager.get_node("canvas_modulate") as CanvasModulate
 	_check(

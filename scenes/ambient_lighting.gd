@@ -6,6 +6,7 @@ const TEXTURE_SIZE := 512
 
 @export_group("Environment")
 @export var lighting_enabled := true
+@export var target_background: Texture2D
 @export_color_no_alpha var ambient_color := Color("#3a3d52")
 @export_range(0, 100, 1, "suffix:%") var ambient_strength := 50.0
 
@@ -65,6 +66,9 @@ func _sync(delta: float, editor: bool) -> void:
 		add_child(ambient, false, Node.INTERNAL_MODE_BACK)
 
 	var active := lighting_enabled and (not editor or editor_preview)
+	if target_background:
+		var background := get_parent() as TextureRect
+		active = active and background != null and background.texture == target_background
 	var animate := active and (not editor or editor_animated_preview)
 	ambient.visible = active
 	ambient.color = Color.WHITE.lerp(Color(ambient_color, 1.0), ambient_strength / 100.0)

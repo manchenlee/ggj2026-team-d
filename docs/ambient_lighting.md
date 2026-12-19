@@ -1,13 +1,10 @@
 # 燭光使用指南
 
-正式場景已設定完成，兩個場景的標記與燈光開關各自獨立。請直接開啟要編輯的場景，切換到「2D」。
+供品、擲筊、神蹟、序章、夢境和結局顯示祭壇背景時，都會自動套用同一組燭光。換成其他背景時會自動關閉。
 
-| 畫面 | 場景檔 | 在場景樹選取 |
-| --- | --- | --- |
-| 供品、擲筊、神蹟 | `scenes/altar.tscn` | `altar → environment → background → ambient_lighting → candle_positions` |
-| 序章、夢境、結局 | `scenes/narrative.tscn` | `narrative → environment → background → ambient_lighting → candle_positions` |
+請直接開啟 `scenes/altar_background.tscn`，在「2D」選取 `background → ambient_lighting → candle_positions`。修改並儲存一次，兩個場景就會同步更新。可在 `scenes/altar.tscn` 或 `scenes/narrative.tscn` 查看與背景對齊的效果。
 
-1. 選取上表的 `candle_positions`，按「＋」搜尋並新增 `Marker2D`。
+1. 選取`candle_positions`，按「＋」搜尋並新增 `Marker2D`。
 2. 把十字中心拖到火焰上。複製標記並移動即可增加燭光，刪除標記即可移除。
 3. 選取上一層 `ambient_lighting`，勾選 **Lighting Enabled** 即可預覽。視需要調整下表選項，完成後儲存場景。遊戲執行時會自動播放動態燭光。
 
@@ -17,7 +14,7 @@
 | --- | --- |
 | Lighting Enabled | 關閉可還原原圖。刪除所有標記仍會保留環境色。 |
 | Ambient Color | 選擇背景環境色。 |
-| Ambient Strength | 環境色強度，預設 50%。往左拖至 0% 可還原背景原色，往右拖至 100% 可套用完整環境色。燭光仍會亮。 |
+| Ambient Strength | 環境色強度，祭壇與劇情共用 20%（元件預設 50%）。往左拖至 0% 可還原背景原色，往右拖至 100% 可套用完整環境色。燭光仍會亮。 |
 | Light Color、Light Radius | 調整光色與光暈半徑，預設半徑為 320 像素。 |
 | Base Energy、Energy Variation | 調整基礎亮度與明暗變化幅度。 |
 | Flicker Speed、Sway Amount | 調整閃動速度與光心移動幅度。 |
@@ -27,7 +24,7 @@
 
 The main screen tiles its menu pattern on layer -2. Each gameplay screen has its own environment on layer -1, with one lighting instance under the full-rect background. The environment follows the screen's visibility. All interactive controls and portraits stay on the default canvas. Keep the lighting instance at the background origin with identity transform.
 
-The narrative screen reuses one marker layout across all dialogue backgrounds. Review the layout if new background artwork is introduced.
+Both screens instance altar_background.tscn. Its target_background limits the effect to the altar texture.
 
 Markers use the 1920 × 1080 design layout. The component accounts for centered cropping in Keep Aspect Covered and resizing in Scale when directly under a TextureRect. Other modes use ordinary inherited transforms. The editor markers themselves stay in design coordinates when the rectangle is resized. Use a separate marker layout for different artwork. The light radius and sway are local pixels before parent scaling.
 

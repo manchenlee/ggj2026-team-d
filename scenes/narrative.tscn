@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/narrative.gd" id="1"]
 
-[ext_resource type="Texture2D" path="res://assets/backgrounds/altar_background.png" id="background"]
-
 [ext_resource type="Script" path="res://scenes/environment_layer.gd" id="environment"]
-[ext_resource type="PackedScene" path="res://scenes/ambient_lighting.tscn" id="lighting"]
+[ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
 
 [node name="narrative" type="Control"]
 anchors_preset = 15
@@ -19,16 +17,9 @@ script = ExtResource("1")
 layer = -1
 script = ExtResource("environment")
 
-[node name="background" type="TextureRect" parent="environment"]
+[node name="background" parent="environment" instance=ExtResource("background")]
 unique_name_in_owner = true
-anchor_right = 1.0
-anchor_bottom = 1.0
-expand_mode = 1
-texture = ExtResource("background")
-stretch_mode = 6
-
-[node name="ambient_lighting" parent="environment/background" instance=ExtResource("lighting")]
-lighting_enabled = false
+mouse_filter = 0
 
 [node name="portrait" type="TextureRect" parent="."]
 unique_name_in_owner = true
@@ -83,4 +74,5 @@ text = "下一句"
 size_flags_horizontal = 8
 custom_minimum_size = Vector2(220, 76)
 
+[editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]

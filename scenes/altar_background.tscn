@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ambient_lighting.tscn" id="lighting"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/altar_background.png" id="background"]
+
+[node name="background" type="TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ambient_lighting" parent="." instance=ExtResource("lighting")]
+target_background = ExtResource("background")
+ambient_strength = 20.0
+editor_animated_preview = true
+
+[node name="Marker2D" type="Marker2D" parent="ambient_lighting/candle_positions" index="0" unique_id=1839435926]
+position = Vector2(149, 591)
+
+[node name="Marker2D2" type="Marker2D" parent="ambient_lighting/candle_positions" index="1" unique_id=1688493985]
+position = Vector2(287, 356)
+
+[node name="Marker2D3" type="Marker2D" parent="ambient_lighting/candle_positions" index="2" unique_id=1638075609]
+position = Vector2(1632, 358)
+
+[node name="Marker2D4" type="Marker2D" parent="ambient_lighting/candle_positions" index="3" unique_id=202988099]
+position = Vector2(1767, 596)
+
+[editable path="ambient_lighting"]

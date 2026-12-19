@@ -2,13 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
-[ext_resource type="Texture2D" uid="uid://cpmi1ukjbs2im" path="res://assets/backgrounds/altar_background.png" id="background"]
+[ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
 [ext_resource type="Script" uid="uid://dkuxuo3302al" path="res://scenes/environment_layer.gd" id="environment"]
 [ext_resource type="Texture2D" uid="uid://byqhtdyx7dvi7" path="res://assets/divination/hand_idle.png" id="hand_idle"]
 [ext_resource type="Texture2D" uid="uid://bxjvfgtsdllsx" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
-[ext_resource type="PackedScene" path="res://scenes/ambient_lighting.tscn" id="lighting"]
 
 [node name="altar" type="Control" unique_id=1927281594]
 layout_mode = 3
@@ -25,33 +24,9 @@ roll_y_offset = 224.0
 layer = -1
 script = ExtResource("environment")
 
-[node name="background" type="TextureRect" parent="environment" unique_id=2116940929]
+[node name="background" parent="environment" unique_id=1672193267 instance=ExtResource("background")]
 unique_name_in_owner = true
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("background")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="ambient_lighting" parent="environment/background" unique_id=680229235 instance=ExtResource("lighting")]
-ambient_strength = null
-editor_animated_preview = true
-
-[node name="Marker2D" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="0" unique_id=1839435926]
-position = Vector2(149, 591)
-
-[node name="Marker2D2" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="1" unique_id=1688493985]
-position = Vector2(287, 356)
-
-[node name="Marker2D3" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="2" unique_id=1638075609]
-position = Vector2(1632, 358)
-
-[node name="Marker2D4" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="3" unique_id=202988099]
-position = Vector2(1767, 596)
 
 [node name="hand" type="TextureRect" parent="." unique_id=2018196741]
 unique_name_in_owner = true
@@ -229,4 +204,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "繼續"
 
+[editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]
