@@ -22,6 +22,8 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 		_fade.kill()
 	%reveal.visible = false
 	source = phase
+	%dream_background.visible = phase == GameManager.Phase.DREAM
+	%background.visible = not %dream_background.visible
 	lines = dialogue
 	index = 0
 	_show_line()

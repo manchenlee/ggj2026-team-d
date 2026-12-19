@@ -1,4 +1,4 @@
-"""Import the first day from three read-only worksheet CSV exports."""
+"""Import the first day from four read-only worksheet CSV exports."""
 import argparse
 import csv
 import json
@@ -16,6 +16,9 @@ NAMES = {
         priest familiar memory closing""",
     "lust": """opening wake grill sleeve offer choice arm joke laughter heat drink coat
         waiter water thanks glance familiar distraction gone pause sip memory closing""",
+    "wealth": """opening wake room fountain clothes question fabric card purchase payment
+        handbag reply accessories tea unpack zipper habit service past face name
+        answer static blur nap door memory closing""",
 }
 
 
@@ -56,6 +59,7 @@ def import_day(args):
         "bedtime": section("bedtime", common[12:], "神明廳"),
         "power": section("power", read(args.power), "戶外"),
         "lust": section("lust", read(args.lust), "男公關俱樂部"),
+        "wealth": section("wealth", read(args.wealth), "豪華房間"),
     }
     lines = [line for entry in story.values() for line in entry["dialogue"]]
     strings = {line["id"]: line["text"] for line in lines}
@@ -72,7 +76,7 @@ def import_day(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for sheet in ("common", "power", "lust"):
+    for sheet in ("common", "power", "lust", "wealth"):
         parser.add_argument(sheet)
     parser.add_argument("--godot", default="godot")
     import_day(parser.parse_args())

@@ -18,13 +18,13 @@ A–E 欄依序為角色、對話、場景、流程演出和無標題的選項�
 
 ## 更新第一天
 
-依序提供「每天的共同事件」、「權慾線_DAY1夢境」、「愛慾線_DAY1夢境」三份 UTF-8 CSV，使用與序章相同的 Godot 和 LocalizationSync。
+依序提供「每天的共同事件」、「權慾線_DAY1夢境」、「愛慾線_DAY1夢境」、「財慾線_DAY1夢境」四份 UTF-8 CSV，使用與序章相同的 Godot 和 LocalizationSync。
 
 ```sh
-python3 -B tools/import_day_one.py common.csv power.csv lust.csv --godot /Applications/Godot.app/Contents/MacOS/Godot
+python3 -B tools/import_day_one.py common.csv power.csv lust.csv wealth.csv --godot /Applications/Godot.app/Contents/MacOS/Godot
 ```
 
-共同事件只讀到第 17 列，兩張夢境讀取全部台詞。data/day_one.json 的 intro 為共同開場，good 為巧克力，bad 為洋芋片，bedtime 為兩種供品共用的睡前對話，power 和 lust 分別為兩條夢境。空白角色名保留為空字串。scene 與 cue 保存場景及演出註記。增刪或重排台詞時同步檢查 NAMES 語意 ID，匯入失敗會保留舊檔。
+共同事件只讀到第 17 列，三張夢境讀取全部台詞。data/day_one.json 的 intro 為共同開場，good 為巧克力，bad 為洋芋片，bedtime 為兩種供品共用的睡前對話，power、lust、wealth 分別為權慾、愛慾、財慾夢境。空白角色名保留為空字串。scene 與 cue 保存場景及演出註記。增刪或重排台詞時同步檢查 NAMES 語意 ID，匯入失敗會保留舊檔。
 
 ## 劇本
 

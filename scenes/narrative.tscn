@@ -32,6 +32,14 @@ script = ExtResource("environment")
 unique_name_in_owner = true
 mouse_filter = 0
 
+[node name="dream_background" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
 [node name="portrait" type="TextureRect" parent="."]
 unique_name_in_owner = true
 anchor_right = 1.0

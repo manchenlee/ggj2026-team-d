@@ -44,13 +44,13 @@ func load_all() -> bool:
 
 
 func _load_day_one() -> bool:
-	for key in ["intro", "good", "bad", "bedtime", "power", "lust"]:
+	for key in ["intro", "good", "bad", "bedtime"] + GameManager.ROUTES:
 		if not _identified_dialogue(_child(day_one, key)):
 			return _invalid("day_one/" + key)
 	for choice in ["good", "bad"]:
 		if day_one[choice].dialogue.size() != 5:
 			return _invalid("day_one/" + choice)
-	for route in ["power", "lust"]:
+	for route in GameManager.ROUTES:
 		if not dreams.has(route) or not dreams[route] is Dictionary:
 			return _invalid("dreams/" + route)
 		dreams[route]["1"] = {"positive": day_one[route], "negative": day_one[route]}

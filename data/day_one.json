@@ -477,5 +477,205 @@
         "cue": "閉上眼睛黑幕淡入"
       }
     ]
+  },
+  "wealth": {
+    "dialogue": [
+      {
+        "id": "day_one_wealth_opening",
+        "text": "……",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": "張開眼睛黑幕淡出"
+      },
+      {
+        "id": "day_one_wealth_wake",
+        "text": "睜開眼睛，我發現自己躺在一張大得可以打滾三圈的床上。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_room",
+        "text": "床邊是金色的柱子，窗外還有一座噴水池。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_fountain",
+        "text": "……我家什麼時候有噴水池了？",
+        "scene": "豪華房間",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_clothes",
+        "text": "我才剛起床，門外就有人推著一整排衣服進來。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_question",
+        "text": "小姐，這是您昨天看中的新款，請問要買哪一件？",
+        "scene": "豪華房間",
+        "speaker": "執事",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_fabric",
+        "text": "我看了看，每件衣服確實都十分精美，材質也很高級。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_card",
+        "text": "我毫不猶豫往床頭櫃伸手拿起黑卡，遞給他。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_purchase",
+        "text": "全部留下，然後那幾雙鞋子也要。",
+        "scene": "豪華房間",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_payment",
+        "text": "刷卡機嗶了一聲，接著出現「交易成功」的通知。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_handbag",
+        "text": "我還記得，昨天我也有看中那款棕色的包包，也幫我刷那件。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_reply",
+        "text": "了解了。",
+        "scene": "豪華房間",
+        "speaker": "執事",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_accessories",
+        "text": "接下來一整天，我請女僕們將新款的飾品送進來、挑選後刷了又刷。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_tea",
+        "text": "下午茶時間，執事也將甜點直接送進我的房內。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_unpack",
+        "text": "我正在拆開剛送來的新包端詳，執事替我把東西放進去。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_zipper",
+        "text": "他把拉鍊拉到一半，留了個我伸手就能摸到東西的開口。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_habit",
+        "text": "……咦？你怎麼知道我習慣這樣放？",
+        "scene": "豪華房間",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_service",
+        "text": "因為我從很久以前就開始服侍妳了，小姐有什麼習慣我都清楚。",
+        "scene": "豪華房間",
+        "speaker": "執事",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_past",
+        "text": "很久以前？我以前又沒住過這種地方。",
+        "scene": "豪華房間",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_face",
+        "text": "我抬起頭，剛才那些包我連縫線是什麼顏色都記得，他的臉卻怎麼看都看不清楚。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_name",
+        "text": "等一下……我平常都怎麼叫你？",
+        "scene": "豪華房間",
+        "speaker": "我",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_answer",
+        "text": "小姐真愛說笑，我是■■■啊。",
+        "scene": "豪華房間",
+        "speaker": "執事",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_static",
+        "text": "應該是名字的那幾個字，就像電台雜訊般聽不清楚。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_blur",
+        "text": "──就像是被刻意抹糊一般。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_nap",
+        "text": "……小姐看起來是累了，先睡個午覺吧，晚餐時間我會再叫妳起來。",
+        "scene": "豪華房間",
+        "speaker": "執事",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_door",
+        "text": "他幫我把被子蓋好、收好包包後，關上了房門。",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_memory",
+        "text": "我望著床鋪的天蓋，無論怎麼努力思索那個名字，卻怎麼也想不起來……",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": ""
+      },
+      {
+        "id": "day_one_wealth_closing",
+        "text": "……",
+        "scene": "豪華房間",
+        "speaker": "",
+        "cue": "閉上眼睛黑幕淡入"
+      }
+    ]
   }
 }

@@ -46,6 +46,12 @@ func _click(position: Vector2) -> void:
 
 
 func _read(lines: Array) -> void:
+	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
+	var dreaming := game.phase == PHASE.DREAM
+	_check(white.is_visible_in_tree() == dreaming, "White backdrop only during dreams")
+	if dreaming:
+		_check(white.color == Color.WHITE, "White dream background")
+		_check(white.get_global_rect() == main.get_global_rect(), "Full screen dream background")
 	for line in lines:
 		if line.get("background", "") == "":
 			var background: TextureRect = main.get_node("narrative").get_node("%background")
@@ -515,7 +521,7 @@ func _play(route: String, good: bool) -> void:
 			_check(game.phase == PHASE.OFFERING_REPLY, "Shared bedtime before dream")
 			_read(story.day_one.bedtime.dialogue)
 		await _check_fade(PHASE.DREAM)
-		if day == 1 and route in ["power", "lust"]:
+		if day == 1:
 			_read(story.day_one[route].dialogue)
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
