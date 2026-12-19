@@ -7,9 +7,11 @@
 1. 在 title 按開始遊戲。narrative 播放序章，route_selection 選定性慾、財慾或權慾。
 2. altar 每日只接受一份供品。擲筊一次後就記錄結果，按繼續進入夢境。
 3. narrative 根據路線、當天與當次結果播放夢境。返回祭壇後，當天的奇蹟會留在畫面上等待玩家按繼續。
-4. 非最後一天才增加天數。最後一天則依成功次數判定該路線的好壞結局。讀完回到標題，下次開始時清空紀錄及奇蹟。
+4. 非最後一天才增加天數。最後一天則依正向結果次數判定該路線的好壞結局。讀完回到標題，下次開始時清空紀錄及奇蹟。
 
-core/game_manager.gd 集中管理狀態與階段，成功與失敗次數分別用 history.count("success") 和 history.count("failure") 取得。core/divination.gd 獨立擲筊，可設定 rng.seed 重播亂數。scenes/main.gd 串接畫面訊號和資料。narrative/narrative_loader.gd 啟動時驗證離線內容。資料規格見 [DATA_FORMAT.md](DATA_FORMAT.md)。
+core/game_manager.gd 集中管理狀態與階段，正向與負向結果的次數分別用 history.count("positive") 和 history.count("negative") 取得。core/divination.gd 獨立擲筊，可設定 rng.seed 重播亂數。scenes/main.gd 串接畫面訊號和資料。narrative/narrative_loader.gd 啟動時驗證離線內容。資料規格見 [DATA_FORMAT.md](DATA_FORMAT.md)。
+
+擲筊結果 positive（正向結果）與 negative（負向結果）僅代表敘事傾向，兩者都會進入夢境並觸發奇蹟。供品與結局仍使用 good 和 bad。
 
 ## 暫定參數
 
@@ -18,15 +20,15 @@ core/game_manager.gd 集中管理狀態與階段，成功與失敗次數分別�
 | 欄位 | 預設 | 用途 |
 | --- | --- | --- |
 | total_days | 3 | 可設 1 到 5 天 |
-| good_probability | 0.8 | 良好供品成功率 |
-| bad_probability | 0.2 | 不良供品成功率，必須低於良好供品 |
-| success_fraction_to_exceed | 0.5 | 成功比例須嚴格超過此值，平手為壞結局 |
+| good_offering_positive_probability | 0.8 | 良好供品出現正向結果的機率 |
+| bad_offering_positive_probability | 0.2 | 不良供品出現正向結果的機率，必須低於良好供品 |
+| positive_ratio_threshold | 0.5 | 正向結果比例須嚴格超過此值，平手為壞結局 |
 | replace_miracles | true | 顯示新奇蹟時替換前次物件。關閉時請錯開各日座標 |
 | debug_enabled | false | 限除錯版本使用 |
 
 ## 驗證
 
-開啟 debug_enabled 後，標題按 3 或 5 選天數。開始後每次擲筊前按 1 強制下一次成功、2 強制下一次失敗、0 恢復隨機。按 I 在輸出面板查看路線、日期、總天數、階段、歷史與下一次指定結果。三條路線各跑一次全成功及全失敗即可看到六個結局。
+開啟 debug_enabled 後，標題按 3 或 5 選天數。開始後每次擲筊前按 1 強制下一次為正向結果、2 強制下一次為負向結果、0 恢復隨機。按 I 在輸出面板查看路線、日期、總天數、階段、歷史與下一次指定結果。每條路線玩兩次，一次全部指定正向結果，另一次全部指定負向結果，即可看到六個結局。
 
 將 Godot 4.6.2 執行檔放入 PATH 並命名為 godot。使用 tools_requirements.txt 指定的 gdtoolkit。從專案根目錄執行以下指令。
 
@@ -41,6 +43,6 @@ godot --headless --export-release Web /tmp/ggj_web/index.html
 python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 ```
 
-測試交替指定成功與失敗，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查兩種供品的成功率。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
+測試交替指定正向與負向結果，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查兩種供品各自出現正向結果的機率。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
 
 既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。

@@ -6,7 +6,7 @@ signal changed
 enum Phase { TITLE, PROLOGUE, ROUTE_SELECTION, OFFERING, DIVINATION, DREAM, MIRACLE, ENDING }
 
 const ROUTES := ["lust", "wealth", "power"]
-const RESULTS := ["success", "failure"]
+const RESULTS := ["positive", "negative"]
 
 var config: GameConfig
 var divination := Divination.new()
@@ -82,7 +82,7 @@ func finish_miracle() -> void:
 
 
 func ending_id() -> String:
-	var good := history.count("success") > config.total_days * config.success_fraction_to_exceed
+	var good := history.count("positive") > config.total_days * config.positive_ratio_threshold
 	return route + ("_good" if good else "_bad")
 
 

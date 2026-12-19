@@ -5,11 +5,11 @@ data 內為 UTF-8 JSON 暫代資料。這批原型資料可直接調整後重啟
 ## 劇本
 
 - prologue.json 根物件含 dialogue。
-- dreams.json 依序以 lust、wealth、power 其中之一，字串 "1" 到 "5"，以及 success 或 failure 索引。即使只玩三天也需保留五天資料。
+- dreams.json 依序以 lust、wealth、power 其中之一，字串 "1" 到 "5"，以及 positive 或 negative 索引。即使只玩三天也需保留五天資料。
 - endings.json 使用路線加 _good 或 _bad，例如 wealth_good。
 - ui.json 管理祭壇的動態文字，day 依序保留 %d、%d、%s。固定按鈕文字在各場景。
 
-例如要修改財慾第二天失敗的夢境，在 dreams.json 找到 wealth → "2" → failure，替換該物件的 dialogue 陣列。依序新增每句，speaker 可為空字串，text 不可空白。每句可指定 background 與 portrait，未填就清除該圖。
+例如要修改財慾第二天出現負向結果時的夢境，在 dreams.json 找到 wealth → "2" → negative，替換該物件的 dialogue 陣列。依序新增每句，speaker 可為空字串，text 不可空白。每句可指定 background 與 portrait，未填就清除該圖。
 
 ```json
 {
@@ -27,12 +27,12 @@ miracles.json 使用與夢境相同的索引。每個分支至少一個物件，
 ```json
 {
   "objects": [
-    {"id": "wealth_day2_failure", "texture": "", "position": [0, 0],
-     "placeholder_label": "【暫代】財慾・第 2 天・失敗奇蹟"}
+    {"id": "wealth_day2_negative", "texture": "", "position": [0, 0],
+     "placeholder_label": "【暫代】財慾・第 2 天・負向結果・奇蹟"}
   ]
 }
 ```
 
-將授權可用的執行期圖片匯入 assets 下對應分類，保留原稿並記錄作者與授權。將 texture、background 或 portrait 填為完整路徑，例如 res://assets/altar/wealth_day2_failure.png。奇蹟圖按比例置中於 760 × 360 區域。空白或遺失時顯示 placeholder_label，對話圖片則留白。無效路徑會產生 ART_MISSING 警告。
+將授權可用的執行期圖片匯入 assets 下對應分類，保留原稿並記錄作者與授權。將 texture、background 或 portrait 填為完整路徑，例如 res://assets/altar/wealth_day2_negative.png。奇蹟圖按比例置中於 760 × 360 區域。空白或遺失時顯示 placeholder_label，對話圖片則留白。無效路徑會產生 ART_MISSING 警告。
 
 調整 scenes/narrative.tscn 的 stage、scenes/altar.tscn 的 display 或標題與路線場景即可更換版面。保留腳本使用的唯一節點名稱與訊號。修改後執行 GAME_DESIGN.md 的驗證指令。若啟動失敗，依 JSON_INVALID 行號或 CONTENT_INVALID 分支修正資料。

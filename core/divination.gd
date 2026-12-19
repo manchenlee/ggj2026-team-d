@@ -10,5 +10,9 @@ func roll(offering: String, config: GameConfig) -> String:
 		var result := forced_result
 		forced_result = ""
 		return result
-	var chance := config.good_probability if offering == "good" else config.bad_probability
-	return "success" if chance == 1 or rng.randf() < chance else "failure"
+	var chance := (
+		config.good_offering_positive_probability
+		if offering == "good"
+		else config.bad_offering_positive_probability
+	)
+	return "positive" if chance == 1 or rng.randf() < chance else "negative"

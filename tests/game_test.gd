@@ -31,6 +31,8 @@ func _read(lines: Array) -> void:
 
 func _run() -> void:
 	main = preload("res://scenes/main.tscn").instantiate()
+	main.settings = main.settings.duplicate()
+	main.settings.debug_enabled = true
 	root.add_child(main)
 	await process_frame
 	game = main.game
@@ -38,14 +40,24 @@ func _run() -> void:
 		quit(1)
 		return
 	_test_rng()
-	game.config.debug_enabled = true
+	_debug_key(KEY_2)
+	_debug_key(KEY_0)
+	_check(game.divination.forced_result.is_empty(), "Restore random divination")
 	for days in [3, 5]:
-		game.config.total_days = days
+		_debug_key(KEY_3 if days == 3 else KEY_5)
+		_check(game.config.total_days == days, "Debug day count")
 		for route in GameManager.ROUTES:
 			for good in [true, false]:
 				_play(route, good)
 	print("12 playthroughs, failures: ", failures)
 	quit(int(failures > 0))
+
+
+func _debug_key(key: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.pressed = true
+	root.push_input(event)
 
 
 func _test_rng() -> void:
@@ -56,13 +68,15 @@ func _test_rng() -> void:
 	var roller := Divination.new()
 	for offering in ["good", "bad"]:
 		roller.rng.seed = 42
-		var wins := 0
+		var positive_count := 0
 		for i in 10000:
-			wins += int(roller.roll(offering, settings) == "success")
+			positive_count += int(roller.roll(offering, settings) == "positive")
 		var expected := (
-			settings.good_probability if offering == "good" else settings.bad_probability
+			settings.good_offering_positive_probability
+			if offering == "good"
+			else settings.bad_offering_positive_probability
 		)
-		_check(absf(float(wins) / 10000 - expected) < 0.02, offering)
+		_check(absf(float(positive_count) / 10000 - expected) < 0.02, offering)
 
 
 func _play(route: String, good: bool) -> void:
@@ -80,11 +94,13 @@ func _play(route: String, good: bool) -> void:
 		game.offer("good" if good else "bad")
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
-		var result := "success" if (day % 2 == 1) == good else "failure"
-		game.divination.forced_result = result
+		var result := "positive" if (day % 2 == 1) == good else "negative"
+		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_press("altar", "roll")
 		game.roll()
 		_check(game.history.size() == day and game.result == result, "Roll")
+		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
+		_check(main.get_node("altar").get_node("%message").text == story.ui[result], "Result label")
 		_press("altar", "proceed")
 		_read(story.dreams[route][str(day)][result].dialogue)
 		var objects: Node = main.get_node("altar").get_node("%objects")

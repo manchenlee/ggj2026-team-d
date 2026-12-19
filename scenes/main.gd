@@ -54,9 +54,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	match event.keycode:
 		KEY_1:
-			game.divination.forced_result = "success"
+			game.divination.forced_result = "positive"
 		KEY_2:
-			game.divination.forced_result = "failure"
+			game.divination.forced_result = "negative"
 		KEY_0:
 			game.divination.forced_result = ""
 		KEY_3, KEY_5:
