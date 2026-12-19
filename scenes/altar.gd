@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 
 signal offered(value: String)
 signal rolled

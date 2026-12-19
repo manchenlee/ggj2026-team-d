@@ -129,6 +129,13 @@ func _play(route: String, good: bool) -> void:
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
 	_read(story.prologue.dialogue)
 	_press("route_selection", route)
+	await process_frame
+	var altar_background: Control = main.get_node("altar").get_node("%background")
+	_check(altar_background.get_global_rect() == main.get_global_rect(), "Full altar background")
+	var caption: Control = main.get_node("altar").get_node("%caption")
+	var layer: Control = main.get_node("altar").get_node("%objects")
+	_check(layer.size.y > 0 and layer.size == caption.size, "Altar object layer")
+	_check(layer.get_global_rect().get_center().x == main.size.x / 2, "Centered altar")
 	game.choose_route("invalid")
 	for day in range(1, game.config.total_days + 1):
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")

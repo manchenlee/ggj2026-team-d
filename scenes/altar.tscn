@@ -4,40 +4,65 @@
 
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
 
-[node name="altar" type="VBoxContainer"]
-custom_minimum_size = Vector2(1240, 0)
-theme_override_constants/separation = 26
+[node name="altar" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="status" type="Label" parent="."]
+[node name="background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="content" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = 64.0
+offset_right = 620.0
+offset_bottom = -64.0
+theme_override_constants/separation = 26
+
+[node name="status" type="Label" parent="content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 44
 text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="probability_bar" type="Control" parent="."]
+[node name="probability_bar" type="Control" parent="content"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(880, 78)
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("2")
 
-[node name="display" type="PanelContainer" parent="."]
+[node name="display" type="Control" parent="content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 450)
+size_flags_vertical = 3
 
-[node name="caption" type="Label" parent="display"]
+[node name="caption" type="Label" parent="content/display"]
+anchor_right = 1.0
+anchor_bottom = 1.0
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 54
 text = "祭壇"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="objects" type="Control" parent="display"]
+[node name="objects" type="Control" parent="content/display"]
+anchor_right = 1.0
+anchor_bottom = 1.0
 unique_name_in_owner = true
 
-[node name="message" type="Label" parent="."]
+[node name="message" type="Label" parent="content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = ""
@@ -45,39 +70,39 @@ horizontal_alignment = 1
 vertical_alignment = 1
 custom_minimum_size = Vector2(0, 70)
 
-[node name="choices" type="HBoxContainer" parent="."]
+[node name="choices" type="HBoxContainer" parent="content"]
 unique_name_in_owner = true
 theme_override_constants/separation = 28
 
-[node name="good" type="Button" parent="choices"]
+[node name="good" type="Button" parent="content/choices"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "良好供品"
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 86)
 
-[node name="bad" type="Button" parent="choices"]
+[node name="bad" type="Button" parent="content/choices"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "不良供品"
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 86)
 
-[node name="roll" type="Button" parent="."]
+[node name="roll" type="Button" parent="content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "擲筊"
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 84)
 
-[node name="proceed" type="Button" parent="."]
+[node name="proceed" type="Button" parent="content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "繼續"
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 84)
 
-[node name="finish" type="Button" parent="."]
+[node name="finish" type="Button" parent="content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "繼續"

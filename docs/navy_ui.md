@@ -21,3 +21,7 @@ During dialogue, the background covers the 16:9 canvas and may crop at the
 edges. Lines without background art show the default pattern. Portraits keep
 their proportions behind the full-width bottom dialogue panel. Long lines
 scroll separately so the advance button stays visible.
+
+The altar uses the same full-screen pattern for offerings, divination and
+miracles. To use dedicated artwork, assign a texture to the background node
+in `scenes/altar.tscn`. It covers the canvas while keeping its aspect ratio.
