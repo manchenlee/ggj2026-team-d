@@ -13,15 +13,22 @@ core/game_manager.gd 集中管理狀態與階段，正向與負向結果的次�
 
 擲筊結果 positive（正向結果）與 negative（負向結果）僅代表敘事傾向，兩者都會進入夢境並觸發奇蹟。供品與結局仍使用 good 和 bad。
 
+## 機率偏移條
+
+新遊戲從 50 開始。祭壇上方的數字表示左側白色占比，右側為黑色。選良好供品往右移，不良供品往左移，指針、數字與分界同步預覽。擲筊結束才鎖定，隔天沿用。動畫預設 0.4 秒，可在 altar 場景的 probability_bar 節點調整 duration。
+
+本次正向機率取供品基礎機率，加上「上次鎖定值 − 50」個百分點，限制在 0% 到 100%。例如第一天選良好供品，正向機率為 80%，擲筊後鎖定 55。第二天選良好供品為 85%，選不良供品為 25%。條上數字顯示累積偏移位置。
+
 ## 暫定參數
 
 在 Inspector 開啟 config/game_config.tres，修改並儲存，重新執行。預設值在 config/game_config.gd。
 
 | 欄位 | 預設 | 用途 |
 | --- | --- | --- |
+| offering_shift | 5 | 每份供品的偏移量，可設 1 到 50 點，累積值限制在 0 到 100 |
 | total_days | 3 | 可設 1 到 5 天 |
-| good_offering_positive_probability | 0.8 | 良好供品出現正向結果的機率 |
-| bad_offering_positive_probability | 0.2 | 不良供品出現正向結果的機率，必須低於良好供品 |
+| good_offering_positive_probability | 0.8 | 良好供品出現正向結果的基礎機率 |
+| bad_offering_positive_probability | 0.2 | 不良供品出現正向結果的基礎機率，必須低於良好供品 |
 | positive_ratio_threshold | 0.5 | 正向結果比例須嚴格超過此值，平手為壞結局 |
 | replace_miracles | true | 顯示新奇蹟時替換前次物件。關閉時請錯開各日座標 |
 | debug_enabled | false | 限除錯版本使用 |
@@ -43,6 +50,6 @@ godot --headless --export-release Web /tmp/ggj_web/index.html
 python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 ```
 
-測試交替指定正向與負向結果，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查兩種供品各自出現正向結果的機率。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
+測試交替指定正向與負向結果，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查兩種供品各自出現正向結果的基礎機率。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
 
 既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。

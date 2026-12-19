@@ -18,6 +18,11 @@ func _ready() -> void:
 
 func render(game: GameManager, ui: Dictionary) -> void:
 	%status.text = ui.day % [game.day, game.config.total_days, ui[game.route]]
+	%probability_bar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION]
+	if game.phase == PHASE.OFFERING:
+		%probability_bar.show_bias(game.locked_bias, false)
+	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
+		%probability_bar.show_bias(game.preview_bias, true)
 	%choices.visible = game.phase == PHASE.OFFERING
 	%roll.visible = game.phase == PHASE.DIVINATION and game.result.is_empty()
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()

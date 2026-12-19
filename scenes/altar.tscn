@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/altar.gd" id="1"]
 
+[ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
+
 [node name="altar" type="VBoxContainer"]
 custom_minimum_size = Vector2(1240, 0)
 theme_override_constants/separation = 26
@@ -13,6 +15,13 @@ theme_override_font_sizes/font_size = 44
 text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="probability_bar" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(880, 78)
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("2")
 
 [node name="display" type="PanelContainer" parent="."]
 unique_name_in_owner = true

@@ -40,6 +40,7 @@ func _run() -> void:
 		quit(1)
 		return
 	_test_rng()
+	_test_carryover()
 	_debug_key(KEY_2)
 	_debug_key(KEY_0)
 	_check(game.divination.forced_result.is_empty(), "Restore random divination")
@@ -48,7 +49,7 @@ func _run() -> void:
 		_check(game.config.total_days == days, "Debug day count")
 		for route in GameManager.ROUTES:
 			for good in [true, false]:
-				_play(route, good)
+				await _play(route, good)
 	print("12 playthroughs, failures: ", failures)
 	quit(int(failures > 0))
 
@@ -79,7 +80,35 @@ func _test_rng() -> void:
 		_check(absf(float(positive_count) / 10000 - expected) < 0.02, offering)
 
 
+func _test_carryover() -> void:
+	var settings := GameConfig.new()
+	settings.offering_shift = 0
+	_check(not settings.is_valid(), "Zero shift accepted")
+	settings.offering_shift = 5
+	for first in ["good", "bad"]:
+		var positives := 0
+		for i in 10000:
+			var run := GameManager.new(settings)
+			run.divination.rng.seed = i
+			run.start()
+			run.finish_dialogue(PHASE.PROLOGUE)
+			run.choose_route("lust")
+			run.offer(first)
+			run.roll()
+			run.enter_dream()
+			run.finish_dialogue(PHASE.DREAM)
+			run.finish_miracle()
+			run.offer("good")
+			run.roll()
+			positives += int(run.result == "positive")
+			_check(run.locked_bias == (60 if first == "good" else 50), "Two-day shift")
+		var expected := 0.85 if first == "good" else 0.75
+		_check(absf(positives / 10000.0 - expected) < 0.02, "Carryover " + first)
+
+
 func _play(route: String, good: bool) -> void:
+	var bar: Control = main.get_node("altar").get_node("%probability_bar")
+	var locked := 50
 	var story: NarrativeLoader = main.story
 	_press("title", "start")
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
@@ -88,21 +117,35 @@ func _play(route: String, good: bool) -> void:
 	game.choose_route("invalid")
 	for day in range(1, game.config.total_days + 1):
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")
+		_check(game.locked_bias == locked and bar.is_visible_in_tree(), "Locked bias")
+		_check(is_equal_approx(bar.value, locked / 100.0), "Daily bar position")
 		game.roll()
 		_check(game.result == "", "Early roll")
 		_press("altar", "bad" if good else "good")
 		game.offer("good" if good else "bad")
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
+		var target := locked + (-5 if good else 5)
+		_check(game.locked_bias == locked and game.preview_bias == target, "Preview only")
+		if route == "lust" and day == 1:
+			await create_timer(bar.duration * 0.5).timeout
+			var distance := absf(bar.value * 100 - locked)
+			_check(distance > 0 and distance < 5, "Intermediate animation position")
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_press("altar", "roll")
 		game.roll()
+		locked = target
+		_check(game.locked_bias == locked and game.preview_bias == locked, "Commit once")
+		if route == "lust" and day <= 2:
+			await create_timer(bar.duration + 0.1).timeout
+			_check(is_equal_approx(bar.value, locked / 100.0), "Animation after roll")
 		_check(game.history.size() == day and game.result == result, "Roll")
 		_check(game.divination.forced_result.is_empty(), "Forced result persisted")
 		_check(main.get_node("altar").get_node("%message").text == story.ui[result], "Result label")
 		_press("altar", "proceed")
 		_read(story.dreams[route][str(day)][result].dialogue)
+		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		var objects: Node = main.get_node("altar").get_node("%objects")
 		var expected: Array = story.miracles[route][str(day)][result].objects
 		_check(game.day == day and objects.get_child_count() == expected.size(), "Miracle")

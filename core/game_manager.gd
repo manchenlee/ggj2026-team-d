@@ -5,6 +5,7 @@ signal changed
 
 enum Phase { TITLE, PROLOGUE, ROUTE_SELECTION, OFFERING, DIVINATION, DREAM, MIRACLE, ENDING }
 
+const NEUTRAL := 50
 const ROUTES := ["lust", "wealth", "power"]
 const RESULTS := ["positive", "negative"]
 
@@ -14,6 +15,14 @@ var phase := Phase.TITLE
 var route := ""
 var day := 1
 var offering := ""
+var locked_bias := NEUTRAL
+var preview_bias: int:
+	get:
+		if offering.is_empty() or not result.is_empty():
+			return locked_bias
+		var shift := config.offering_shift if offering == "good" else -config.offering_shift
+		return clampi(locked_bias + shift, 0, 100)
+
 var history: Array[String] = []
 var result: String:
 	get:
@@ -30,6 +39,7 @@ func start() -> void:
 	route = ""
 	day = 1
 	offering = ""
+	locked_bias = NEUTRAL
 	history.clear()
 	divination.forced_result = ""
 	_enter(Phase.PROLOGUE)
@@ -61,7 +71,9 @@ func offer(value: String) -> void:
 
 func roll() -> void:
 	if phase == Phase.DIVINATION and result.is_empty():
-		history.append(divination.roll(offering, config))
+		var target := preview_bias
+		history.append(divination.roll(offering, config, locked_bias - NEUTRAL))
+		locked_bias = target
 		changed.emit()
 
 
