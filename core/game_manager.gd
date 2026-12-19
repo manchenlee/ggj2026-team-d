@@ -16,7 +16,6 @@ enum Phase {
 	ENDING
 }
 
-const NEUTRAL := 50
 const ACTIONS := ["cast", "eat", "burn"]
 const ROUTES := ["lust", "wealth", "power"]
 const RESULTS := ["positive", "negative"]
@@ -28,13 +27,8 @@ var prologue_action := ""
 var route := ""
 var day := 1
 var offering := ""
-var locked_bias := NEUTRAL
-var preview_bias: int:
-	get:
-		if offering.is_empty() or not result.is_empty():
-			return locked_bias
-		return bias_for(offering)
-
+var baseline: int
+var locked_probability := 0
 var history: Array[String] = []
 var result: String:
 	get:
@@ -52,7 +46,8 @@ func start() -> void:
 	route = ""
 	day = 1
 	offering = ""
-	locked_bias = NEUTRAL
+	baseline = config.initial_baseline
+	locked_probability = 0
 	history.clear()
 	divination.forced_result = ""
 	_enter(Phase.PROLOGUE)
@@ -84,22 +79,23 @@ func choose_route(value: String) -> void:
 		_enter(Phase.OFFERING)
 
 
-func bias_for(choice: String) -> int:
-	var shift := config.offering_shift if choice == "good" else -config.offering_shift
-	return clampi(locked_bias + shift, 0, 100)
+func hover_preview(choice: String) -> int:
+	if phase != Phase.OFFERING or choice not in ["good", "bad"]:
+		return baseline
+	return _shifted_baseline(choice, config.hover_offset)
 
 
 func offer(value: String) -> void:
 	if phase == Phase.OFFERING and value in ["good", "bad"]:
 		offering = value
+		locked_probability = _shifted_baseline(value, config.offering_probability_offset)
 		_enter(Phase.DIVINATION)
 
 
 func roll() -> void:
 	if phase == Phase.DIVINATION and result.is_empty():
-		var target := preview_bias
-		history.append(divination.roll(offering, config, locked_bias - NEUTRAL))
-		locked_bias = target
+		history.append(divination.roll(locked_probability, config))
+		baseline = _shifted_baseline(offering, config.permanent_baseline_delta)
 		changed.emit()
 
 
@@ -115,6 +111,7 @@ func finish_miracle() -> void:
 		_enter(Phase.ENDING)
 	else:
 		day += 1
+		locked_probability = 0
 		offering = ""
 		_enter(Phase.OFFERING)
 
@@ -122,6 +119,10 @@ func finish_miracle() -> void:
 func ending_id() -> String:
 	var good := history.count("positive") > config.total_days * config.positive_ratio_threshold
 	return route + ("_good" if good else "_bad")
+
+
+func _shifted_baseline(choice: String, amount: int) -> int:
+	return clampi(baseline + (amount if choice == "good" else -amount), 0, 100)
 
 
 func _enter(next: Phase) -> void:

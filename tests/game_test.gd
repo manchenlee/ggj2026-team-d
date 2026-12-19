@@ -122,6 +122,7 @@ func _run() -> void:
 	_test_prologue()
 	_test_rng()
 	_test_carryover()
+	_test_limits()
 	_debug_key(KEY_2)
 	_debug_key(KEY_0)
 	_check(game.divination.forced_result.is_empty(), "Restore random divination")
@@ -168,24 +169,77 @@ func _test_rng() -> void:
 	_check(not settings.is_valid(), "Invalid day count accepted")
 	settings.total_days = 3
 	var roller := Divination.new()
-	for offering in ["good", "bad"]:
+	for chance in [0, 30, 70, 100]:
 		roller.rng.seed = 42
-		var positive_count := 0
+		var positives := 0
 		for i in 10000:
-			positive_count += int(roller.roll(offering, settings) == "positive")
-		var expected := (
-			settings.good_offering_positive_probability
-			if offering == "good"
-			else settings.bad_offering_positive_probability
-		)
-		_check(absf(float(positive_count) / 10000 - expected) < 0.02, offering)
+			positives += int(roller.roll(chance, settings) == "positive")
+		var tolerance := 0 if chance in [0, 100] else 200
+		_check(absi(positives - chance * 100) <= tolerance, "Sampling %d" % chance)
+	_test_sequence(
+		["good", "good", "good", "good", "good"], [70, 80, 90, 100, 100], [60, 70, 80, 90, 100]
+	)
+	_test_sequence(["bad", "bad", "bad", "bad", "bad"], [30, 20, 10, 0, 0], [40, 30, 20, 10, 0])
+	_test_sequence(
+		["good", "bad", "good", "bad", "good"], [70, 40, 70, 40, 70], [60, 50, 60, 50, 60]
+	)
+
+
+func _test_sequence(choices: Array, chances: Array, updated: Array) -> void:
+	var settings := GameConfig.new()
+	settings.total_days = 5
+	settings.debug_enabled = true
+	var run := GameManager.new(settings)
+	for forced in GameManager.RESULTS:
+		run.start()
+		_check(run.baseline == 50 and run.locked_probability == 0, "Reset baseline")
+		run.finish_dialogue(PHASE.PROLOGUE)
+		run.choose_action("cast")
+		run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
+		run.choose_route("lust")
+		for i in choices.size():
+			var before := run.baseline
+			_check(run.hover_preview(choices[i]) == updated[i], "Hover day %d" % run.day)
+			run.offer(choices[i])
+			run.offer("bad" if choices[i] == "good" else "good")
+			_check(run.baseline == before and run.locked_probability == chances[i], "Lock")
+			run.divination.forced_result = forced
+			run.roll()
+			run.roll()
+			_check(run.result == forced and run.history.size() == i + 1, "One result")
+			_check(run.baseline == updated[i], "Baseline day %d" % run.day)
+			run.enter_dream()
+			run.finish_dialogue(PHASE.DREAM)
+			run.finish_miracle()
+		run.finish_dialogue(PHASE.ENDING)
+
+
+func _test_limits() -> void:
+	for choice in ["good", "bad"]:
+		var settings := GameConfig.new()
+		var high: bool = choice == "good"
+		settings.initial_baseline = 95 if high else 5
+		var limit := 100 if high else 0
+		var run := GameManager.new(settings)
+		run.divination.rng.seed = 42
+		run.start()
+		run.finish_dialogue(PHASE.PROLOGUE)
+		run.choose_action("cast")
+		run.finish_dialogue(PHASE.PROLOGUE_BRANCH)
+		run.choose_route("lust")
+		_check(run.hover_preview(choice) == limit, "Clamp hover")
+		run.offer(choice)
+		_check(run.locked_probability == limit, "Clamp probability")
+		run.roll()
+		_check(run.result == ("positive" if high else "negative"), "Certain outcome")
+		_check(run.baseline == limit, "Clamp baseline")
 
 
 func _test_carryover() -> void:
 	var settings := GameConfig.new()
-	settings.offering_shift = 0
+	settings.permanent_baseline_delta = 0
 	_check(not settings.is_valid(), "Zero shift accepted")
-	settings.offering_shift = 10
+	settings.permanent_baseline_delta = 10
 	for first in ["good", "bad"]:
 		var positives := 0
 		for i in 10000:
@@ -204,8 +258,8 @@ func _test_carryover() -> void:
 			run.offer("good")
 			run.roll()
 			positives += int(run.result == "positive")
-			_check(run.locked_bias == (70 if first == "good" else 50), "Two-day shift")
-		var expected := 0.90 if first == "good" else 0.70
+			_check(run.baseline == (70 if first == "good" else 50), "Two-day shift")
+		var expected := 0.80 if first == "good" else 0.60
 		_check(absf(positives / 10000.0 - expected) < 0.02, "Carryover " + first)
 
 
@@ -311,11 +365,21 @@ func _play(route: String, good: bool) -> void:
 			var button: Button = altar.get_node("%" + choice)
 			_check(button.get_global_rect().end.y == baseline, "Shared offering baseline")
 			if day <= 2 and route == "lust" and good:
+				for i in 3:
+					button.mouse_entered.emit()
+					button.mouse_exited.emit()
 				button.mouse_entered.emit()
 				await create_timer(altar.hover_duration + 0.05).timeout
 				var delta: float = (bar.value * 100 - locked) * (1 if choice == "good" else -1)
-				_check(delta > 0 and delta < 10, "Partial hover in offering direction")
-				_check(game.preview_bias == locked and game.offering == "", "Visual only")
+				_check(is_equal_approx(delta, 10.0), "Hover direction and magnitude")
+				_check(
+					(
+						game.baseline == locked
+						and game.locked_probability == 0
+						and game.offering == ""
+					),
+					"Visual only"
+				)
 				if day == 1:
 					_check(
 						button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom"
@@ -348,7 +412,7 @@ func _play(route: String, good: bool) -> void:
 		_check(prompt.text == story.ui.offer, "Offering prompt")
 		_check(resting.position.y == altar.offering_y_offset, "Table offset")
 		_check(game.day == day and game.offering == "" and game.phase == PHASE.OFFERING, "Day")
-		_check(game.locked_bias == locked and bar.is_visible_in_tree(), "Locked bias")
+		_check(game.baseline == locked and bar.is_visible_in_tree(), "Locked bias")
 		_check(is_equal_approx(bar.value, locked / 100.0), "Daily bar position")
 		game.roll()
 		_check(game.result == "", "Early roll")
@@ -357,11 +421,16 @@ func _play(route: String, good: bool) -> void:
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
 		var target := locked + (-10 if good else 10)
-		_check(game.locked_bias == locked and game.preview_bias == target, "Preview only")
+		var chance := clampi(locked + (-20 if good else 20), 0, 100)
+		altar.get_node("%good").mouse_entered.emit()
+		altar.get_node("%bad").mouse_exited.emit()
+		_check(game.baseline == locked and game.locked_probability == chance, "Selection lock")
 		if route == "lust" and day == 1:
 			await create_timer(bar.duration * 0.5).timeout
 			var distance := absf(bar.value * 100 - locked)
-			_check(distance > 0 and distance < 10, "Intermediate animation position")
+			_check(distance > 0 and distance < 20, "Intermediate animation position")
+			await create_timer(bar.duration * 0.5 + 0.05).timeout
+			_check(is_equal_approx(bar.value, chance / 100.0), "Selected probability")
 		_check(hand.is_visible_in_tree(), "Hands ready")
 		var roll_y := resting.position.y
 		_check(roll_y == altar.roll_y_offset, "Ready offset")
@@ -374,11 +443,12 @@ func _play(route: String, good: bool) -> void:
 		_check(outcome.position.y == roll_y, "Start at ready position")
 		game.roll()
 		locked = target
-		_check(game.locked_bias == locked and game.preview_bias == locked, "Commit once")
+		_check(game.baseline == locked and game.locked_probability == chance, "Commit once")
 		if route == "lust" and day <= 2:
 			await create_timer(altar.result_duration * 0.5).timeout
+			_check(is_equal_approx(bar.value, chance / 100.0), "Hold during divination")
 			_check(outcome.position.y > 0 and outcome.position.y < roll_y * 0.5, "Ease out")
-			await create_timer(maxf(bar.duration, altar.result_duration) * 0.5 + 0.1).timeout
+			await create_timer(altar.result_duration * 0.5 + bar.duration + 0.1).timeout
 			_check(is_zero_approx(outcome.position.y), "Result at original position")
 			_check(is_equal_approx(bar.value, locked / 100.0), "Animation after roll")
 		_check(game.history.size() == day and game.result == result, "Roll")

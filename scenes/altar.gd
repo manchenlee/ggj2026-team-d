@@ -19,8 +19,6 @@ const POTATO_CHIPS := preload("res://assets/offerings/potato_chips.png")
 @export_range(1.0, 1.2, 0.01) var hover_scale: float = 1.05
 @export_range(0.05, 0.5, 0.01) var hover_duration: float = 0.15
 
-@export_range(0.05, 0.5, 0.05) var hover_bias_fraction: float = 0.3
-
 var _game: GameManager
 var _hover_motion: Dictionary[Button, Tween] = {}
 var _result_motion: Tween
@@ -50,9 +48,9 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	if game.phase == PHASE.OFFERING:
 		_set_offering(%good, _good_label, _good_item, CHOCOLATE if game.day == 1 else null)
 		_set_offering(%bad, _bad_label, _bad_item, POTATO_CHIPS if game.day == 1 else null)
-		%probability_bar.show_bias(game.locked_bias, false)
+		%probability_bar.show_bias(game.baseline, false)
 	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
-		%probability_bar.show_bias(game.preview_bias, true)
+		%probability_bar.show_bias(game.locked_probability, true)
 	_show_jiaobei(game)
 	%choices.visible = game.phase == PHASE.OFFERING
 	%roll.visible = game.phase == PHASE.DIVINATION and game.result.is_empty()
@@ -81,10 +79,10 @@ func _reset_hover(button: Button) -> void:
 func _hover_offering(button: Button, hovered: bool) -> void:
 	if not _game or _game.phase != PHASE.OFFERING or not button.is_visible_in_tree():
 		return
-	var target_bias := float(_game.locked_bias)
+	var target_bias := float(_game.baseline)
 	if hovered:
 		var choice := "good" if button == %good else "bad"
-		target_bias = lerpf(target_bias, _game.bias_for(choice), hover_bias_fraction)
+		target_bias = _game.hover_preview(choice)
 	%probability_bar.show_bias(target_bias, true, hover_duration)
 	if not button.icon:
 		return
@@ -117,9 +115,12 @@ func _show_jiaobei(game: GameManager) -> void:
 			%jiaobei_positive if %jiaobei_positive.visible else %jiaobei_negative
 		)
 		picture.position.y = %jiaobei_default.position.y
+		# A quick roll can interrupt the selection tween.
+		%probability_bar.show_bias(game.locked_probability, false)
 		_result_motion = create_tween()
 		_result_motion.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_result_motion.tween_property(picture, "position:y", 0.0, result_duration)
+		_result_motion.tween_callback(%probability_bar.show_bias.bind(game.baseline, true))
 
 
 func clear_objects() -> void:
