@@ -205,26 +205,27 @@ script = ExtResource("typing")
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
 unique_name_in_owner = true
 z_index = 2
-custom_minimum_size = Vector2(0, 84)
+custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "擲筊"
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
 unique_name_in_owner = true
 z_index = 2
-custom_minimum_size = Vector2(0, 84)
+custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "繼續"
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
 unique_name_in_owner = true
 z_index = 2
-custom_minimum_size = Vector2(0, 84)
+custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "繼續"
 

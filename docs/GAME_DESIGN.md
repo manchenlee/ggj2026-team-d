@@ -62,7 +62,7 @@ godot --headless --export-release Web /tmp/ggj_web/index.html
 python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 ```
 
-測試交替指定正向與負向結果，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查鎖定機率的抽樣分布與跨日累積效果。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。單執行緒版本利用 scenes/web_font.gd 從瀏覽器字型繪製原型所需字元，裝置須具備繁中字型。正式長篇劇本應改用團隊核准的字型並移除這段原型處理。
+測試交替指定正向與負向結果，以一票差距覆蓋三天與五天的所有結局，並使用固定種子檢查鎖定機率的抽樣分布與跨日累積效果。Web 需安裝同版匯出範本，瀏覽 http://127.0.0.1:8096/ 。桌面與 Web 共用 GenWanMin2 TW Regular（SIL OFL 1.1）。Web 僅打包 Regular 和授權檔。若使用其他字重，請同步更新 export_presets.cfg 的排除清單。
 
 既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。
 

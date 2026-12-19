@@ -18,5 +18,5 @@ vertical_alignment = 1
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "開始遊戲"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 84)
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(280, 84)

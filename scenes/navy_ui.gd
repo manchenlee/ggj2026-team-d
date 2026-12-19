@@ -3,7 +3,7 @@ extends RefCounted
 const DIRECTORY := "res://assets/ui/navy/"
 
 
-static func install(screen: Control, dialogue: Control) -> Texture2D:
+static func install(screen: Control, narrative: Control) -> Texture2D:
 	# A checkout without the licensed pack uses the prototype's default theme.
 	if not ResourceLoader.exists(DIRECTORY + "pattern.png"):
 		return null
@@ -24,7 +24,13 @@ static func install(screen: Control, dialogue: Control) -> Texture2D:
 			"disabled":
 				button.modulate_color = Color(1, 1, 1, 0.5)
 		screen.theme.set_stylebox(state, "Button", button)
+	var dialogue := narrative.get_node("%dialogue") as Control
 	var frame := StyleBoxTexture.new()
+	if ResourceLoader.exists(DIRECTORY + "textwindow.png"):
+		frame.texture = load(DIRECTORY + "textwindow.png")
+		frame.modulate_color.a = 0.88
+		dialogue.add_theme_stylebox_override("panel", frame)
+		return load(DIRECTORY + "pattern.png")
 	frame.texture = load(DIRECTORY + "frame_message.png")
 	frame.texture_margin_top = 70
 	frame.texture_margin_bottom = 44

@@ -145,14 +145,23 @@ func _run() -> void:
 	main.settings.debug_enabled = true
 	main.get_node("black_fade").fade_duration = 0.05
 	root.add_child(main)
+	var start: Button = main.get_node("title").get_node("%start")
+	var regular := preload("res://assets/fonts/gen_wan_min_2_tw/gen_wan_min_2_tw_regular.otf")
+	_check(start.get_theme_font("font") == regular, "Start button should use GenWanMin2 TW Regular")
 	await process_frame
 	game = main.game
 	if game == null:
 		quit(1)
 		return
 	if ResourceLoader.exists("res://assets/ui/navy/pattern.png"):
-		var start: Button = main.get_node("title").get_node("%start")
-		_check(start.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
+		var buttons := [start, main.get_node("altar/%roll"), main.get_node("narrative/%cast")]
+		for button: Button in buttons:
+			var normal := button.get_theme_stylebox("normal") as StyleBoxTexture
+			_check(normal.texture.resource_path.ends_with("/log_panel.png"), button.name + " frame")
+			for state in ["hover", "pressed", "disabled"]:
+				var style := button.get_theme_stylebox(state) as StyleBoxTexture
+				_check(style.texture == normal.texture, button.name + " " + state)
+				_check(style.modulate_color != normal.modulate_color, button.name + " feedback")
 	var heading: Label = main.get_node("title").get_node("%heading")
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
@@ -344,8 +353,9 @@ func _play(route: String, good: bool) -> void:
 	var background: Control = narrative.get_node("%background")
 	var dialogue: Control = narrative.get_node("%dialogue")
 	_check(background.get_global_rect() == main.get_global_rect(), "Full scene background")
-	_check(dialogue.size.x == main.size.x, "Full width dialogue")
-	_check(dialogue.get_global_rect().end == main.get_global_rect().end, "Bottom dialogue")
+	var panel := dialogue.get_global_rect()
+	_check(panel.get_center().x == main.get_global_rect().get_center().x, "Centered dialogue")
+	_check(panel.size.x == main.size.x - 120 and panel.end.y == main.size.y - 30, "Frame inset")
 	var words: RichTextLabel = narrative.get_node("%words")
 
 	_check(words.size.y > dialogue.size.y / 2, "Dialogue fills available height")
@@ -357,6 +367,8 @@ func _play(route: String, good: bool) -> void:
 		first_choice.get_center().y == main.get_global_rect().get_center().y,
 		"Vertically centered choices"
 	)
+	_check(first_choice.end.y < panel.position.y, "Choices clear dialogue")
+	_check(narrative.get_node("%cast").position.y < narrative.get_node("%eat").position.y, "Rows")
 	var reveal: TextureRect = narrative.get_node("%jiaobei")
 	_check(
 		reveal.get_global_rect().get_center() == main.get_global_rect().get_center(),

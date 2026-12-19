@@ -1,4 +1,4 @@
-"""Install the prototype's textures from a local Navy Append v106 archive."""
+"""Install the prototype's textures from a local Navy bundle archive."""
 import argparse
 from pathlib import Path
 from zipfile import ZipFile
@@ -15,6 +15,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("archive", type=Path)
 args = parser.parse_args()
 with ZipFile(args.archive) as archive:
+    if any("/textwindow.png" in p for p in archive.namelist()):
+        FILES["textwindow.png"] = "textwindow.png"
     textures = {}
     for source, target in FILES.items():
         matches = [p for p in archive.namelist() if p.endswith("/" + source)]

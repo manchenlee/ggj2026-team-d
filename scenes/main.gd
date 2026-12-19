@@ -18,11 +18,7 @@ func _ready() -> void:
 		push_error("BOOT_INVALID: check config/game_config.tres and data/*.json")
 		$error.show()
 		return
-	if OS.has_feature("web"):
-		preload("res://scenes/web_font.gd").install(self, story)
-	$backdrop/pattern.texture = preload("res://scenes/navy_ui.gd").install(
-		self, $narrative.get_node("%dialogue")
-	)
+	$backdrop/pattern.texture = preload("res://scenes/navy_ui.gd").install(self, $narrative)
 	game = GameManager.new(settings.duplicate())
 	game.changed.connect(_on_game_changed)
 	$title.get_node("%start").pressed.connect(game.start)
