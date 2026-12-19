@@ -17,12 +17,13 @@ var _fade: Tween
 @onready var _default_background: Texture2D = %background.texture
 
 
-func play(dialogue: Array, phase: GameManager.Phase) -> void:
+func play(dialogue: Array, phase: GameManager.Phase, backdrop: Texture2D = null) -> void:
 	if _fade:
 		_fade.kill()
 	%reveal.visible = false
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
+	%dream_art.texture = backdrop
 	%background.visible = not %dream_background.visible
 	lines = dialogue
 	index = 0

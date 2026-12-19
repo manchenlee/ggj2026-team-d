@@ -2,6 +2,12 @@ extends MarginContainer
 
 const PHASE := GameManager.Phase
 
+const DAY_ONE_BACKGROUNDS := {
+	"wealth": preload("res://assets/backgrounds/dream_d1_wealth.png"),
+	"power": preload("res://assets/backgrounds/dream_d1_power.png"),
+	"lust": preload("res://assets/backgrounds/dream_d1_lust.png"),
+}
+
 @export var settings: GameConfig = preload("res://config/game_config.tres")
 var game: GameManager
 var story := NarrativeLoader.new()
@@ -89,7 +95,8 @@ func _render() -> void:
 			var reply: Array = story.day_one[game.offering].dialogue.slice(1)
 			$narrative.play(reply + story.day_one.bedtime.dialogue, game.phase)
 		PHASE.DREAM:
-			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase)
+			var backdrop: Texture2D = DAY_ONE_BACKGROUNDS.get(game.route) if game.day == 1 else null
+			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase, backdrop)
 		PHASE.MIRACLE:
 			$altar.display_objects(
 				story.daily(story.miracles, game).objects, game.config.replace_miracles

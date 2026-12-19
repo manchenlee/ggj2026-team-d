@@ -48,8 +48,15 @@ func _click(position: Vector2) -> void:
 func _read(lines: Array) -> void:
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
 	var dreaming := game.phase == PHASE.DREAM
-	_check(white.is_visible_in_tree() == dreaming, "White backdrop only during dreams")
+	_check(white.is_visible_in_tree() == dreaming, "Dream backdrop only during dreams")
 	if dreaming:
+		var art: TextureRect = white.get_node("dream_art")
+		if game.day == 1:
+			var path := "res://assets/backgrounds/dream_d1_%s.png" % game.route
+			_check(art.texture != null and art.texture.resource_path == path, path)
+			_check(art.get_global_rect() == main.get_global_rect(), "Full screen dream art")
+		else:
+			_check(art.texture == null, "Later dreams keep white backdrop")
 		_check(white.color == Color.WHITE, "White dream background")
 		_check(white.get_global_rect() == main.get_global_rect(), "Full screen dream background")
 	for line in lines:
