@@ -2,36 +2,44 @@
 
 [ext_resource type="Script" path="res://scenes/narrative.gd" id="1"]
 
-[node name="narrative" type="VBoxContainer"]
-custom_minimum_size = Vector2(1240, 0)
-theme_override_constants/separation = 26
+[node name="narrative" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="stage" type="PanelContainer" parent="."]
+[node name="background" type="TextureRect" parent="."]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 460)
-
-[node name="background" type="TextureRect" parent="stage"]
-unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
-[node name="portrait" type="TextureRect" parent="stage"]
+[node name="portrait" type="TextureRect" parent="."]
 unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 5
 
 [node name="dialogue" type="PanelContainer" parent="."]
 unique_name_in_owner = true
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -324.0
+grow_vertical = 0
 
 [node name="padding" type="MarginContainer" parent="dialogue"]
-theme_override_constants/margin_left = 48
+theme_override_constants/margin_left = 96
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 48
+theme_override_constants/margin_right = 96
 theme_override_constants/margin_bottom = 24
 
 [node name="content" type="VBoxContainer" parent="dialogue/padding"]
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
 [node name="speaker" type="Label" parent="dialogue/padding/content"]
 unique_name_in_owner = true
@@ -43,7 +51,7 @@ custom_minimum_size = Vector2(0, 52)
 
 [node name="scroll" type="ScrollContainer" parent="dialogue/padding/content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 180)
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
 [node name="words" type="Label" parent="dialogue/padding/content/scroll"]
@@ -55,9 +63,9 @@ vertical_alignment = 1
 size_flags_horizontal = 3
 autowrap_mode = 3
 
-[node name="advance" type="Button" parent="."]
+[node name="advance" type="Button" parent="dialogue/padding/content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "下一句"
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 84)
+size_flags_horizontal = 8
+custom_minimum_size = Vector2(220, 76)

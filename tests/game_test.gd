@@ -115,6 +115,17 @@ func _play(route: String, good: bool) -> void:
 	var locked := 50
 	var story: NarrativeLoader = main.story
 	_press("title", "start")
+	await process_frame
+	var narrative := main.get_node("narrative")
+	var background: Control = narrative.get_node("%background")
+	var dialogue: Control = narrative.get_node("%dialogue")
+	_check(background.get_global_rect() == main.get_global_rect(), "Full scene background")
+	_check(dialogue.size.x == main.size.x, "Full width dialogue")
+	_check(dialogue.get_global_rect().end == main.get_global_rect().end, "Bottom dialogue")
+	_check(
+		dialogue.get_global_rect().encloses(narrative.get_node("%advance").get_global_rect()),
+		"Advance inside dialogue"
+	)
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
 	_read(story.prologue.dialogue)
 	_press("route_selection", route)

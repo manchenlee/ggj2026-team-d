@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
 
-[node name="main" type="CenterContainer"]
+[node name="main" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,18 +15,26 @@ grow_vertical = 2
 script = ExtResource("1")
 
 [node name="title" parent="." instance=ExtResource("title")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 visible = false
 
 [node name="route_selection" parent="." instance=ExtResource("route_selection")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 visible = false
 
 [node name="altar" parent="." instance=ExtResource("altar")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 visible = false
 
 [node name="narrative" parent="." instance=ExtResource("narrative")]
 visible = false
 
 [node name="error" type="Label" parent="."]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = "資料載入失敗，請查看錯誤紀錄。"

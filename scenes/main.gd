@@ -1,4 +1,4 @@
-extends CenterContainer
+extends MarginContainer
 
 const PHASE := GameManager.Phase
 
