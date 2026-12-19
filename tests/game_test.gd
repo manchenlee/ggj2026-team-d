@@ -78,6 +78,12 @@ func _read(lines: Array) -> void:
 				"Default dialogue background"
 			)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
+		var inset := displayed.get_theme_stylebox("normal").content_margin_top
+		var gap := displayed.get_theme_constant("line_separation")
+		if line.get("id") == "prologue_intro_devotion":
+			_check(inset < 14 and gap >= 6, "Balance enlarged text spacing")
+		else:
+			_check(inset == 14 and gap == 12, "Restore regular dialogue spacing")
 		var expected: String = line.text
 		if expected.count("\n") > 1:
 			expected = expected.replace("\n", "")

@@ -14,6 +14,9 @@ var source: GameManager.Phase
 
 var _fade: Tween
 
+@onready var _word_style := %words.get_theme_stylebox("normal").duplicate() as StyleBox
+@onready var _top_padding := int(_word_style.content_margin_top)
+@onready var _line_gap: int = %words.get_theme_constant("line_separation")
 @onready var _default_background: Texture2D = %background.texture
 
 
@@ -59,6 +62,19 @@ func _show_line() -> void:
 	%portrait.texture = NarrativeLoader.texture(line.get("portrait", ""))
 
 
+func _fit_emphasis(enabled: bool) -> int:
+	# Keep the second baseline fixed and retain at least half the normal line gap.
+	var gap_budget := floori(_line_gap * 0.5)
+	var step := mini(emphasis_step, floori((_top_padding + gap_budget) * 0.5)) if enabled else 0
+	var growth := 2 * step
+	_word_style.content_margin_top = maxi(0, _top_padding - growth)
+	%words.add_theme_stylebox_override("normal", _word_style)
+	%words.add_theme_constant_override(
+		"line_separation", _line_gap - maxi(0, growth - _top_padding)
+	)
+	return step
+
+
 func _show_words(text: String, emphasize: bool) -> void:
 	var words: RichTextLabel = %words
 	words.clear()
@@ -67,13 +83,14 @@ func _show_words(text: String, emphasize: bool) -> void:
 	if first_break >= 0:
 		text = text.left(first_break + 1) + text.substr(first_break + 1).replace("\n", "")
 	var parts := text.split("！", true, 2)
-	if emphasize and parts.size() == 3:
+	var step := _fit_emphasis(emphasize and parts.size() == 3)
+	if step > 0:
 		var base := words.get_theme_font_size("normal_font_size")
 		words.add_text(parts[0] + "！")
-		words.push_font_size(base + emphasis_step)
+		words.push_font_size(base + step)
 		words.add_text(parts[1] + "！")
 		words.pop()
-		words.push_font_size(base + 2 * emphasis_step)
+		words.push_font_size(base + 2 * step)
 		var last := parts[2].get_slice("\n", 0)
 		words.add_text(last)
 		words.pop()

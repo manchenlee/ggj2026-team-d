@@ -30,3 +30,6 @@ Only the first manual line break is retained on screen. Click anywhere to advanc
 The altar uses the same full-screen pattern for offerings, divination and
 miracles. To use dedicated artwork, assign a texture to the background node
 in `scenes/altar.tscn`. It covers the canvas while keeping its aspect ratio.
+
+For enlarged text, use the top inset first, then up to half the line spacing.
+Limit the font increase to that budget to preserve the space below line two.
