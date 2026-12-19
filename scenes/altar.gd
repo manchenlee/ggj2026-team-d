@@ -59,6 +59,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()
 	%finish.visible = game.phase == PHASE.MIRACLE
 	%message.text = ui.offer if %choices.visible else ""
+	if game.phase == PHASE.MIRACLE:
+		%typewriter.start()
 
 
 func _set_offering(button: Button, label: String, item: String, art: Texture2D) -> void:

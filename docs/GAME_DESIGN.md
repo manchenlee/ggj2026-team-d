@@ -2,6 +2,8 @@
 
 使用 Godot 4.6.2 開啟 project.godot，按 F5。桌面設計尺寸為 1920 × 1080，視窗縮放維持 16:9。主場景是 scenes/main.tscn。
 
+序章、夢境與結局的對白預設每秒顯示 20 字，可在 words 下的 typewriter 節點調整 Characters Per Second。按滑鼠左鍵或 ui_accept 可立即顯示整段，再按一次繼續。奇蹟的 message 目前為空，不會延遲繼續按鈕。
+
 ## 流程與分工
 
 1. 在 title 按開始遊戲。序章選擇「聽聲音的話擲筊」後，男人、錢、權力分別進入 lust、wealth、power。序章擲筊不記入每日結果。「把一對翅膀當晚餐」與「燒毀！」各自播放 BAD END 後回標題。

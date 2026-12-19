@@ -2,6 +2,8 @@ extends Control
 
 signal completed(source: GameManager.Phase)
 
+const TYPEWRITER := preload("res://scenes/typewriter.gd")
+
 @export_range(1, 20) var emphasis_step := 12
 
 @export_range(0.05, 3.0, 0.05) var fade_duration := 0.6
@@ -28,11 +30,7 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or %actions.visible or index >= lines.size():
 		return
-	if (
-		not event is InputEventMouseButton
-		or event.button_index != MOUSE_BUTTON_LEFT
-		or not event.pressed
-	):
+	if not TYPEWRITER.is_confirm(event):
 		return
 	get_viewport().set_input_as_handled()
 	index += 1
@@ -75,3 +73,4 @@ func _show_words(text: String, emphasize: bool) -> void:
 	else:
 		words.add_text(text)
 	words.scroll_to_line(0)
+	%typewriter.start()

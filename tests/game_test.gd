@@ -63,10 +63,50 @@ func _read(lines: Array) -> void:
 			_check(blocks.is_visible_in_tree() and blocks.texture != null, "Reveal blocks")
 		elif line.get("id") == "prologue_intro_devotion" or game.phase != PHASE.PROLOGUE:
 			_check(not blocks.visible, "Hide blocks outside reveal")
+		var words: RichTextLabel = main.get_node("narrative").get_node("%words")
+		if words.get_total_character_count() > 0 and words.visible_characters != -1:
+			var index: int = main.get_node("narrative").index
+			if line.speaker.is_empty():
+				_click(Vector2(500, 900))
+			else:
+				var key := InputEventKey.new()
+				key.keycode = KEY_ENTER
+				key.pressed = true
+				root.push_input(key, true)
+				key.pressed = false
+				root.push_input(key, true)
+			_check(words.visible_characters == -1, "Reveal full line")
+			_check(main.get_node("narrative").index == index, "Skip keeps current line")
 		_click(Vector2(500, 900) if line.speaker.is_empty() else Vector2(50, 50))
 
 
+func _test_typewriter() -> void:
+	var words := RichTextLabel.new()
+	words.size = Vector2(240, 240)
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.add_theme_font_size_override("normal_font_size", 34)
+	var typing := preload("res://scenes/typewriter.gd").new()
+	words.add_child(typing)
+	root.add_child(words)
+	for sample: String in ["夢境與奇蹟", "夢境與奇蹟\n黑天鵝的故事繼續展開"]:
+		words.text = sample
+		typing.start()
+		_check(words.visible_characters == 0, "Start hidden")
+		typing._process(0.15)
+		_check(words.visible_characters == 3, "Default typing speed")
+		_check(words.get_parsed_text() == sample, "Keep full text")
+		var height := words.get_content_height()
+		var lines := words.get_line_count()
+		typing._process(2.0)
+		_check(words.visible_characters == -1, "Automatic completion")
+		_check(words.get_content_height() == height, "Stable height")
+		_check(words.get_line_count() == lines, "Stable wrapping")
+	words.free()
+
+
 func _run() -> void:
+	_test_typewriter()
 	main = preload("res://scenes/main.tscn").instantiate()
 	main.settings = main.settings.duplicate()
 	main.settings.debug_enabled = true

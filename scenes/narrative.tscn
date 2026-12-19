@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/typewriter.gd" id="typing"]
 [ext_resource type="Script" path="res://scenes/narrative.gd" id="1"]
 
 [ext_resource type="Script" path="res://scenes/environment_layer.gd" id="environment"]
@@ -86,6 +87,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 size_flags_vertical = 3
 autowrap_mode = 3
+
+[node name="typewriter" type="Node" parent="dialogue/padding/content/words"]
+unique_name_in_owner = true
+script = ExtResource("typing")
 
 [node name="actions" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
