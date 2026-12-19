@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" uid="uid://byqhtdyx7dvi7" path="res://assets/divination/hand_idle.png" id="hand_idle"]
-[ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
+[ext_resource type="Script" path="res://scenes/hand.gd" id="hand"]
 
 [sub_resource type="AtlasTexture" id="frame_hand_idle"]
 atlas = ExtResource("hand_idle")
@@ -23,4 +23,4 @@ mouse_filter = 2
 texture = SubResource("frame_hand_idle")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("looping_sheet")
+script = ExtResource("hand")

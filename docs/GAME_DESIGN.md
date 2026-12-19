@@ -1,4 +1,6 @@
-# 黑天鵝遊戲原型
+# 黑天額魔神教
+
+標題畫面暫用祭壇背景與動態燭光，按下「開始遊戲」後進入序章。
 
 使用 Godot 4.6.2 開啟 project.godot，按 F5。桌面設計尺寸為 1920 × 1080，視窗縮放維持 16:9。主場景是 scenes/main.tscn。
 
@@ -64,6 +66,6 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。
 
-## 夢境暫定背景
+## 夢境背景
 
-D1 依路線使用 assets/backgrounds/dream_d1_<route>.png。財（wealth）為豪華房間，權（power）為神殿往下眺望，愛（lust）為男公關俱樂部。D2 起沿用白幕。三張原圖由團隊提供，作者及授權待確認。
+D1 依路線使用 assets/backgrounds/dream_d1_<route>.png。財（wealth）暫用豪華房間，權（power）暫用神殿往下眺望，愛慾（lust）使用正式背景「色慾夢1.png」。D2 起沿用白幕。三張原圖由團隊提供，作者及授權待確認。

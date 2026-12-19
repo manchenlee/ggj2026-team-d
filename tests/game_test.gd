@@ -45,6 +45,17 @@ func _click(position: Vector2) -> void:
 	root.push_input(click, true)
 
 
+func _check_hand_position(hand: TextureRect) -> void:
+	_check(
+		hand.get_global_rect().get_center().x == main.get_global_rect().get_center().x,
+		"Horizontally centered hand"
+	)
+	_check(
+		hand.get_global_rect().end.y - 11 == main.get_global_rect().end.y,
+		"Hand at bottom excluding transparent padding"
+	)
+
+
 func _read(lines: Array) -> void:
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
 	var dreaming := game.phase == PHASE.DREAM
@@ -74,6 +85,7 @@ func _read(lines: Array) -> void:
 		var hand: TextureRect = main.get_node("narrative").get_node("%hand")
 		if line.get("id") == "prologue_intro_dizzy":
 			_check(main.get_node("narrative/%reveal").modulate.a == 0.0, "Fade starts transparent")
+			_check_hand_position(hand)
 			_check(blocks.is_visible_in_tree() and blocks.texture != null, "Reveal blocks")
 			_check(
 				hand.is_visible_in_tree() and hand.get_index() < blocks.get_index(),
@@ -141,6 +153,10 @@ func _run() -> void:
 	if ResourceLoader.exists("res://assets/ui/navy/pattern.png"):
 		var start: Button = main.get_node("title").get_node("%start")
 		_check(start.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
+	var heading: Label = main.get_node("title").get_node("%heading")
+	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
+	_check(main.get_node("altar/environment").visible, "Title altar lighting")
+	_check(not main.get_node("altar").visible, "Hide altar controls on title")
 	_test_prologue()
 	_test_rng()
 	_test_carryover()
@@ -169,6 +185,7 @@ func _test_prologue() -> void:
 	var story: Dictionary = main.story.prologue
 	for action in ["burn", "eat"]:
 		_press("title", "start")
+		_check(not main.get_node("altar/environment").visible, "Hide altar during prologue")
 		_check(game.prologue_action.is_empty(), "Reset prologue")
 		_read(story.dialogue)
 		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Wait for choice")
@@ -379,14 +396,7 @@ func _play(route: String, good: bool) -> void:
 	_check_sheet(reveal)
 	for picture in main.get_node("altar/%jiaobei").get_children():
 		_check_sheet(picture)
-	_check(
-		hand.get_global_rect().get_center().x == altar_background.get_global_rect().get_center().x,
-		"Horizontally centered hand"
-	)
-	_check(
-		hand.get_global_rect().end.y - 11 == altar_background.get_global_rect().end.y,
-		"Hand at bottom excluding transparent padding"
-	)
+	_check_hand_position(hand)
 	_check(main.get_node("altar").get_node("%jiaobei").z_index > hand.z_index, "Blocks above hand")
 	var caption: Control = main.get_node("altar").get_node("%caption")
 	var layer: Control = main.get_node("altar").get_node("%objects")

@@ -81,6 +81,8 @@ func _render() -> void:
 	)
 	if $altar.visible:
 		$altar.render(game, story.ui)
+	else:
+		$altar/environment.visible = $title.visible
 	match game.phase:
 		PHASE.PROLOGUE:
 			$altar.clear_objects()
