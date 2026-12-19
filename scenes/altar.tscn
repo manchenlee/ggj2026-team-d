@@ -149,7 +149,7 @@ offset_left = -360.0
 offset_top = -86.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 tooltip_text = "巧克力"
 text = "白供品"
 
@@ -161,7 +161,7 @@ anchor_right = 1.0
 offset_top = -86.0
 offset_right = 360.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 tooltip_text = "洋芋片"
 text = "黑供品"
 
@@ -208,7 +208,7 @@ z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 text = "擲筊"
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
@@ -217,7 +217,7 @@ z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 text = "繼續"
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
@@ -226,7 +226,7 @@ z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 text = "繼續"
 
 [editable path="environment/background"]

@@ -47,6 +47,7 @@ func _show_line() -> void:
 	var line: Dictionary = lines[index]
 	%speaker.text = line.speaker
 	%speaker.visible = not line.speaker.is_empty()
+	%speaker_divider.visible = %speaker.visible and %speaker_divider.texture != null
 	var id: String = line.get("id", "")
 	if id == "prologue_intro_dizzy":
 		%reveal.modulate.a = 0.0
@@ -62,6 +63,10 @@ func _show_line() -> void:
 func _show_words(text: String, emphasize: bool) -> void:
 	var words: RichTextLabel = %words
 	words.clear()
+	# Keep the first authored break and flow subsequent phrases together.
+	var first_break := text.find("\n")
+	if first_break >= 0:
+		text = text.left(first_break + 1) + text.substr(first_break + 1).replace("\n", "")
 	var parts := text.split("！", true, 2)
 	if emphasize and parts.size() == 3:
 		var base := words.get_theme_font_size("normal_font_size")

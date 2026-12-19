@@ -77,10 +77,18 @@ func _read(lines: Array) -> void:
 				background.texture == main.get_node("altar").get_node("%background").texture,
 				"Default dialogue background"
 			)
-		_check(
-			main.get_node("narrative").get_node("%words").get_parsed_text() == line.text, line.text
-		)
+		var displayed: RichTextLabel = main.get_node("narrative/%words")
+		var expected: String = line.text
+		if expected.count("\n") > 1:
+			expected = expected.replace("\n", "")
+			_check(displayed.get_parsed_text().replace("\n", "") == expected, line.text)
+		else:
+			_check(displayed.get_parsed_text() == expected, line.text)
+		_check(displayed.get_line_count() <= 2, "Two dialogue lines: " + line.text)
 		_check(main.get_node("narrative").get_node("%speaker").text == line.speaker, "Speaker")
+		if ResourceLoader.exists("res://assets/ui/navy/speaker_divider.png"):
+			var divider: TextureRect = main.get_node("narrative/%speaker_divider")
+			_check(divider.visible == (not line.speaker.is_empty()), "Speaker divider")
 		var blocks: TextureRect = main.get_node("narrative").get_node("%jiaobei")
 		var hand: TextureRect = main.get_node("narrative").get_node("%hand")
 		if line.get("id") == "prologue_intro_dizzy":

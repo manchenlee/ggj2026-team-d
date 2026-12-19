@@ -16,6 +16,15 @@ atlas = ExtResource("blocks")
 region = Rect2(0, 0, 565, 693)
 filter_clip = true
 
+[sub_resource type="StyleBoxEmpty" id="speaker_indent"]
+content_margin_left = 48.0
+content_margin_right = 48.0
+
+[sub_resource type="StyleBoxEmpty" id="dialogue_indent"]
+content_margin_left = 48.0
+content_margin_top = 14.0
+content_margin_right = 48.0
+
 [node name="narrative" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,27 +102,37 @@ offset_bottom = -30.0
 grow_vertical = 0
 
 [node name="padding" type="MarginContainer" parent="dialogue"]
-theme_override_constants/margin_left = 96
+theme_override_constants/margin_left = 144
 theme_override_constants/margin_top = 26
-theme_override_constants/margin_right = 96
+theme_override_constants/margin_right = 144
 theme_override_constants/margin_bottom = 26
 
 [node name="content" type="VBoxContainer" parent="dialogue/padding"]
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 
 [node name="speaker" type="Label" parent="dialogue/padding/content"]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 34
-text = ""
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/normal = SubResource("speaker_indent")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 0.83, 0.72, 1)
+horizontal_alignment = 0
+vertical_alignment = 2
 custom_minimum_size = Vector2(0, 52)
+
+[node name="speaker_divider" type="TextureRect" parent="dialogue/padding/content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+expand_mode = 1
+mouse_filter = 2
 
 [node name="words" type="RichTextLabel" parent="dialogue/padding/content"]
 unique_name_in_owner = true
-theme_override_font_sizes/normal_font_size = 34
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/normal = SubResource("dialogue_indent")
+theme_override_font_sizes/normal_font_size = 40
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_constants/line_separation = 12
+theme_override_constants/paragraph_separation = 0
 size_flags_vertical = 3
 autowrap_mode = 3
 
@@ -137,32 +156,32 @@ theme_override_constants/separation = 36
 [node name="cast" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [node name="eat" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [node name="burn" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [node name="lust" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [node name="wealth" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [node name="power" type="Button" parent="actions"]
 unique_name_in_owner = true
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 
 [editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]

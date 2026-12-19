@@ -16,7 +16,7 @@ vertical_alignment = 1
 
 [node name="start" type="Button" parent="."]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 40
 text = "開始遊戲"
 size_flags_horizontal = 4
 custom_minimum_size = Vector2(280, 84)

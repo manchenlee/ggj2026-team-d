@@ -17,6 +17,7 @@ args = parser.parse_args()
 with ZipFile(args.archive) as archive:
     if any("/textwindow.png" in p for p in archive.namelist()):
         FILES["textwindow.png"] = "textwindow.png"
+        FILES["nametag.png"] = "speaker_divider.png"
     textures = {}
     for source, target in FILES.items():
         matches = [p for p in archive.namelist() if p.endswith("/" + source)]
