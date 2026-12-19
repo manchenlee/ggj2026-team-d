@@ -130,9 +130,22 @@ func _play(route: String, good: bool) -> void:
 	_read(story.prologue.dialogue)
 	_press("route_selection", route)
 	await process_frame
+	var status: Label = main.get_node("altar").get_node("%status")
+	_check(status.get_global_rect().end.x < bar.global_position.x, "Status left of bias bar")
+	_check(bar.get_global_rect().end.y < main.size.y * 0.15, "Bias bar near top")
 	var altar_background: TextureRect = main.get_node("altar").get_node("%background")
 	_check(altar_background.texture != null, "Altar background texture")
 	_check(altar_background.get_global_rect() == main.get_global_rect(), "Full altar background")
+	var hand: TextureRect = main.get_node("altar").get_node("%hand")
+	_check(hand.texture != null and hand.is_visible_in_tree(), "Altar hand")
+	_check(
+		hand.get_global_rect().get_center().x == altar_background.get_global_rect().get_center().x,
+		"Horizontally centered hand"
+	)
+	_check(
+		hand.get_global_rect().end.y == altar_background.get_global_rect().end.y, "Hand at bottom"
+	)
+	_check(main.get_node("altar").get_node("%jiaobei").z_index > hand.z_index, "Blocks above hand")
 	var caption: Control = main.get_node("altar").get_node("%caption")
 	var layer: Control = main.get_node("altar").get_node("%objects")
 	_check(layer.size.y > 0 and layer.size == caption.size, "Altar object layer")
