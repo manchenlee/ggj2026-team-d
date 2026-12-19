@@ -181,7 +181,7 @@ func _run() -> void:
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
-	_test_prologue()
+	await _test_prologue()
 	_test_rng()
 	_test_carryover()
 	_test_limits()
@@ -222,7 +222,17 @@ func _test_prologue() -> void:
 			main.get_node("narrative").get_node("%" + action).text == story.choices[action], action
 		)
 		_press("narrative", action)
-		_read(story.branches[action])
+		_read(story.branches[action].slice(0, -1))
+		var fade := main.get_node("black_fade")
+		var label: Label = fade.get_node("bad_end")
+		_check(fade.visible and not label.visible, "Fade before BAD END")
+		_click(Vector2(50, 50))
+		await create_timer(fade.fade_duration + 0.1).timeout
+		_check(game.phase == PHASE.PROLOGUE_BRANCH, "Ignore clicks during fade")
+		_check(fade.get_node("curtain").color == Color.BLACK, "Black ending screen")
+		_check(label.is_visible_in_tree() and label.text == "BAD END", "Show BAD END")
+		_click(Vector2(50, 50))
+		_check(not fade.visible and not label.visible, "Clear ending screen")
 		_check(game.phase == PHASE.TITLE and game.history.is_empty(), "Bad end " + action)
 
 

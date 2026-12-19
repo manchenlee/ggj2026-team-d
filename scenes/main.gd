@@ -1,5 +1,6 @@
 extends MarginContainer
 
+const BAD_END_IDS := ["prologue_burn_end", "prologue_eat_end"]
 const PHASE := GameManager.Phase
 
 const DAY_ONE_MUSIC := {
@@ -37,13 +38,22 @@ func _ready() -> void:
 		var button: Button = $narrative.get_node("%" + route)
 		button.text = story.prologue.routes[route]
 		button.pressed.connect(game.choose_route.bind(route))
-	$narrative.completed.connect(game.finish_dialogue)
+	$narrative.completed.connect(_on_dialogue_completed)
 	$altar.offered.connect(game.offer)
 	$altar.rolled.connect(game.roll)
 	$altar.dream_requested.connect(game.enter_dream)
 	$altar.miracle_finished.connect(game.finish_miracle)
 	set_process_unhandled_key_input(OS.is_debug_build() and settings.debug_enabled)
 	_render()
+
+
+func _on_dialogue_completed(source: GameManager.Phase) -> void:
+	if source == PHASE.PROLOGUE_BRANCH:
+		var branch: Array = story.prologue.branches[game.prologue_action]
+		if branch.back().get("id") in BAD_END_IDS:
+			$black_fade.show_bad_end()
+			await $black_fade.finished
+	game.finish_dialogue(source)
 
 
 func _on_game_changed() -> void:
@@ -92,7 +102,10 @@ func _render() -> void:
 			$altar.clear_objects()
 			$narrative.play(story.prologue.dialogue, game.phase)
 		PHASE.PROLOGUE_BRANCH:
-			$narrative.play(story.prologue.branches[game.prologue_action], game.phase)
+			var branch: Array = story.prologue.branches[game.prologue_action]
+			if branch.back().get("id") in BAD_END_IDS:
+				branch = branch.slice(0, -1)
+			$narrative.play(branch, game.phase)
 		PHASE.REQUEST_OFFERING:
 			$narrative.play(story.day_one.intro.dialogue, game.phase)
 		PHASE.PRESENT_OFFERING:

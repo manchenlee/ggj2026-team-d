@@ -22,6 +22,17 @@ func _fade_to(alpha: float) -> void:
 	await tween.finished
 
 
-func _input(_event: InputEvent) -> void:
+func show_bad_end() -> void:
+	show()
+	await _fade_to(1.0)
+	$bad_end.show()
+
+
+func _input(event: InputEvent) -> void:
 	if visible:
 		get_viewport().set_input_as_handled()
+		if $bad_end.visible and preload("res://scenes/typewriter.gd").is_confirm(event):
+			$bad_end.hide()
+			hide()
+			$curtain.color.a = 0.0
+			finished.emit()
