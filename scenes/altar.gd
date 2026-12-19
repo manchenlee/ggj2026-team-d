@@ -7,15 +7,30 @@ signal miracle_finished
 
 const PHASE := GameManager.Phase
 
+const CHOCOLATE := preload("res://assets/offerings/chocolate.png")
+const POTATO_CHIPS := preload("res://assets/offerings/potato_chips.png")
+
 @export_group("Jiaobei")
 @export var offering_y_offset: float = 44.0
 @export var roll_y_offset: float = 24.0
 @export_range(0.05, 2.0, 0.05) var result_duration: float = 0.4
 
+@export_group("Offerings")
+@export_range(1.0, 1.2, 0.01) var hover_scale: float = 1.05
+@export_range(0.05, 0.5, 0.01) var hover_duration: float = 0.15
+
+var _hover_motion: Dictionary[Button, Tween] = {}
 var _result_motion: Tween
+
+@onready var _good_label: String = %good.text
+@onready var _bad_label: String = %bad.text
 
 
 func _ready() -> void:
+	for button: Button in [%good, %bad]:
+		button.mouse_entered.connect(_hover_offering.bind(button, true))
+		button.mouse_exited.connect(_hover_offering.bind(button, false))
+		button.hidden.connect(_reset_hover.bind(button))
 	%good.pressed.connect(offered.emit.bind("good"))
 	%bad.pressed.connect(offered.emit.bind("bad"))
 	%roll.pressed.connect(rolled.emit)
@@ -27,6 +42,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%status.text = ui.day % [game.day, game.config.total_days, ui[game.route]]
 	%probability_bar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION]
 	if game.phase == PHASE.OFFERING:
+		_set_offering(%good, _good_label, CHOCOLATE if game.day == 1 else null)
+		_set_offering(%bad, _bad_label, POTATO_CHIPS if game.day == 1 else null)
 		%probability_bar.show_bias(game.locked_bias, false)
 	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
 		%probability_bar.show_bias(game.preview_bias, true)
@@ -36,6 +53,33 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%proceed.visible = game.phase == PHASE.DIVINATION and not game.result.is_empty()
 	%finish.visible = game.phase == PHASE.MIRACLE
 	%message.text = ui.offer if %choices.visible else ""
+
+
+func _set_offering(button: Button, label: String, art: Texture2D) -> void:
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.icon = art
+	button.flat = art != null
+	button.text = "" if art else label
+	button.tooltip_text = label if art else ""
+
+
+func _reset_hover(button: Button) -> void:
+	if _hover_motion.has(button):
+		_hover_motion[button].kill()
+		_hover_motion.erase(button)
+	button.scale = Vector2.ONE
+
+
+func _hover_offering(button: Button, hovered: bool) -> void:
+	if not button.icon or not button.is_visible_in_tree():
+		return
+	if _hover_motion.has(button):
+		_hover_motion[button].kill()
+	button.pivot_offset = button.size / 2
+	var motion := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_hover_motion[button] = motion
+	var target := Vector2.ONE * hover_scale if hovered else Vector2.ONE
+	motion.tween_property(button, "scale", target, hover_duration)
 
 
 func _show_jiaobei(game: GameManager) -> void:

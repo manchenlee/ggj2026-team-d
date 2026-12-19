@@ -17,6 +17,18 @@ func _check(condition: bool, message: String) -> void:
 		push_error(message)
 
 
+func _check_sheet(picture: TextureRect) -> void:
+	var frame := picture.texture as AtlasTexture
+	_check(frame != null, "Missing sheet on " + picture.name)
+	if frame == null:
+		return
+	_check(frame.region.size * Vector2(3, 1) == frame.atlas.get_size(), "Three equal frames")
+	var step: float = 1.0 / picture.get("frames_per_second")
+	for index in [1, 2, 0]:
+		picture.call("_process", step)
+		_check(frame.region.position.x == index * frame.region.size.x, "Loop " + picture.name)
+
+
 func _press(screen: String, id: String) -> void:
 	var button: Button = main.get_node(screen).get_node("%" + id)
 	_check(button.is_visible_in_tree() and not button.disabled, "Unavailable: " + id)
@@ -212,6 +224,10 @@ func _play(route: String, good: bool) -> void:
 	_check(altar_background.get_global_rect() == main.get_global_rect(), "Full altar background")
 	var hand: TextureRect = main.get_node("altar").get_node("%hand")
 	_check(hand.texture != null, "Altar hand")
+	_check_sheet(hand)
+	_check_sheet(reveal)
+	for picture in main.get_node("altar/%jiaobei").get_children():
+		_check_sheet(picture)
 	_check(
 		hand.get_global_rect().get_center().x == altar_background.get_global_rect().get_center().x,
 		"Horizontally centered hand"
@@ -242,11 +258,42 @@ func _play(route: String, good: bool) -> void:
 	var table := resting.get_global_rect()
 	for choice in ["good", "bad"]:
 		var button: Rect2 = main.get_node("altar/%" + choice).get_global_rect()
-		_check(button.end.y == table.end.y and not button.intersects(table), "Beside blocks")
+		_check(button.end.y > table.end.y and not button.intersects(table), "Beside blocks")
 	_check(main.get_node("altar/%message").global_position.y > table.end.y, "Prompt below blocks")
+	var baseline: float = main.get_node("altar/%good").get_global_rect().end.y
+	_check(baseline < main.get_node("altar/%message").global_position.y, "Offerings above prompt")
 	for day in range(1, game.config.total_days + 1):
+		await process_frame
+		await process_frame
 		_check(not hand.is_visible_in_tree() and resting.is_visible_in_tree(), "Table blocks")
 		var altar := main.get_node("altar")
+		for choice in ["good", "bad"]:
+			var button: Button = altar.get_node("%" + choice)
+			_check(button.get_global_rect().end.y == baseline, "Shared offering baseline")
+			if day == 1 and route == "lust" and good:
+				button.mouse_entered.emit()
+				await create_timer(altar.hover_duration + 0.05).timeout
+				_check(button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom")
+				button.mouse_exited.emit()
+				await create_timer(altar.hover_duration + 0.05).timeout
+				_check(button.scale == Vector2.ONE, "Hover reset")
+			if day == 1:
+				var file := "chocolate.png" if choice == "good" else "potato_chips.png"
+				_check(button.icon == load("res://assets/offerings/" + file), "D1 " + choice)
+				_check(button.flat and button.text.is_empty(), "Image offering")
+				_check(
+					(
+						not button.expand_icon
+						and button.size.x >= button.icon.get_width()
+						and button.size.y >= button.icon.get_height()
+					),
+					"Native icon"
+				)
+			else:
+				_check(button.size == Vector2(360, 86), "Original offering size")
+				_check(
+					button.icon == null and not button.flat and button.text != "", "Text offering"
+				)
 		var prompt: Label = altar.get_node("%message")
 		_check(prompt.text == story.ui.offer, "Offering prompt")
 		_check(resting.position.y == altar.offering_y_offset, "Table offset")

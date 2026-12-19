@@ -9,6 +9,28 @@
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
 
+[ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
+
+[sub_resource type="AtlasTexture" id="frame_hand_idle"]
+atlas = ExtResource("hand_idle")
+region = Rect2(0, 0, 824, 666)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_jiaobei_default"]
+atlas = ExtResource("jiaobei_default")
+region = Rect2(0, 0, 565, 693)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_jiaobei_negative"]
+atlas = ExtResource("jiaobei_negative")
+region = Rect2(0, 0, 565, 693)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_jiaobei_positive"]
+atlas = ExtResource("jiaobei_positive")
+region = Rect2(0, 0, 565, 693)
+filter_clip = true
+
 [node name="altar" type="Control" unique_id=1927281594]
 layout_mode = 3
 anchors_preset = 15
@@ -41,7 +63,8 @@ offset_right = 344.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-texture = ExtResource("hand_idle")
+texture = SubResource("frame_hand_idle")
+script = ExtResource("looping_sheet")
 expand_mode = 1
 stretch_mode = 5
 
@@ -121,36 +144,42 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("jiaobei_default")
+texture = SubResource("frame_jiaobei_default")
+script = ExtResource("looping_sheet")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="choices" type="HBoxContainer" parent="content/display/jiaobei/jiaobei_default" unique_id=578540751]
+[node name="choices" type="Control" parent="content/display/jiaobei/jiaobei_default" unique_id=578540751]
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -420.0
-offset_top = -86.0
-offset_right = 420.0
+offset_left = -60.0
+offset_top = 24.0
+offset_right = 60.0
+offset_bottom = 24.0
 mouse_filter = 2
-theme_override_constants/separation = 460
 
 [node name="good" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1270901196]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = -360.0
+offset_top = -86.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_font_sizes/font_size = 34
 text = "白供品"
 
 [node name="bad" type="Button" parent="content/display/jiaobei/jiaobei_default/choices" unique_id=1920766284]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 86)
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = -86.0
+offset_right = 360.0
+grow_vertical = 0
 theme_override_font_sizes/font_size = 34
 text = "黑供品"
 
@@ -161,7 +190,8 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("jiaobei_positive")
+texture = SubResource("frame_jiaobei_positive")
+script = ExtResource("looping_sheet")
 expand_mode = 1
 stretch_mode = 5
 
@@ -172,7 +202,8 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("jiaobei_negative")
+texture = SubResource("frame_jiaobei_negative")
+script = ExtResource("looping_sheet")
 expand_mode = 1
 stretch_mode = 5
 
