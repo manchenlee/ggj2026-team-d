@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
 [ext_resource type="PackedScene" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
+[ext_resource type="PackedScene" path="res://scenes/black_fade.tscn" id="fade"]
 
 [node name="main" type="MarginContainer"]
 anchors_preset = 15
@@ -43,3 +44,5 @@ text = "資料載入失敗，請查看錯誤紀錄。"
 horizontal_alignment = 1
 vertical_alignment = 1
 visible = false
+
+[node name="black_fade" parent="." instance=ExtResource("fade")]

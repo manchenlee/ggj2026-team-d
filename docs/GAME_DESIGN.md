@@ -4,6 +4,8 @@
 
 序章、夢境與結局的對白預設每秒顯示 20 字，可在 words 下的 typewriter 節點調整 Characters Per Second。按滑鼠左鍵或 ui_accept 可立即顯示整段，再按一次繼續。奇蹟的 message 目前為空，不會延遲繼續按鈕。
 
+進入夢境與夢醒回祭壇時，畫面會先轉黑，全黑後換景，再顯示新畫面。轉場期間暫停對話輸入與打字。可在主場景的 black_fade 節點調整 Fade Duration，預設每段 0.6 秒，合計 1.2 秒。其他畫面也可重用 scenes/black_fade.tscn，呼叫 play 時傳入全黑時要執行的同步函式。
+
 ## 流程與分工
 
 1. 在 title 按開始遊戲。序章選擇「聽聲音的話擲筊」後，男人、錢、權力分別進入 lust、wealth、power。序章擲筊不記入每日結果。「把一對翅膀當晚餐」與「燒毀！」各自播放 BAD END 後回標題。

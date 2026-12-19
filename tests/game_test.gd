@@ -110,6 +110,7 @@ func _run() -> void:
 	main = preload("res://scenes/main.tscn").instantiate()
 	main.settings = main.settings.duplicate()
 	main.settings.debug_enabled = true
+	main.get_node("black_fade").fade_duration = 0.05
 	root.add_child(main)
 	await process_frame
 	game = main.game
@@ -272,6 +273,27 @@ func _test_carryover() -> void:
 			_check(run.baseline == (70 if first == "good" else 50), "Two-day shift")
 		var expected := 0.80 if first == "good" else 0.60
 		_check(absf(positives / 10000.0 - expected) < 0.02, "Carryover " + first)
+
+
+func _check_fade(destination: GameManager.Phase) -> void:
+	var fade := main.get_node("black_fade")
+	var curtain: ColorRect = fade.get_node("curtain")
+	_check(game.phase == destination and fade.visible, "Dream transition starts")
+	if not fade.visible:
+		return
+	_check(curtain.get_global_rect() == main.get_global_rect(), "Full screen curtain")
+	_click(Vector2(50, 50))
+	while fade.visible and curtain.color.a < 1.0:
+		await process_frame
+	_check(curtain.color == Color.BLACK, "Fully black at scene change")
+	_check(main.get_node("altar").visible == (destination == PHASE.MIRACLE), "Switch at black")
+	_click(Vector2(50, 50))
+	if fade.visible:
+		await fade.finished
+	_check(not fade.visible and curtain.color.a == 0.0, "Curtain cleared")
+	_check(game.phase == destination, "Transition consumes clicks")
+	if destination == PHASE.DREAM:
+		_check(main.get_node("narrative").index == 0, "First dream line preserved")
 
 
 func _play(route: String, good: bool) -> void:
@@ -479,11 +501,12 @@ func _play(route: String, good: bool) -> void:
 			_read(story.day_one[game.offering].dialogue.slice(1))
 			_check(game.phase == PHASE.OFFERING_REPLY, "Shared bedtime before dream")
 			_read(story.day_one.bedtime.dialogue)
-		_check(game.phase == PHASE.DREAM, "Dream follows reply")
+		await _check_fade(PHASE.DREAM)
 		if day == 1 and route in ["power", "lust"]:
 			_read(story.day_one[route].dialogue)
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
+		await _check_fade(PHASE.MIRACLE)
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		_check(prompt.text.is_empty(), "No miracle message")

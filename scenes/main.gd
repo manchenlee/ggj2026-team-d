@@ -18,7 +18,7 @@ func _ready() -> void:
 		self, $narrative.get_node("%dialogue")
 	)
 	game = GameManager.new(settings.duplicate())
-	game.changed.connect(_render)
+	game.changed.connect(_on_game_changed)
 	$title.get_node("%start").pressed.connect(game.start)
 	for action in GameManager.ACTIONS:
 		var button: Button = $narrative.get_node("%" + action)
@@ -35,6 +35,17 @@ func _ready() -> void:
 	$altar.miracle_finished.connect(game.finish_miracle)
 	set_process_unhandled_key_input(OS.is_debug_build() and settings.debug_enabled)
 	_render()
+
+
+func _on_game_changed() -> void:
+	if game.phase in [PHASE.DREAM, PHASE.MIRACLE]:
+		# Keep the first line of the dream paused until the curtain clears.
+		$narrative.process_mode = Node.PROCESS_MODE_DISABLED
+		$black_fade.play(_render)
+		await $black_fade.finished
+		$narrative.process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		_render()
 
 
 func _render() -> void:
