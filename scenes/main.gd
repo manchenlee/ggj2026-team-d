@@ -5,12 +5,6 @@ const PHASE := GameManager.Phase
 @export var settings: GameConfig = preload("res://config/game_config.tres")
 var game: GameManager
 var story := NarrativeLoader.new()
-var _pattern: Texture2D
-
-
-func _draw() -> void:
-	if _pattern:
-		draw_texture_rect(_pattern, Rect2(Vector2.ZERO, size), true)
 
 
 func _ready() -> void:
@@ -20,7 +14,7 @@ func _ready() -> void:
 		return
 	if OS.has_feature("web"):
 		preload("res://scenes/web_font.gd").install(self, story)
-	_pattern = preload("res://scenes/navy_ui.gd").install(
+	$backdrop/pattern.texture = preload("res://scenes/navy_ui.gd").install(
 		self, $narrative.get_node("%dialogue"), $narrative.get_node("%advance")
 	)
 	game = GameManager.new(settings.duplicate())

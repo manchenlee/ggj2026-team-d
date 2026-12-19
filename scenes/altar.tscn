@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://cpmi1ukjbs2im" path="res://assets/backgrounds/altar_background.png" id="background"]
+[ext_resource type="Script" uid="uid://dkuxuo3302al" path="res://scenes/environment_layer.gd" id="environment"]
 [ext_resource type="Texture2D" uid="uid://byqhtdyx7dvi7" path="res://assets/divination/hand_idle.png" id="hand_idle"]
 [ext_resource type="Texture2D" uid="uid://bxjvfgtsdllsx" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
+[ext_resource type="PackedScene" path="res://scenes/ambient_lighting.tscn" id="lighting"]
 
 [node name="altar" type="Control" unique_id=1927281594]
 layout_mode = 3
@@ -19,15 +21,37 @@ script = ExtResource("1")
 offering_y_offset = 144.0
 roll_y_offset = 224.0
 
-[node name="background" type="TextureRect" parent="." unique_id=2116940929]
+[node name="environment" type="CanvasLayer" parent="." unique_id=1693988330]
+layer = -1
+script = ExtResource("environment")
+
+[node name="background" type="TextureRect" parent="environment" unique_id=2116940929]
 unique_name_in_owner = true
-layout_mode = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("background")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="ambient_lighting" parent="environment/background" unique_id=680229235 instance=ExtResource("lighting")]
+ambient_strength = null
+editor_animated_preview = true
+
+[node name="Marker2D" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="0" unique_id=1839435926]
+position = Vector2(149, 591)
+
+[node name="Marker2D2" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="1" unique_id=1688493985]
+position = Vector2(287, 356)
+
+[node name="Marker2D3" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="2" unique_id=1638075609]
+position = Vector2(1632, 358)
+
+[node name="Marker2D4" type="Marker2D" parent="environment/background/ambient_lighting/candle_positions" index="3" unique_id=202988099]
+position = Vector2(1767, 596)
 
 [node name="hand" type="TextureRect" parent="." unique_id=2018196741]
 unique_name_in_owner = true
@@ -47,8 +71,8 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="status" type="Label" parent="." unique_id=606761536]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 layout_mode = 0
 offset_left = 40.0
 offset_top = 32.0
@@ -57,8 +81,8 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 44
 
 [node name="probability_bar" type="Control" parent="." unique_id=1329199343]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -86,8 +110,8 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="caption" type="Label" parent="content/display" unique_id=413157203]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -149,8 +173,8 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="message" type="Label" parent="content" unique_id=278219950]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
@@ -158,8 +182,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="choices" type="HBoxContainer" parent="content" unique_id=578540751]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 layout_mode = 2
 theme_override_constants/separation = 28
 
@@ -180,8 +204,8 @@ theme_override_font_sizes/font_size = 34
 text = "不良供品"
 
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -189,8 +213,8 @@ theme_override_font_sizes/font_size = 34
 text = "擲筊"
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -198,9 +222,11 @@ theme_override_font_sizes/font_size = 34
 text = "繼續"
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
-z_index = 2
 unique_name_in_owner = true
+z_index = 2
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "繼續"
+
+[editable path="environment/background/ambient_lighting"]

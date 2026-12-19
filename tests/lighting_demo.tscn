@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/altar_background.png" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ambient_lighting.tscn" id="2"]
+
+[node name="lighting_demo" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="background" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ambient_lighting" parent="background" instance=ExtResource("2")]
+
+[node name="candle_01" type="Marker2D" parent="background/ambient_lighting/candle_positions"]
+position = Vector2(289, 355)
+
+[node name="candle_02" type="Marker2D" parent="background/ambient_lighting/candle_positions"]
+position = Vector2(1631, 355)
+
+[node name="candle_03" type="Marker2D" parent="background/ambient_lighting/candle_positions"]
+position = Vector2(151, 594)
+
+[node name="candle_04" type="Marker2D" parent="background/ambient_lighting/candle_positions"]
+position = Vector2(1767, 594)
+
+[node name="ui" type="CanvasLayer" parent="."]
+
+[node name="label" type="Label" parent="ui"]
+offset_left = 32.0
+offset_top = 24.0
+theme_override_font_sizes/font_size = 32
+text = "Candle preview"
+
+[editable path="background/ambient_lighting"]

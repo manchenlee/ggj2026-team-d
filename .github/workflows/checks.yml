@@ -31,6 +31,7 @@ jobs:
           timeout 60 godot --headless -s tests/game_test.gd > /tmp/results 2>&1 || { cat /tmp/results; exit 1; }
           cat /tmp/results
           grep '12 playthroughs, failures: 0' /tmp/results
+          godot --headless -s tests/lighting_test.gd
           ! grep 'ERROR:' /tmp/results
       - name: Export Web
         run: |
