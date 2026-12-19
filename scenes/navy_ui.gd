@@ -1,0 +1,35 @@
+extends RefCounted
+
+const DIRECTORY := "res://assets/ui/navy/"
+
+
+static func install(screen: Control, dialogue: Control, advance: Button) -> Texture2D:
+	# A checkout without the licensed pack uses the prototype's default theme.
+	if not ResourceLoader.exists(DIRECTORY + "pattern.png"):
+		return null
+	if not screen.theme:
+		screen.theme = Theme.new()
+	var panel := StyleBoxTexture.new()
+	panel.texture = load(DIRECTORY + "log_panel.png")
+	panel.set_texture_margin_all(20)
+	screen.theme.set_stylebox("panel", "PanelContainer", panel)
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var button := panel.duplicate() as StyleBoxTexture
+		button.set_content_margin_all(10)
+		match state:
+			"hover":
+				button.modulate_color = Color(1.45, 1.4, 1.5)
+			"pressed", "hover_pressed":
+				button.modulate_color = Color(0.8, 0.8, 0.9)
+			"disabled":
+				button.modulate_color = Color(1, 1, 1, 0.5)
+		screen.theme.set_stylebox(state, "Button", button)
+	var frame := StyleBoxTexture.new()
+	frame.texture = load(DIRECTORY + "frame_message.png")
+	frame.texture_margin_top = 70
+	frame.texture_margin_bottom = 44
+	frame.set_content_margin_all(0)
+	dialogue.add_theme_stylebox_override("panel", frame)
+	advance.icon = load(DIRECTORY + "nextpage.png")
+	advance.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	return load(DIRECTORY + "pattern.png")

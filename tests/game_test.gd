@@ -39,6 +39,10 @@ func _run() -> void:
 	if game == null:
 		quit(1)
 		return
+	if ResourceLoader.exists("res://assets/ui/navy/pattern.png"):
+		var advance: Button = main.get_node("narrative").get_node("%advance")
+		_check(advance.icon != null, "Missing Navy page indicator")
+		_check(advance.get_theme_stylebox("normal") is StyleBoxTexture, "Missing Navy button")
 	_test_rng()
 	_test_carryover()
 	_debug_key(KEY_2)

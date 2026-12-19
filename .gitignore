@@ -3,3 +3,6 @@
 /android/
 .DS_Store
 addons/
+
+# Licensed Navy UI artwork and its local import metadata
+/assets/ui/navy/

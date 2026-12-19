@@ -21,7 +21,19 @@ unique_name_in_owner = true
 expand_mode = 1
 stretch_mode = 5
 
-[node name="speaker" type="Label" parent="."]
+[node name="dialogue" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="padding" type="MarginContainer" parent="dialogue"]
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="content" type="VBoxContainer" parent="dialogue/padding"]
+theme_override_constants/separation = 18
+
+[node name="speaker" type="Label" parent="dialogue/padding/content"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 40
 text = ""
@@ -29,12 +41,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 custom_minimum_size = Vector2(0, 52)
 
-[node name="scroll" type="ScrollContainer" parent="."]
+[node name="scroll" type="ScrollContainer" parent="dialogue/padding/content"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 180)
 horizontal_scroll_mode = 0
 
-[node name="words" type="Label" parent="scroll"]
+[node name="words" type="Label" parent="dialogue/padding/content/scroll"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 34
 text = ""
