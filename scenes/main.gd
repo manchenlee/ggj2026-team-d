@@ -25,7 +25,7 @@ func _ready() -> void:
 		button.text = story.prologue.choices[action]
 		button.pressed.connect(game.choose_action.bind(action))
 	for route in GameManager.ROUTES:
-		var button: Button = $route_selection.get_node("%" + route)
+		var button: Button = $narrative.get_node("%" + route)
 		button.text = story.prologue.routes[route]
 		button.pressed.connect(game.choose_route.bind(route))
 	$narrative.completed.connect(game.finish_dialogue)
@@ -39,12 +39,23 @@ func _ready() -> void:
 
 func _render() -> void:
 	$title.visible = game.phase == PHASE.TITLE
-	$route_selection.visible = game.phase == PHASE.ROUTE_SELECTION
+	var choosing_route := game.phase == PHASE.ROUTE_SELECTION
 	$narrative.visible = (
 		game.phase
-		in [PHASE.PROLOGUE, PHASE.PROLOGUE_CHOICE, PHASE.PROLOGUE_BRANCH, PHASE.DREAM, PHASE.ENDING]
+		in [
+			PHASE.PROLOGUE,
+			PHASE.PROLOGUE_CHOICE,
+			PHASE.PROLOGUE_BRANCH,
+			PHASE.ROUTE_SELECTION,
+			PHASE.DREAM,
+			PHASE.ENDING
+		]
 	)
-	$narrative.get_node("%actions").visible = game.phase == PHASE.PROLOGUE_CHOICE
+	$narrative.get_node("%actions").visible = choosing_route or game.phase == PHASE.PROLOGUE_CHOICE
+	for action in GameManager.ACTIONS:
+		$narrative.get_node("%" + action).visible = not choosing_route
+	for route in GameManager.ROUTES:
+		$narrative.get_node("%" + route).visible = choosing_route
 	$altar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
 	if $altar.visible:
 		$altar.render(game, story.ui)

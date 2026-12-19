@@ -2,14 +2,23 @@ extends Control
 
 signal completed(source: GameManager.Phase)
 
+@export_range(1, 20) var emphasis_step := 12
+
+@export_range(0.05, 3.0, 0.05) var fade_duration := 0.6
+
 var lines: Array
 var index: int
 var source: GameManager.Phase
+
+var _fade: Tween
 
 @onready var _default_background: Texture2D = %background.texture
 
 
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
+	if _fade:
+		_fade.kill()
+	%jiaobei.visible = false
 	source = phase
 	lines = dialogue
 	index = 0
@@ -36,8 +45,33 @@ func _input(event: InputEvent) -> void:
 func _show_line() -> void:
 	var line: Dictionary = lines[index]
 	%speaker.text = line.speaker
-	%words.text = line.text
-	%scroll.scroll_vertical = 0
+	var id: String = line.get("id", "")
+	if id == "prologue_intro_dizzy":
+		%jiaobei.modulate.a = 0.0
+		%jiaobei.show()
+		_fade = create_tween()
+		_fade.tween_property(%jiaobei, "modulate:a", 1.0, fade_duration)
+	_show_words(line.text, id == "prologue_intro_devotion")
 	var background := NarrativeLoader.texture(line.get("background", ""))
 	%background.texture = background if background else _default_background
 	%portrait.texture = NarrativeLoader.texture(line.get("portrait", ""))
+
+
+func _show_words(text: String, emphasize: bool) -> void:
+	var words: RichTextLabel = %words
+	words.clear()
+	var parts := text.split("！", true, 2)
+	if emphasize and parts.size() == 3:
+		var base := words.get_theme_font_size("normal_font_size")
+		words.add_text(parts[0] + "！")
+		words.push_font_size(base + emphasis_step)
+		words.add_text(parts[1] + "！")
+		words.pop()
+		words.push_font_size(base + 2 * emphasis_step)
+		var last := parts[2].get_slice("\n", 0)
+		words.add_text(last)
+		words.pop()
+		words.add_text(parts[2].substr(last.length()))
+	else:
+		words.add_text(text)
+	words.scroll_to_line(0)

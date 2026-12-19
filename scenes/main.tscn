@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scenes/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
-[ext_resource type="PackedScene" path="res://scenes/route_selection.tscn" id="route_selection"]
 [ext_resource type="PackedScene" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
 
@@ -25,11 +24,6 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="title" parent="." instance=ExtResource("title")]
-size_flags_horizontal = 4
-size_flags_vertical = 4
-visible = false
-
-[node name="route_selection" parent="." instance=ExtResource("route_selection")]
 size_flags_horizontal = 4
 size_flags_vertical = 4
 visible = false

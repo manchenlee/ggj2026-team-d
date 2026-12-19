@@ -41,8 +41,16 @@ func _read(lines: Array) -> void:
 				background.texture == main.get_node("altar").get_node("%background").texture,
 				"Default dialogue background"
 			)
-		_check(main.get_node("narrative").get_node("%words").text == line.text, line.text)
+		_check(
+			main.get_node("narrative").get_node("%words").get_parsed_text() == line.text, line.text
+		)
 		_check(main.get_node("narrative").get_node("%speaker").text == line.speaker, "Speaker")
+		var blocks: TextureRect = main.get_node("narrative").get_node("%jiaobei")
+		if line.get("id") == "prologue_intro_dizzy":
+			_check(blocks.modulate.a == 0.0, "Fade starts transparent")
+			_check(blocks.is_visible_in_tree() and blocks.texture != null, "Reveal blocks")
+		elif line.get("id") == "prologue_intro_devotion" or game.phase != PHASE.PROLOGUE:
+			_check(not blocks.visible, "Hide blocks outside reveal")
 		_click(Vector2(500, 900) if line.speaker.is_empty() else Vector2(50, 50))
 
 
@@ -161,19 +169,40 @@ func _play(route: String, good: bool) -> void:
 	_check(background.get_global_rect() == main.get_global_rect(), "Full scene background")
 	_check(dialogue.size.x == main.size.x, "Full width dialogue")
 	_check(dialogue.get_global_rect().end == main.get_global_rect().end, "Bottom dialogue")
-	var words: Label = narrative.get_node("%words")
-	var scroll: Control = narrative.get_node("%scroll")
-	_check(words.size.y >= scroll.size.y, "Dialogue fills available height")
+	var words: RichTextLabel = narrative.get_node("%words")
+
+	_check(words.size.y > dialogue.size.y / 2, "Dialogue fills available height")
 	_check(game.history.is_empty() and game.route == "" and game.day == 1, "Reset")
 	_read(story.prologue.dialogue)
+	await process_frame
+	var first_choice: Rect2 = narrative.get_node("%actions").get_global_rect()
+	_check(
+		first_choice.get_center().y == main.get_global_rect().get_center().y,
+		"Vertically centered choices"
+	)
+	var reveal: TextureRect = narrative.get_node("%jiaobei")
+	_check(
+		reveal.get_global_rect().get_center() == main.get_global_rect().get_center(),
+		"Centered prologue blocks"
+	)
+	if route == "lust" and good:
+		await create_timer(narrative.fade_duration + 0.1).timeout
+		_check(reveal.modulate.a == 1.0, "Fade completes")
 	_press("narrative", "cast")
 	_read(story.prologue.branches.cast)
 	_check(game.phase == PHASE.ROUTE_SELECTION and game.history.is_empty(), "Wish selection")
 	_check(
-		main.get_node("route_selection").get_node("%" + route).text == story.prologue.routes[route],
-		route
+		main.get_node("narrative").get_node("%" + route).text == story.prologue.routes[route], route
 	)
-	_press("route_selection", route)
+	await process_frame
+	_click(Vector2(50, 50))
+	_check(narrative.get_node("%actions").get_global_rect() == first_choice, "Same choice layout")
+	_check(not narrative.get_node("%cast").is_visible_in_tree(), "Hide previous choices")
+	_check(
+		narrative.get_node("%words").get_parsed_text() == story.prologue.branches.cast.back().text,
+		"Keep wish prompt"
+	)
+	_press("narrative", route)
 	await process_frame
 	var status: Label = main.get_node("altar").get_node("%status")
 	_check(status.get_global_rect().end.x < bar.global_position.x, "Status left of bias bar")
@@ -206,6 +235,7 @@ func _play(route: String, good: bool) -> void:
 	]:
 		_check(blocks.z_index < ui.z_index, "Blocks below " + ui.name)
 	var resting: Control = blocks.get_node("jiaobei_default")
+
 	game.choose_route("invalid")
 	for day in range(1, game.config.total_days + 1):
 		_check(not hand.is_visible_in_tree() and resting.is_visible_in_tree(), "Table blocks")
