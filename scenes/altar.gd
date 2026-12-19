@@ -75,20 +75,11 @@ func display_objects(items: Array, replace: bool) -> void:
 	%caption.hide()
 	for item in items:
 		var art := NarrativeLoader.texture(item.get("texture", ""))
-		var node: Control
-		if art:
-			var picture := TextureRect.new()
-			picture.texture = art
-			picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			node = picture
-		else:
-			var label := Label.new()
-			label.text = item.placeholder_label
-			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			label.add_theme_font_size_override("font_size", 40)
-			node = label
+		var node := TextureRect.new()
+		node.texture = art
+		node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.name = item.id
 		%objects.add_child(node)
 		node.size = Vector2(760, 360)

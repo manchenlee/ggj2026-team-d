@@ -298,7 +298,9 @@ func _play(route: String, good: bool) -> void:
 		var expected: Array = story.miracles[route][str(day)][result].objects
 		_check(game.day == day and objects.get_child_count() == expected.size(), "Miracle")
 		for item in expected:
-			_check(objects.get_node(item.id).is_visible_in_tree(), item.id)
+			var picture := objects.get_node(item.id)
+			_check(picture.is_visible_in_tree(), item.id)
+			_check(picture is TextureRect, "Miracle art without placeholder text")
 		_press("altar", "finish")
 		game.finish_miracle()
 	var ending := route + ("_good" if good else "_bad")
