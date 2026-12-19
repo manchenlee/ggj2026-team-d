@@ -70,7 +70,9 @@ func _render() -> void:
 		$narrative.get_node("%" + action).visible = not choosing_route
 	for route in GameManager.ROUTES:
 		$narrative.get_node("%" + route).visible = choosing_route
-	$altar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
+	$altar.visible = (
+		game.phase in [PHASE.OFFERING, PHASE.PRESENT_OFFERING, PHASE.DIVINATION, PHASE.MIRACLE]
+	)
 	if $altar.visible:
 		$altar.render(game, story.ui)
 	match game.phase:

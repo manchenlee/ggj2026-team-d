@@ -43,12 +43,20 @@ func _ready() -> void:
 func render(game: GameManager, ui: Dictionary) -> void:
 	_game = game
 	%status.text = ui.day % [game.day, game.config.total_days, ui[game.route]]
-	%probability_bar.visible = game.phase in [PHASE.OFFERING, PHASE.DIVINATION]
+	var presenting := game.phase == PHASE.PRESENT_OFFERING
+	var was_presenting: bool = not $content.visible
+	$content.visible = not presenting
+	$environment.visible = not presenting
+	%status.visible = not presenting
+	%probability_bar.visible = game.phase != PHASE.MIRACLE
 	if game.phase == PHASE.OFFERING:
 		_set_offering(%good, _good_label, _good_item, CHOCOLATE if game.day == 1 else null)
 		_set_offering(%bad, _bad_label, _bad_item, POTATO_CHIPS if game.day == 1 else null)
 		%probability_bar.show_bias(game.baseline, false)
-	elif game.phase == PHASE.DIVINATION and game.result.is_empty():
+	elif (
+		presenting
+		or (game.phase == PHASE.DIVINATION and game.result.is_empty() and not was_presenting)
+	):
 		%probability_bar.show_bias(game.locked_probability, true)
 	_show_jiaobei(game)
 	%choices.visible = game.phase == PHASE.OFFERING

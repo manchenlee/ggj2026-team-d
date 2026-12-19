@@ -464,7 +464,10 @@ func _play(route: String, good: bool) -> void:
 		if day == 1:
 			game.roll()
 			_check(game.result == "" and game.phase == PHASE.PRESENT_OFFERING, "Before roll")
+			_check(bar.is_visible_in_tree(), "Bias visible during offering dialogue")
+			_check(not status.is_visible_in_tree(), "Keep altar status out of dialogue")
 			_read(story.day_one[game.offering].dialogue.slice(0, 1))
+		_check(bar.is_visible_in_tree(), "Bias visible before roll")
 		game.offer("good" if good else "bad")
 		game.enter_dream()
 		_check(game.offering == ("bad" if good else "good"), "Offering overwritten")
