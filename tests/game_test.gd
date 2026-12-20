@@ -144,8 +144,11 @@ func _check_ending_filter(id: String) -> void:
 		if id.begins_with("power_ending_negative_")
 		else 0
 	)
-	_check(overlay.visible == (step >= 5), "Ending filter visibility " + id)
-	if step >= 9:
+	var intro := id in ["power_ending_intro_01", "power_ending_intro_02"]
+	if id in ["power_ending_positive_01", "power_ending_negative_01"]:
+		_check(not main.get_node("narrative/%previous_art").visible, "No hidden backdrop flash")
+	_check(overlay.visible == (intro or step >= 5), "Ending filter visibility " + id)
+	if intro or step >= 9:
 		_check(overlay.color == Color.BLACK, "Black screen " + id)
 		_check(not main.get_node("narrative/%portrait").visible, "Hide portrait " + id)
 	elif step >= 5:

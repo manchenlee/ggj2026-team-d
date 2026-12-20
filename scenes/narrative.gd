@@ -112,7 +112,10 @@ func _show_line() -> void:
 		"power_ending_negative_05":
 			%ending_filter.color = temple_shadow
 			%ending_filter.show()
-		"power_ending_negative_09":
+		"power_ending_positive_01", "power_ending_negative_01":
+			_clear_previous_art()
+			%ending_filter.hide()
+		"power_ending_intro_01", "power_ending_intro_02", "power_ending_negative_09":
 			%ending_filter.color = Color.BLACK
 			%ending_filter.show()
 	var blackout: bool = %ending_filter.visible and %ending_filter.color == Color.BLACK
