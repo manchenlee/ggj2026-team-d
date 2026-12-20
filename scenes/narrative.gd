@@ -143,6 +143,8 @@ func _show_art(line: Dictionary, id: String) -> void:
 	if %dream_background.visible:
 		if id.begins_with("lust_dream_3_negative_") and not background:
 			background = SCENE_ART["公園"]
+		if id == "power_dream_3_negative_21":
+			background = ROOM
 		if DREAM_ART_CUES.has(id):
 			_dream_art_cue = id
 		_crossfade(%dream_art, DREAM_ART_CUES.get(_dream_art_cue, background))

@@ -87,6 +87,8 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	):
 		expected = ""
 		_check(not main.get_node("narrative/%portrait").visible, "White screen hides portrait")
+	elif id == "power_dream_3_negative_21":
+		expected = "protagonist_room"
 	elif id.begins_with("lust_dream_3_negative_"):
 		expected = "park"
 	elif id.begins_with("lust_dream_2_negative_"):
