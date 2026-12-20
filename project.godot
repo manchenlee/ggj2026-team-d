@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="黑天額魔神教！\n～我的筊杯居然是霸道總裁？！～"
+config/name="黑天額魔神教！
+～我的筊杯居然是霸道總裁？！～"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
