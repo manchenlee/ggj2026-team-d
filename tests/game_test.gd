@@ -850,7 +850,7 @@ func _play(route: String, good: bool) -> void:
 			_read(_expected_branch(story.later[route]["dream_" + str(day)], result))
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
-		if day == game.config.total_days and route != "wealth":
+		if day == game.config.total_days:
 			await _check_fade(PHASE.ENDING)
 			break
 		if day <= 2:
@@ -886,25 +886,22 @@ func _play(route: String, good: bool) -> void:
 		game.finish_miracle()
 	var ending := route + ("_good" if good else "_bad")
 	_check(game.phase == PHASE.ENDING and game.ending_id() == ending, ending)
-	if route == "wealth":
-		_read(story.endings[ending].dialogue)
-	else:
-		var parts: Dictionary = story.later[route].ending
-		var lines: Array = parts.intro + (parts.positive if good else parts.negative)
-		_read(lines.slice(0, -1))
-		var fade := main.get_node("black_fade")
-		var label: Label = fade.get_node("ending_label")
-		_check(fade.visible and not label.visible, "Fade before ending")
-		_click(Vector2(50, 50))
-		for frame in 120:
-			if label.visible:
-				break
-			await process_frame
-		_check(game.phase == PHASE.ENDING and label.is_visible_in_tree(), ending)
-		_check(fade.get_node("curtain").color == Color.BLACK, "Black ending screen")
-		_check(label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT, "Right aligned")
-		_check(label.text == lines.back().text.replace("——", ""), ending + " caption")
-		_click(Vector2(50, 50))
+	var parts: Dictionary = story.later[route].ending
+	var lines: Array = parts.intro + (parts.positive if good else parts.negative)
+	_read(lines.slice(0, -1))
+	var fade := main.get_node("black_fade")
+	var label: Label = fade.get_node("ending_label")
+	_check(fade.visible and not label.visible, "Fade before ending")
+	_click(Vector2(50, 50))
+	for frame in 120:
+		if label.visible:
+			break
+		await process_frame
+	_check(game.phase == PHASE.ENDING and label.is_visible_in_tree(), ending)
+	_check(fade.get_node("curtain").color == Color.BLACK, "Black ending screen")
+	_check(label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT, "Right aligned")
+	_check(label.text == lines.back().text.replace("——", ""), ending + " caption")
+	_click(Vector2(50, 50))
 	_check(game.phase == PHASE.TITLE, "Title")
 
 
@@ -943,3 +940,6 @@ func _test_story_branches() -> void:
 	run.history.assign(["positive", "positive", "negative"])
 	var black := story.dream_lines(run)
 	_check(black.size() == 6 and black[0].scene == "豪宅", "Wealth DAY3 black dream")
+	_check(story.ending_caption(run) == "財慾．白天鵝結局\nGOOD END", "Wealth majority white")
+	run.history.assign(["negative", "negative", "positive"])
+	_check(story.ending_caption(run) == "財慾．黑天鵝結局\nBAD END", "Wealth majority black")

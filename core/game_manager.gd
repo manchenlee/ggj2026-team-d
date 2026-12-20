@@ -23,7 +23,6 @@ enum Phase {
 
 const ACTIONS := ["cast", "eat", "burn"]
 const ROUTES := ["lust", "wealth", "power"]
-const STORY_ROUTES := ["lust", "power"]
 const RESULTS := ["positive", "negative"]
 
 var config: GameConfig
@@ -101,7 +100,7 @@ func finish_dialogue(source: Phase) -> void:
 		Phase.OFFERING_REPLY:
 			_enter(Phase.DREAM)
 		Phase.DREAM:
-			if day == config.total_days and route in STORY_ROUTES:
+			if day == config.total_days:
 				_enter(Phase.ENDING)
 			elif day <= 2:
 				_enter(Phase.WAKE)

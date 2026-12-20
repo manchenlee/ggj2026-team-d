@@ -4182,6 +4182,127 @@
           "cue": ""
         }
       ]
+    },
+    "ending": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "wealth_ending_positive_01",
+          "speaker": "我",
+          "text": "這下我是真的不愁吃穿，還能逍遙快活了！",
+          "scene": "",
+          "cue": "張開眼睛黑幕淡出",
+          "note": "【白線】"
+        },
+        {
+          "id": "wealth_ending_positive_02",
+          "speaker": "我",
+          "text": "盤算現有的資源：黑卡、樂透獎金，以及兒時緣分留給我的滔天鉅款，",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_03",
+          "speaker": "我",
+          "text": "我努力經營教團，除了過上「錦衣玉食」的生活，平時也不閒著。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_04",
+          "speaker": "我",
+          "text": "以教主身分，固定捐獻與幫助弱勢群體，",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_05",
+          "speaker": "我",
+          "text": "不分性別、人種，乃至於物種，",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_06",
+          "speaker": "我",
+          "text": "「黑天額魔神教」一舉成為了知名的慈善團體，信徒遍布全球。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_07",
+          "speaker": "我",
+          "text": "於是，所有曾與過去的我，處在同樣飢餓境地的人，都有了飽餐的環境，也有了改變困頓的機會。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_positive_08",
+          "speaker": "",
+          "text": "——財慾．白天鵝結局——\n——GOOD END——",
+          "scene": "",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "wealth_ending_negative_01",
+          "speaker": "",
+          "text": "漆黑之中，你的五官越發模糊，身形不再清晰。",
+          "scene": "",
+          "cue": "張開眼睛黑幕淡出",
+          "note": "【黑線】"
+        },
+        {
+          "id": "wealth_ending_negative_02",
+          "speaker": "",
+          "text": "你也成了與黑天額魔神近乎的存在。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_03",
+          "speaker": "我",
+          "text": "「這樣就能跟神明大人永遠在一起了……」",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_04",
+          "speaker": "我",
+          "text": "「永生永世的富貴，在等著我.....」",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_05",
+          "speaker": "",
+          "text": "你與黑天額魔神融合，融成一副似是雙人，又狀似一人的模樣。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_06",
+          "speaker": "",
+          "text": "總之，不成人形。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_07",
+          "speaker": "",
+          "text": "步向彼岸，而你的靈魂終將被吞噬——\n永遠、永遠，不再分離。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_ending_negative_08",
+          "speaker": "",
+          "text": "——財慾．黑天鵝結局——\n——BAD END——",
+          "scene": "",
+          "cue": ""
+        }
+      ]
     }
   }
 }

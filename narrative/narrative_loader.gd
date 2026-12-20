@@ -7,7 +7,6 @@ var day_two_wake: Dictionary
 var later: Dictionary
 var dreams: Dictionary
 var miracles: Dictionary
-var endings: Dictionary
 var ui: Dictionary
 var ids := {}
 
@@ -55,15 +54,13 @@ func route_lines(game: GameManager, event: String, result: String) -> Array:
 
 
 func dream_lines(game: GameManager) -> Array:
-	if game.route in GameManager.STORY_ROUTES and game.day in [2, 3]:
+	if game.day in [2, 3] and later[game.route].has("dream_" + str(game.day)):
 		return route_lines(game, "dream_" + str(game.day), game.result)
 	return daily(dreams, game).dialogue
 
 
 func ending_lines(game: GameManager) -> Array:
-	if game.route in GameManager.STORY_ROUTES:
-		return route_lines(game, "ending", game.ending_result()).slice(0, -1)
-	return endings[game.ending_id()].dialogue
+	return route_lines(game, "ending", game.ending_result()).slice(0, -1)
 
 
 func ending_caption(game: GameManager) -> String:
@@ -79,7 +76,6 @@ func load_all() -> bool:
 	later = _read("later_days")
 	dreams = _read("dreams")
 	miracles = _read("miracles")
-	endings = _read("endings")
 	ui = _read("ui")
 	for key in (
 		GameManager.ROUTES + GameManager.RESULTS + ["day", "good", "bad", "offer", "miracle"]
@@ -116,9 +112,9 @@ func _valid_later_days() -> bool:
 			if not _identified_dialogue({"dialogue": common.get(key)}):
 				return _invalid("later_days/common/" + day + "/" + key)
 	for route in GameManager.ROUTES:
-		var events := ["reality_2", "reality_3"]
-		if route in GameManager.STORY_ROUTES:
-			events.append_array(["dream_2", "dream_3", "ending"])
+		var events := ["reality_2", "reality_3", "ending"]
+		if route != "wealth":
+			events.append_array(["dream_2", "dream_3"])
 		for event in events:
 			var parts := _child(_child(later, route), event)
 			for key in ["intro", "positive", "negative"]:
@@ -139,9 +135,6 @@ func _valid_later_days() -> bool:
 
 func _valid_routes() -> bool:
 	for route in GameManager.ROUTES:
-		for suffix in ["_good", "_bad"]:
-			if not _dialogue(_child(endings, route + suffix)):
-				return _invalid("endings/" + route + suffix)
 		for day in range(1, 6):
 			for result in GameManager.RESULTS:
 				var key := "%s/%s/%s" % [route, day, result]

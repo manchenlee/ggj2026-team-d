@@ -13,7 +13,7 @@ SHEETS = {
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
     "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 25), (11, 2, 7)),
     "dream_3": ("DAY3夢境", (5, 30, 19), (2, 34, 21)),
-    "ending": ("DAY4結局", (0, 19, 19), (2, 18, 15)),
+    "ending": ("DAY4結局", (0, 19, 19), (2, 18, 15), (0, 8, 8)),
 }
 CONDITIONS = {"if DAY2現實_白 =1": "positive", "if DAY2現實_白 =0": "negative"}
 
@@ -107,6 +107,9 @@ def import_story(directory, godot):
             if index >= len(spec):
                 continue
             rows = read(directory, name + spec[0])
+            if route == "wealth" and section == "ending":
+                # Skip the standalone quotation mark note below the ending.
+                rows = (row for row in rows if row != ["", "", "", "", "「」"])
             story[route][section] = branch(f"{route}_{section}", rows, spec[index])
     lines = [line for group in story.values() for event in group.values()
              for part in event.values() for line in part]
