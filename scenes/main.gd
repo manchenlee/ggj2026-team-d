@@ -47,7 +47,7 @@ func _ready() -> void:
 	$backdrop/pattern.texture = preload("res://scenes/navy_ui.gd").install(self, $narrative)
 	game = GameManager.new(settings.duplicate())
 	game.changed.connect(_on_game_changed)
-	$title.get_node("%start").pressed.connect(game.start)
+	$title.start_requested.connect(game.start)
 	for action in GameManager.ACTIONS:
 		var button: Button = $narrative.get_node("%" + action)
 		button.text = story.prologue.choices[action]

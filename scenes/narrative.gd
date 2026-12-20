@@ -10,6 +10,15 @@ const HIGHLIGHTED_OFFERINGS := {
 	"day_3_good_before_01": "整隻已經片好的烤鵝",
 	"day_3_bad_before_01": "一品魚翅羹",
 }
+# These reveals have no item cue in the imported script.
+const LOTTERY_TICKET := preload("res://assets/props/lottery_ticket.png")
+const PROP_REVEALS := {
+	"lust_reality_3_positive_15": preload("res://assets/props/old_tin_box.png"),
+	"wealth_dream_2_positive_09": LOTTERY_TICKET,
+	"wealth_dream_2_negative_09": LOTTERY_TICKET,
+	"wealth_reality_3_intro_01": LOTTERY_TICKET,
+	"wealth_dream_3_positive_02": preload("res://assets/props/will_letter.png"),
+}
 const DREAM_ART_CUES := {
 	"day_one_power_opening": preload("res://assets/backgrounds/dream_d1_power_cg.png"),
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
@@ -93,7 +102,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	index += 1
 	if index == lines.size():
-		%milk_candy.hide()
+		%prop_panel.hide()
 		if lines.back().get("id", "") == "prologue_cast_desire":
 			%curtain.finish_wish_prompt()
 		completed.emit(source)
@@ -101,15 +110,26 @@ func _input(event: InputEvent) -> void:
 		_show_line()
 
 
+func _prop_texture(id: String, cue: String) -> Texture2D:
+	if id in PROP_REVEALS:
+		return PROP_REVEALS[id]
+	if not ("出現" in cue or "顯示" in cue or "展示" in cue):
+		return null
+	if id.begins_with("lust_") and "牛奶糖" in cue:
+		return preload("res://assets/props/milk_candy.png")
+	if id.begins_with("wealth_") and "黑卡" in cue:
+		return preload("res://assets/props/black_card.png")
+	return null
+
+
 func _show_line() -> void:
 	var line: Dictionary = lines[index]
 	%speaker.text = line.speaker
 	%speaker_divider.visible = %speaker_divider.texture != null
 	var id: String = line.get("id", "")
-	var cue: String = line.get("cue", "")
-	%milk_candy.visible = (
-		id.begins_with("lust_") and "牛奶糖" in cue and ("出現" in cue or "顯示" in cue or "展示" in cue)
-	)
+	var prop := _prop_texture(id, line.get("cue", ""))
+	%prop_panel/art.texture = prop
+	%prop_panel.visible = prop != null
 	line_shown.emit(id)
 	if id == "prologue_intro_dizzy":
 		%reveal.modulate.a = 0.0

@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close_hover.png" id="close_hover"]
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close_pressed.png" id="close_pressed"]
-[ext_resource type="Texture2D" path="res://assets/props/milk_candy.png" id="candy"]
 
 [ext_resource type="PackedScene" path="res://scenes/dialogue_portrait.tscn" id="portrait"]
 [ext_resource type="Script" path="res://scenes/typewriter.gd" id="typing"]
@@ -134,7 +133,7 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="milk_candy" type="PanelContainer" parent="."]
+[node name="prop_panel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
 anchor_left = 0.5
@@ -147,9 +146,8 @@ offset_right = 200.0
 offset_bottom = 170.0
 mouse_filter = 2
 
-[node name="art" type="TextureRect" parent="milk_candy"]
+[node name="art" type="TextureRect" parent="prop_panel"]
 mouse_filter = 2
-texture = ExtResource("candy")
 expand_mode = 1
 stretch_mode = 5
 

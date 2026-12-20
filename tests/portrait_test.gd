@@ -20,29 +20,45 @@ func _run() -> void:
 	var deity := portrait.get_node("deity") as TextureRect
 	var story := NarrativeLoader.new()
 	_check(story.load_all(), "Load dialogue")
+	_check_prop_reveals(scene, story)
 	var lines: Array = story.later.lust.dream_2.positive
 	var by_id := {}
 	for line in lines:
 		by_id[line.id] = line
-	var candy := scene.get_node("%milk_candy") as PanelContainer
+	var panel := scene.get_node("%prop_panel") as PanelContainer
 	for line in story.later.lust.reality_2.positive:
 		if line.id == "lust_reality_2_positive_05":
 			scene.play([line], GameManager.Phase.REALITY)
-	_check(candy.visible, "Reality candy cue")
+	var art := panel.get_node("art") as TextureRect
+	_check(
+		panel.visible and art.texture == preload("res://assets/props/milk_candy.png"),
+		"Reality candy cue"
+	)
 	scene.play(
 		[by_id.lust_dream_2_positive_11, by_id.lust_dream_2_positive_12], GameManager.Phase.DREAM
 	)
-	_check(candy.visible, "Dream candy cue")
+	_check(panel.visible, "Dream candy cue")
 	scene.index = 1
 	scene._show_line()
-	_check(not candy.visible, "Clear candy on next line")
+	_check(not panel.visible, "Clear candy on next line")
 	var variant: Dictionary = by_id.lust_dream_2_positive_11.duplicate()
 	variant.cue = "顯示道具：牛奶糖"
 	scene.play([variant], GameManager.Phase.DREAM)
-	_check(candy.visible, "Alternate candy cue")
+	_check(panel.visible, "Alternate candy cue")
 	variant.id = "wealth_dream_2_test"
 	scene.play([variant], GameManager.Phase.DREAM)
-	_check(not candy.visible, "Only the lust route shows candy")
+	_check(not panel.visible, "Only the lust route shows candy")
+	var card_seen := false
+	for line in story.later.wealth.reality_2.intro:
+		scene.play([line], GameManager.Phase.REALITY)
+		if line.id == "wealth_reality_2_intro_04":
+			card_seen = (
+				panel.visible and art.texture == preload("res://assets/props/black_card.png")
+			)
+			_check(panel.get_global_rect().get_center() == scene.size / 2, "Centered prop")
+		else:
+			_check(not panel.visible, line.id)
+	_check(card_seen, "Black card revealed with the note")
 	scene.play([by_id.lust_dream_2_positive_18], GameManager.Phase.DREAM)
 	_check(deity.visible and not portrait.texture, "Deity shown")
 	var frame := deity.texture as AtlasTexture
@@ -99,3 +115,37 @@ func _check_dreams(scene: Node, story: NarrativeLoader) -> void:
 			_check(portrait.visible, "Lottery shop restores portraits")
 			_check(deity.visible == (result == "negative"), line.id)
 			_check((portrait.texture == portrait.FRIEND) == (result == "positive"), line.id)
+
+
+func _check_prop_reveals(scene: Node, story: NarrativeLoader) -> void:
+	var panel := scene.get_node("%prop_panel") as PanelContainer
+	var art := panel.get_node("art") as TextureRect
+	var expected := {
+		"lust_reality_3_positive_15": "old_tin_box",
+		"wealth_dream_2_positive_09": "lottery_ticket",
+		"wealth_dream_2_negative_09": "lottery_ticket",
+		"wealth_reality_3_intro_01": "lottery_ticket",
+		"wealth_dream_3_positive_02": "will_letter",
+	}
+	var groups := [
+		story.later.lust.reality_3.positive,
+		story.later.wealth.reality_3.intro,
+		story.dreams.wealth["2"].positive.dialogue,
+		story.dreams.wealth["2"].negative.dialogue,
+		story.dreams.wealth["3"].positive.dialogue,
+	]
+	for lines in groups:
+		for line in lines:
+			var phase := (
+				GameManager.Phase.DREAM if "_dream_" in line.id else GameManager.Phase.REALITY
+			)
+			scene.play([line], phase)
+			if not expected.has(line.id):
+				_check(not panel.visible, line.id)
+				continue
+			var path := "res://assets/props/%s.png" % expected[line.id]
+			_check(
+				panel.visible and art.texture != null and art.texture.resource_path == path, line.id
+			)
+			expected.erase(line.id)
+	_check(expected.is_empty(), "Missing prop reveals: %s" % str(expected.keys()))

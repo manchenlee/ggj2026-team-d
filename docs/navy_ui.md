@@ -37,7 +37,21 @@ in `scenes/altar.tscn`. It covers the canvas while keeping its aspect ratio.
 For enlarged text, use the top inset first, then up to half the line spacing.
 Limit the font increase to that budget to preserve the space below line two.
 
-On the lust route, a line whose cue contains 牛奶糖 and 出現, 顯示 or 展示
-shows the supplied artwork (`牛奶糖.png`, stored as `assets/props/milk_candy.png`)
-in a Navy log panel centered in the full viewport. The panel clears
-on the next unmarked line or when dialogue ends. Dialogue text alone never triggers it.
+The Navy log panel displays supplied props at the center of the full viewport.
+Cues containing 出現, 顯示 or 展示 select the artwork by route and item name.
+
+- Lust uses 牛奶糖 (`assets/props/milk_candy.png`).
+- Wealth uses 黑卡 (`assets/props/black_card.png`). The shared Day 2 reality
+  line `wealth_reality_2_intro_04` cues both the card and the note. Only the
+  supplied card artwork is shown.
+
+Three supplied props use stable line IDs because the script has no item cues for them.
+
+| Artwork in `assets/props/` | Reveal |
+| --- | --- |
+| 舊鐵盒 `old_tin_box.png` | Lust Day 3 positive reality, when the box emerges from the soil |
+| 樂透彩券 `lottery_ticket.png` | Wealth Day 2 dream handoff in both branches and Day 3 reality on the altar |
+| 遺囑信 `will_letter.png` | Wealth Day 3 positive dream, when the letter is opened |
+
+The panel clears on the next unmarked line or when dialogue ends.
+Dialogue text alone never triggers it.

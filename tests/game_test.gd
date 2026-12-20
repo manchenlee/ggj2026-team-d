@@ -292,6 +292,11 @@ func _run() -> void:
 	var art: TextureRect = start.get_node("%title_art")
 	_check(art.texture != null and art.is_visible_in_tree(), "Title artwork")
 	_check(start.self_modulate.a == 0 and start.text == "開始遊戲", "Invisible start button")
+	var entrance: float = main.get_node("title").entrance_duration
+	await create_timer(entrance * 0.58).timeout
+	_check(art.scale.x > 1.0 and art.pivot_offset == art.size / 2, "Centered title rebound")
+	await create_timer(entrance * 0.5).timeout
+	_check(art.scale == Vector2.ONE, "Title settles at full size")
 	start.button_down.emit()
 	_check(art.scale.x < 1.0 and art.modulate.r < 1.0, "Title press feedback")
 	start.button_up.emit()
@@ -386,10 +391,27 @@ func _debug_key(key: Key) -> void:
 	root.push_input(event)
 
 
+func _start_prologue() -> void:
+	var title := main.get_node("title")
+	var art: TextureRect = title.get_node("%title_art")
+	await create_timer(title.entrance_duration + 0.05).timeout
+	_check(art.position == Vector2.ZERO and art.scale == Vector2.ONE, "Reset title artwork")
+	_press("title", "start")
+	_check(title.get_node("%start").disabled and title.visible, "Lock start during exit")
+	await create_timer(title.rebound_duration).timeout
+	_check(art.scale.x > 1.0, "Title rebounds before shrinking")
+	await create_timer(title.shrink_duration * 0.65).timeout
+	_check(art.position == Vector2.ZERO and art.modulate.a == 1.0, "No slide or fade")
+	_check(art.scale.x >= title.exit_scale and art.scale.x < 1.0, "Shrink title in place")
+	if title.visible:
+		await game.changed
+	_check(not title.visible and game.phase == GameManager.Phase.PROLOGUE, "Enter prologue")
+
+
 func _test_prologue() -> void:
 	var story: Dictionary = main.story.prologue
 	for action in ["burn", "eat"]:
-		_press("title", "start")
+		await _start_prologue()
 		_check(not main.get_node("altar/environment").visible, "Hide altar during prologue")
 		_check(game.prologue_action.is_empty(), "Reset prologue")
 		await process_frame
@@ -584,7 +606,7 @@ func _play(route: String, good: bool) -> void:
 	var bar: Control = main.get_node("altar").get_node("%probability_bar")
 	var locked := 50
 	var story: NarrativeLoader = main.story
-	_press("title", "start")
+	await _start_prologue()
 	await process_frame
 	var narrative := main.get_node("narrative")
 	var background: Control = narrative.get_node("%background")
