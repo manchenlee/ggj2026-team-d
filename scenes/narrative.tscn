@@ -22,17 +22,6 @@
 [ext_resource type="FontFile" path="res://assets/fonts/gen_wan_min_2_tw/gen_wan_min_2_tw_regular.otf" id="regular"]
 [ext_resource type="FontFile" path="res://assets/fonts/dialogue_symbols.ttf" id="symbols"]
 
-[sub_resource type="Gradient" id="warm_colors"]
-colors = PackedColorArray(1, 0.77, 0.22, 0.56, 1, 0.6, 0.08, 0)
-
-[sub_resource type="GradientTexture2D" id="warm_light"]
-gradient = SubResource("warm_colors")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.42)
-fill_to = Vector2(1, 0.8)
-
 [sub_resource type="FontVariation" id="dialogue_font"]
 base_font = ExtResource("regular")
 fallbacks = Array[Font]([ExtResource("symbols")])
@@ -110,15 +99,6 @@ mouse_filter = 2
 
 [node name="portrait" parent="." instance=ExtResource("portrait")]
 unique_name_in_owner = true
-
-[node name="warm_glow" type="TextureRect" parent="."]
-unique_name_in_owner = true
-visible = false
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture = SubResource("warm_light")
-expand_mode = 1
 
 [node name="curtain" type="ColorRect" parent="."]
 unique_name_in_owner = true

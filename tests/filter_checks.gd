@@ -7,6 +7,71 @@ func _init(game: SceneTree) -> void:
 	_game = game
 
 
+func check_scene_art(line: Dictionary, dreaming: bool) -> void:
+	var main: Node = _game.main
+	var expected: String = (
+		{
+			"主角房間": "protagonist_room",
+			"女主房間": "protagonist_room",
+			"豪宅": "mansion",
+			"倉庫": "warehouse",
+			"教堂": "church",
+			"彩券行": "lottery_shop",
+			"公園": "park",
+			"神殿": "dream_d1_power",
+			"餐廳": "fine_dining_restaurant",
+			"電影院": "cinema_lobby",
+		}
+		. get(line.get("scene", ""), "")
+	)
+	if (
+		line.get("id", "")
+		in [
+			"lust_reality_3_negative_20", "lust_reality_3_negative_21", "lust_reality_3_negative_22"
+		]
+	):
+		expected = "cinema_auditorium"
+	var id: String = line.get("id", "")
+	if id.begins_with("lust_ending_negative_"):
+		expected = "ending_lust_negative"
+		_game._check(not main.get_node("narrative/%portrait").visible, "No portrait over ending CG")
+	elif id.begins_with("day_one_power_"):
+		expected = "dream_d1_power_cg"
+	elif (
+		id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27)
+	):
+		expected = ""
+		_game._check(
+			not main.get_node("narrative/%portrait").visible, "White screen hides portrait"
+		)
+	elif id == "power_dream_3_negative_21":
+		expected = "protagonist_room"
+	elif id.begins_with("lust_dream_3_negative_"):
+		expected = "park"
+	elif id.begins_with("lust_dream_2_negative_"):
+		expected = "dream_d2_lust_negative"
+	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
+		expected = "dream_d3_power_positive"
+	elif id.begins_with("wealth_dream_3_positive_"):
+		expected = "altar_background"
+	var node := "%dream_art" if dreaming else "%background"
+	var art: TextureRect = main.get_node("narrative").get_node(node)
+	if expected:
+		var path := "res://assets/backgrounds/%s.png" % expected
+		_game._check(
+			art.texture != null and art.texture.resource_path == path,
+			line.get("id", "") + " " + path
+		)
+	elif dreaming:
+		if _game.game.day != 1:
+			_game._check(art.texture == null, "Unmapped dreams keep white backdrop")
+	elif line.get("background", "") == "":
+		_game._check(
+			art.texture == main.get_node("altar").get_node("%background").texture,
+			"Default dialogue background"
+		)
+
+
 func check_line(id: String) -> void:
 	var overlay: ColorRect = _game.main.get_node("narrative/%ending_filter")
 	var step := id.get_slice("_", 3).to_int() if id.begins_with("power_ending_negative_") else 0
@@ -83,7 +148,19 @@ func check_transitions(screen: Node) -> void:
 				"lust_dream_3_positive_14", "lust_dream_3_negative_10":
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
-				"wealth_dream_3_positive_12", "wealth_dream_3_negative_04":
+				"wealth_dream_3_negative_03":
+					var previous: ColorRect = screen.get_node("%previous_art")
+					_game._check(previous.visible and not curtain.visible, "Church without flash")
+					_game._check(
+						previous.get_node("image").texture.resource_path.ends_with("mansion.png"),
+						id
+					)
+					await _game.create_timer(0.2).timeout
+					_game._check(not previous.visible and not curtain.visible, "Church visible")
+				"wealth_dream_3_negative_05":
+					await _game.create_timer(0.2).timeout
+					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
+				"wealth_dream_3_positive_12":
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
 				"lust_dream_3_positive_15", "lust_dream_3_negative_11", "wealth_dream_3_positive_13":
@@ -159,7 +236,6 @@ func check_prologue(screen: Node) -> void:
 	var curtain: ColorRect = screen.get_node("%curtain")
 	var art: TextureRect = screen.get_node("%background")
 	var reveal: Control = screen.get_node("%reveal")
-	var glow: TextureRect = screen.get_node("%warm_glow")
 	for lines in [story.dialogue, story.branches.burn, story.branches.eat, story.branches.cast]:
 		var intro: bool = lines == story.dialogue
 		var phase := GameManager.Phase.PROLOGUE if intro else GameManager.Phase.PROLOGUE_BRANCH
@@ -170,31 +246,32 @@ func check_prologue(screen: Node) -> void:
 				screen._show_line()
 			var id: String = lines[i].id
 			match id:
-				"prologue_intro_dawn", "prologue_intro_pause":
-					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
-				"prologue_intro_stomach", "prologue_intro_noise", "prologue_intro_shock":
+				"prologue_intro_dawn", "prologue_burn_lighter", "prologue_burn_silence":
+					_game._check(not curtain.visible, id)
+				"prologue_intro_stomach", "prologue_intro_shock":
+					_game._check(art.scale == Vector2.ONE and reveal.position == Vector2.ZERO, id)
+				"prologue_intro_noise":
 					_game._check(art.scale.y > 1.0, id)
-				"prologue_intro_chance", "prologue_eat_meal":
+				"prologue_intro_pause", "prologue_intro_chance", "prologue_cast_throw":
+					_game._check(not curtain.visible and art.scale == Vector2.ONE, id)
+				"prologue_eat_stomach", "prologue_eat_wail", "prologue_eat_meal":
 					_game._check(not curtain.visible and art.scale == Vector2.ONE, id)
 				"prologue_intro_devotion":
 					await _game.create_timer(0.2).timeout
 					_game._check(
 						curtain.visible and curtain.color.r == 1 and curtain.color.a > 0, id
 					)
-				"prologue_intro_voice", "prologue_eat_stomach":
+				"prologue_intro_voice", "prologue_intro_command":
+					_game._check(art.scale.y > 1.0, id)
 					await _game.create_timer(0.2).timeout
-					_game._check(curtain.visible and curtain.color == screen.temple_shadow, id)
-				"prologue_intro_command", "prologue_eat_wail":
-					await _game.create_timer(0.2).timeout
-					_game._check(curtain.color.a > screen.temple_shadow.a, id)
+					var tint := Color(screen.temple_shadow, curtain.command_alpha)
+					_game._check(
+						curtain.visible and curtain.color == tint and 0 < tint.a and tint.a <= 0.15,
+						id
+					)
 				"prologue_intro_protest", "prologue_eat_strange":
 					await _game.create_timer(0.2).timeout
 					_game._check(not curtain.visible and reveal.position == Vector2.ZERO, id)
-				"prologue_cast_throw":
-					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
-				"prologue_burn_lighter":
-					await _game.create_timer(0.2).timeout
-					_game._check(curtain.color == curtain.firelight, id)
 				"prologue_burn_neighbors", "prologue_cast_desire":
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
@@ -205,7 +282,7 @@ func check_prologue(screen: Node) -> void:
 						reveal.scale == Vector2.ONE and reveal.position == Vector2.ZERO, id
 					)
 				"prologue_eat_aroma":
-					_game._check(glow.visible and not reveal.visible, id)
+					_game._check(not curtain.visible and not reveal.visible, id)
 				"prologue_eat_delicious":
 					await _game.create_timer(0.2).timeout
-					_game._check(not glow.visible and curtain.color == Color.WHITE, id)
+					_game._check(curtain.visible and curtain.color == Color.WHITE, id)

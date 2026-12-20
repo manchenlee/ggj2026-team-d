@@ -1258,16 +1258,16 @@
           "speaker": "我",
           "text": "我當時明明有哭，你還叫我不要跟別人說……",
           "scene": "公園",
-          "cue": "",
-          "note": "if DAY2現實_白 =1",
-          "requires_reality_2": "positive"
+          "cue": ""
         },
         {
           "id": "lust_reality_3_positive_25",
           "speaker": "",
           "text": "我噗哧笑了一聲，想起昨天怎麼也捨不得吃的牛奶糖。",
           "scene": "公園",
-          "cue": ""
+          "cue": "",
+          "note": "if DAY2現實_白 =1",
+          "requires_reality_2": "positive"
         },
         {
           "id": "lust_reality_3_positive_26",
@@ -2053,133 +2053,133 @@
           "id": "lust_ending_negative_01",
           "speaker": "",
           "text": "醒來時，黑天額魔神坐在我房裡的椅子上。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_02",
           "speaker": "",
           "text": "陽光照在祂的黑羽上，祂看起來和昨晚一樣清楚。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_03",
           "speaker": "我",
           "text": "……天都亮了，你還在啊？",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_04",
           "speaker": "黑天額魔神",
           "text": "嗯，吃下他以後，我在這裡待多久都可以。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_05",
           "speaker": "",
           "text": "樓下傳來信徒的聲音，我掀開棉被，才剛踩到地上，又被祂塞回床上。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_06",
           "speaker": "黑天額魔神",
           "text": "妳再睡一會兒，今天的祈禱，我替妳主持。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_07",
           "speaker": "",
           "text": "……",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_08",
           "speaker": "",
           "text": "我後來才知道，那天祂也替我打點了所有事情。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_09",
           "speaker": "",
           "text": "再後來，連信徒幾點來、要向誰問事、我能不能下樓，全部由祂決定。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_10",
           "speaker": "",
           "text": "大多數時候，我待在房裡，樓下有唱詩聲、有人喊「教主大人」，我有時還是會下意識應一聲。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_11",
           "speaker": "",
           "text": "門只有在祂想見我的時候才會開，通常是晚餐時光或睡前。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_12",
           "speaker": "",
           "text": "甚至有時我已經睡了，祂也會把我叫醒。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_13",
           "speaker": "黑天額魔神",
           "text": "女人，今天的祈禱結束了。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_14",
           "speaker": "",
           "text": "祂進房後，替我把椅子挪好。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_15",
           "speaker": "",
           "text": "桌上是兩人份的晚餐，跟每一晚的夢境一樣。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_16",
           "speaker": "我",
           "text": "……如果我今天不想見你呢？",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_17",
           "speaker": "",
           "text": "祂低頭替我擺好叉子，像是沒聽清楚。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_18",
           "speaker": "黑天額魔神",
           "text": "今天的晚餐是妳最愛吃的，坐吧。",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         },
         {
           "id": "lust_ending_negative_19",
           "speaker": "",
           "text": "——愛慾．黑天鵝結局——\n——BAD END（？）——",
-          "scene": "主角房間",
+          "scene": "CG",
           "cue": ""
         }
       ]
@@ -3539,14 +3539,14 @@
           "id": "power_ending_intro_01",
           "speaker": "",
           "text": "數年過去，黑天額魔神教的據點遍及世界各地。\n就連南極洲的科考站都設有本教的祭壇。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "power_ending_intro_02",
           "speaker": "",
           "text": "黑天額魔神教儼然成了世上第一大教團，\n而我也成了各國政要爭相巴結的對象。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         }
       ],
@@ -3555,126 +3555,126 @@
           "id": "power_ending_positive_01",
           "speaker": "",
           "text": "而今天，正是我引頸期盼的日子──",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_02",
           "speaker": "",
           "text": "我買下廢棄的港口倉庫，\n花了整整一個月，在地上繪製了半徑兩百公尺的精密魔法陣。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_03",
           "speaker": "",
           "text": "排列九百九十九根燭火、宰殺九十九隻牲畜……\n最後，一口氣點燃排成天鵝形狀的血肉供品──",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_04",
           "speaker": "",
           "text": "魔法陣驟然放出白煙和光束，竄出肉體焚燒的難聞氣味。\n待視界再度清晰，中央出現的正是我魂牽夢縈的那個人──",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_05",
           "speaker": "我",
           "text": "啊！好久不見……",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_06",
           "speaker": "",
           "text": "再會的感動迫著我眼淚奪眶而出。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_07",
           "speaker": "",
           "text": "他似乎還搞不清楚狀況，不敢置信地四處張望。\n過了好一會兒才怔然望向我。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_08",
           "speaker": "青梅竹馬",
           "text": "這是怎麼回事？",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_09",
           "speaker": "我",
           "text": "不是說過了嗎。\n不論用什麼手段，我一定會找到你的。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_10",
           "speaker": "",
           "text": "我擦去自前額流下的鮮血，裡頭還摻著肉末。\n唉，當初是想避免儀式失敗才多用了素材，果然還是太嚇人了嗎？",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_11",
           "speaker": "",
           "text": "我的腳比頭腦更快行動，迅速朝那人奔去，\n沿途踢翻那些擋住路，或燒焦或綻開的人體軀幹。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_12",
           "speaker": "",
           "text": "他一時似乎有些膽怯，\n可在我們對上目光後，他無奈地苦笑起來。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_13",
           "speaker": "青梅竹馬",
           "text": "你還是這麼任性啊。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_14",
           "speaker": "",
           "text": "此時我已來到他面前，淚眼汪汪地朝他傻笑。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_15",
           "speaker": "我",
           "text": "畢竟我是全世界最有權勢的人嘛。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_16",
           "speaker": "",
           "text": "在數不清生死契闊的夢境之後，\n我們終於再一次實在地握住彼此的手──",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_17",
           "speaker": "我",
           "text": "復活你，也只是我對世界小小的惡作劇喔。",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         },
         {
           "id": "power_ending_positive_18",
           "speaker": "",
           "text": "——權慾．白天鵝結局——\n——GOOD END——",
-          "scene": "",
+          "scene": "倉庫",
           "cue": ""
         }
       ],
@@ -4150,8 +4150,7 @@
           "speaker": "我",
           "text": "「信徒們啊！接下來就是盛大的黑天額魔神祈福大會！」",
           "scene": "神明廳",
-          "cue": "",
-          "note": "「」"
+          "cue": ""
         },
         {
           "id": "wealth_reality_3_negative_04",
@@ -4190,7 +4189,7 @@
           "id": "wealth_ending_positive_01",
           "speaker": "我",
           "text": "這下我是真的不愁吃穿，還能逍遙快活了！",
-          "scene": "",
+          "scene": "神明廳",
           "cue": "張開眼睛黑幕淡出",
           "note": "【白線】"
         },
@@ -4198,49 +4197,49 @@
           "id": "wealth_ending_positive_02",
           "speaker": "我",
           "text": "盤算現有的資源：黑卡、樂透獎金，以及兒時緣分留給我的滔天鉅款，",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_03",
           "speaker": "我",
-          "text": "我努力經營教團，除了過上「錦衣玉食」的生活，平時也不閒著。",
-          "scene": "",
+          "text": "我努力經營教團，信徒成倍數增長，除了過上「錦衣玉食」的生活，平時也不閒著。",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_04",
           "speaker": "我",
           "text": "以教主身分，固定捐獻與幫助弱勢群體，",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_05",
           "speaker": "我",
           "text": "不分性別、人種，乃至於物種，",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_06",
           "speaker": "我",
           "text": "「黑天額魔神教」一舉成為了知名的慈善團體，信徒遍布全球。",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_07",
           "speaker": "我",
           "text": "於是，所有曾與過去的我，處在同樣飢餓境地的人，都有了飽餐的環境，也有了改變困頓的機會。",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         },
         {
           "id": "wealth_ending_positive_08",
           "speaker": "",
           "text": "——財慾．白天鵝結局——\n——GOOD END——",
-          "scene": "",
+          "scene": "神明廳",
           "cue": ""
         }
       ],
@@ -4249,7 +4248,7 @@
           "id": "wealth_ending_negative_01",
           "speaker": "",
           "text": "漆黑之中，你的五官越發模糊，身形不再清晰。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": "張開眼睛黑幕淡出",
           "note": "【黑線】"
         },
@@ -4257,49 +4256,49 @@
           "id": "wealth_ending_negative_02",
           "speaker": "",
           "text": "你也成了與黑天額魔神近乎的存在。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_03",
           "speaker": "我",
           "text": "「這樣就能跟神明大人永遠在一起了……」",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_04",
           "speaker": "我",
           "text": "「永生永世的富貴，在等著我.....」",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_05",
           "speaker": "",
           "text": "你與黑天額魔神融合，融成一副似是雙人，又狀似一人的模樣。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_06",
           "speaker": "",
           "text": "總之，不成人形。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_07",
           "speaker": "",
           "text": "步向彼岸，而你的靈魂終將被吞噬——\n永遠、永遠，不再分離。",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         },
         {
           "id": "wealth_ending_negative_08",
           "speaker": "",
           "text": "——財慾．黑天鵝結局——\n——BAD END——",
-          "scene": "",
+          "scene": "黑幕",
           "cue": ""
         }
       ]

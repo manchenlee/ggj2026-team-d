@@ -58,63 +58,6 @@ func _check_hand_position(hand: TextureRect) -> void:
 	)
 
 
-func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
-	var expected: String = (
-		{
-			"主角房間": "protagonist_room",
-			"女主房間": "protagonist_room",
-			"豪宅": "mansion",
-			"彩券行": "lottery_shop",
-			"公園": "park",
-			"神殿": "dream_d1_power",
-			"餐廳": "fine_dining_restaurant",
-			"電影院": "cinema_lobby",
-		}
-		. get(line.get("scene", ""), "")
-	)
-	if (
-		line.get("id", "")
-		in [
-			"lust_reality_3_negative_20", "lust_reality_3_negative_21", "lust_reality_3_negative_22"
-		]
-	):
-		expected = "cinema_auditorium"
-	var id: String = line.get("id", "")
-	if id.begins_with("day_one_power_"):
-		expected = "dream_d1_power_cg"
-	elif (
-		id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27)
-	):
-		expected = ""
-		_check(not main.get_node("narrative/%portrait").visible, "White screen hides portrait")
-	elif id == "power_dream_3_negative_21":
-		expected = "protagonist_room"
-	elif id.begins_with("lust_dream_3_negative_"):
-		expected = "park"
-	elif id.begins_with("lust_dream_2_negative_"):
-		expected = "dream_d2_lust_negative"
-	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
-		expected = "dream_d3_power_positive"
-	elif id.begins_with("wealth_dream_3_positive_"):
-		expected = "altar_background"
-	var node := "%dream_art" if dreaming else "%background"
-	var art: TextureRect = main.get_node("narrative").get_node(node)
-	if expected:
-		var path := "res://assets/backgrounds/%s.png" % expected
-		_check(
-			art.texture != null and art.texture.resource_path == path,
-			line.get("id", "") + " " + path
-		)
-	elif dreaming:
-		if game.day != 1:
-			_check(art.texture == null, "Unmapped dreams keep white backdrop")
-	elif line.get("background", "") == "":
-		_check(
-			art.texture == main.get_node("altar").get_node("%background").texture,
-			"Default dialogue background"
-		)
-
-
 func _test_music_fade() -> void:
 	main.music_fade_duration = 0.3
 	main._play_music(null)
@@ -192,7 +135,7 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			"power_ending_negative_05":
 				_check_music("tetsuya_ake_no_iraira_kibun")
 		filter_checks.check_line(line.get("id", ""))
-		_check_scene_art(line, dreaming)
+		filter_checks.check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
 		var gap := displayed.get_theme_constant("line_separation")
@@ -985,6 +928,11 @@ func _test_story_branches() -> void:
 		_check(dream[11].requires_reality_2 == first, "Candy remembers the first roll")
 		var reality := story.route_lines(run, "reality_3", run.result)
 		_check(reality.size() == (29 if first == "positive" else 28), "Conditional memory")
+		_check(reality[23].id == "lust_reality_3_positive_24", "Childhood memory always plays")
+		_check(
+			(reality[24].id == "lust_reality_3_positive_25") == (first == "positive"),
+			"Candy memory"
+		)
 	run.day = 3
 	run.history.assign(["negative", "negative", "positive"])
 	_check(run.ending_result() == "negative", "Majority differs from final roll")
@@ -995,6 +943,7 @@ func _test_story_branches() -> void:
 	run.history.assign(["positive", "positive", "negative"])
 	var black := story.dream_lines(run)
 	_check(black.size() == 6 and black[0].scene == "豪宅", "Wealth DAY3 black dream")
+	_check(black[1].scene == "豪宅" and black[2].scene == "教堂", "Wedding scene change")
 	_check(story.ending_caption(run) == "財慾．白天鵝結局\nGOOD END", "Wealth majority white")
 	run.history.assign(["negative", "negative", "positive"])
 	_check(story.ending_caption(run) == "財慾．黑天鵝結局\nBAD END", "Wealth majority black")

@@ -18,10 +18,13 @@ const DREAM_ART_CUES := {
 	"power_dream_3_positive_22": null,  # Show the white backdrop until the next cue.
 	"power_dream_3_positive_27": preload("res://assets/backgrounds/dream_d3_power_positive.png"),
 }
+const LUST_ENDING_CG := preload("res://assets/backgrounds/ending_lust_negative.png")
 const ROOM := preload("res://assets/backgrounds/protagonist_room.png")
 const SCENE_ART := {
 	"主角房間": ROOM,
 	"女主房間": ROOM,
+	"教堂": preload("res://assets/backgrounds/church.png"),
+	"倉庫": preload("res://assets/backgrounds/warehouse.png"),
 	"豪宅": preload("res://assets/backgrounds/mansion.png"),
 	"彩券行": preload("res://assets/backgrounds/lottery_shop.png"),
 	"公園": preload("res://assets/backgrounds/park.png"),
@@ -133,14 +136,18 @@ func _show_line() -> void:
 			%ending_filter.color = Color.BLACK
 			%ending_filter.show()
 	var blackout: bool = %ending_filter.visible and %ending_filter.color == Color.BLACK
-	%portrait.visible = _dream_art_cue.is_empty() and not blackout
+	%portrait.visible = (
+		_dream_art_cue.is_empty() and not blackout and %background.texture != LUST_ENDING_CG
+	)
 	if %portrait.visible:
 		%portrait.show_line(line, index == 0)
 
 
 func _show_art(line: Dictionary, id: String) -> void:
 	var background := NarrativeLoader.texture(line.get("background", ""))
-	if not background:
+	if id.begins_with("lust_ending_negative_") and line.get("scene") == "CG":
+		background = LUST_ENDING_CG
+	elif not background:
 		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
 	if %dream_background.visible:
 		if id.begins_with("lust_dream_3_negative_") and not background:

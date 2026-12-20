@@ -11,7 +11,7 @@ extends ColorRect
 @export_range(0.0, 1.0) var miracle_alpha := 0.7
 
 @export_group("Prologue")
-@export var firelight := Color(0.95, 0.23, 0.03, 0.46)
+@export_range(0.0, 1.0) var command_alpha := 0.1
 @export_range(0.0, 1.0) var dim_alpha := 0.28
 @export_range(1.0, 1.25) var wing_zoom := 1.08
 
@@ -26,7 +26,6 @@ func reset() -> void:
 	if _tint:
 		_tint.kill()
 	_stop_shake()
-	%warm_glow.hide()
 	%reveal.scale = Vector2.ONE
 	%ending_filter.hide()
 
@@ -55,7 +54,7 @@ func show_line(id: String, shadow: Color, duration: float) -> void:
 		"lust_ending_negative_08":
 			_tint_background(Color(shadow, room_shadow_alpha), duration)
 			_uncover(duration)
-		"wealth_dream_3_positive_10", "wealth_dream_3_negative_03":
+		"wealth_dream_3_positive_10":
 			_cover(Color.WHITE, white_duration)
 		"wealth_dream_3_negative_06", "wealth_ending_negative_01":
 			_cover(Color.BLACK, 0.0)
@@ -67,40 +66,23 @@ func finish_wish_prompt() -> void:
 
 func _prologue_line(id: String, shadow: Color, duration: float) -> void:
 	match id:
-		"prologue_intro_dawn":
-			_cover(Color.BLACK, 0.0)
-			_uncover(black_duration)
 		"prologue_intro_hope", "prologue_burn_refusal":
 			_cover(Color(Color.BLACK, dim_alpha), duration)
-		"prologue_intro_stomach", "prologue_intro_shock":
-			_shake_background(0.5)
 		"prologue_intro_noise":
 			_clear_curtain()
 			_shake_background()
-		"prologue_intro_pause":
-			_cover(Color.BLACK, 0.0)
-		"prologue_intro_chance", "prologue_eat_meal":
-			_clear_curtain()
 		"prologue_intro_devotion":
 			_cover(Color(Color.WHITE, miracle_alpha), white_duration)
-		"prologue_intro_dizzy", "prologue_intro_hallucination", "prologue_burn_silence":
+		"prologue_intro_dizzy", "prologue_intro_hallucination":
 			_uncover(duration)
-		"prologue_intro_voice":
-			_cover(shadow, flash_duration)
-			_shake_background()
-		"prologue_intro_command":
-			_cover(Color(shadow, deep_shadow_alpha), flash_duration)
-			_shake_background(1.5)
+		"prologue_intro_voice", "prologue_intro_command":
+			_cover(Color(shadow, command_alpha), flash_duration)
+			_shake_background(1.5 if id == "prologue_intro_command" else 1.0)
 		"prologue_intro_protest":
-			_uncover(flash_duration)
-		"prologue_cast_throw":
-			_cover(Color.WHITE, 0.0)
 			_uncover(flash_duration)
 		"prologue_cast_desire":
 			_clear_curtain()
 			_cover(Color.BLACK, black_duration)
-		"prologue_burn_lighter":
-			_cover(firelight, flash_duration)
 		"prologue_burn_death":
 			_cover(Color.BLACK, black_duration)
 		"prologue_eat_feast":
@@ -109,19 +91,11 @@ func _prologue_line(id: String, shadow: Color, duration: float) -> void:
 			_shake_background()
 		"prologue_eat_feathers":
 			%reveal.scale = Vector2.ONE
-		"prologue_eat_aroma":
-			%warm_glow.show()
 		"prologue_eat_delicious":
-			%warm_glow.hide()
 			_shake_background()
 			_cover(Color.WHITE, flash_duration)
 		"prologue_eat_strange":
 			_uncover(duration)
-		"prologue_eat_stomach":
-			_cover(shadow, duration)
-		"prologue_eat_wail":
-			_cover(Color(shadow, deep_shadow_alpha), flash_duration)
-			_shake_background(0.5)
 
 
 func _power_line(id: String, shadow: Color, duration: float) -> void:
