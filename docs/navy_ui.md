@@ -55,3 +55,7 @@ Three supplied props use stable line IDs because the script has no item cues for
 
 The panel clears on the next unmarked line or when dialogue ends.
 Dialogue text alone never triggers it.
+
+The altar day label uses a warm radial glow and the dialogue speaker divider.
+The line follows the label width, with its left ornament outside the viewport.
+Both decorations hide with the label during offering dialogue.

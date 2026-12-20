@@ -659,7 +659,7 @@ func _play(route: String, good: bool) -> void:
 	_read(story.day_one.intro.dialogue)
 	await process_frame
 	var status: Label = main.get_node("altar").get_node("%status")
-	_check(status.get_global_rect().end.x < bar.global_position.x, "Status left of bias bar")
+	_check(status.get_node("divider").get_global_rect().end.x < bar.global_position.x, "HUD gap")
 	_check(bar.get_global_rect().end.y < main.size.y * 0.15, "Bias bar near top")
 	var altar_background: TextureRect = main.get_node("altar").get_node("%background")
 	_check(altar_background.texture != null, "Altar background texture")

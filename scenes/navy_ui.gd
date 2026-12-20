@@ -35,7 +35,9 @@ static func install(screen: Control, narrative: Control) -> Texture2D:
 	var frame := StyleBoxTexture.new()
 	if ResourceLoader.exists(DIRECTORY + "textwindow.png"):
 		if ResourceLoader.exists(DIRECTORY + "speaker_divider.png"):
-			narrative.get_node("%speaker_divider").texture = load(DIRECTORY + "speaker_divider.png")
+			var divider := load(DIRECTORY + "speaker_divider.png")
+			narrative.get_node("%speaker_divider").texture = divider
+			screen.get_node("altar/%status/divider").texture = divider
 		frame.texture = load(DIRECTORY + "textwindow.png")
 		frame.modulate_color.a = 0.88
 		dialogue.add_theme_stylebox_override("panel", frame)

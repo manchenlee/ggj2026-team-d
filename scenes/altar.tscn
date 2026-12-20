@@ -12,6 +12,18 @@
 [ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 [ext_resource type="Script" uid="uid://dv16lvyxqjd0e" path="res://scenes/typewriter.gd" id="typing"]
 
+[sub_resource type="Gradient" id="status_light"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.88, 0.74, 0.32, 1, 0.86, 0.75, 0.2, 1, 0.86, 0.75, 0)
+
+[sub_resource type="GradientTexture2D" id="status_glow"]
+gradient = SubResource("status_light")
+width = 256
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="AtlasTexture" id="frame_jiaobei_default"]
 atlas = ExtResource("jiaobei_default")
 region = Rect2(0, 0, 565, 693)
@@ -65,10 +77,42 @@ grow_vertical = 1
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
-offset_left = 40.0
-offset_top = 32.0
-theme_type_variation = &"OutlinedLabel"
-theme_override_font_sizes/font_size = 44
+offset_left = 32.0
+offset_top = 26.0
+theme_override_colors/font_color = Color(1, 0.97, 0.91, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.075, 0.1, 0.92)
+theme_override_colors/font_shadow_color = Color(0.12, 0.075, 0.1, 0.34)
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 10
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 40
+
+[node name="glow" type="TextureRect" parent="status"]
+show_behind_parent = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -42.0
+offset_right = 84.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = SubResource("status_glow")
+expand_mode = 1
+
+[node name="divider" type="NinePatchRect" parent="status"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -2.0
+offset_right = 48.0
+offset_bottom = 22.0
+mouse_filter = 2
+patch_margin_left = 20
+patch_margin_right = 20
 
 [node name="probability_bar" type="Control" parent="." unique_id=1329199343]
 unique_name_in_owner = true
