@@ -3,12 +3,28 @@ extends MarginContainer
 const BAD_END_IDS := ["prologue_burn_end", "prologue_eat_end"]
 const PHASE := GameManager.Phase
 
-const DAY_ONE_MUSIC := {
+const ROUTE_MUSIC := {
 	"lust": preload("res://assets/audio/bgm/shallow_night_blue.ogg"),
 	"wealth": preload("res://assets/audio/bgm/yume_no_youna_jikan.ogg"),
 	"power": preload("res://assets/audio/bgm/noel.ogg"),
 }
-const DAY_TWO_MORNING := preload("res://assets/audio/bgm/asa_no_machinami.ogg")
+const DAILY_MUSIC := preload("res://assets/audio/bgm/asa_no_machinami.ogg")
+
+const DIVINATION_MUSIC := preload("res://assets/audio/bgm/dark_slow_to_beat.ogg")
+const MEMORY := preload("res://assets/audio/bgm/breath_tenderly.ogg")
+const CONFLICT := preload("res://assets/audio/bgm/rise_of_will.ogg")
+const THREAT := preload("res://assets/audio/bgm/tetsuya_ake_no_iraira_kibun.ogg")
+const MUSIC_CUES := {
+	"lust_reality_3_positive_03": MEMORY,
+	"lust_dream_3_intro_03": CONFLICT,
+	"lust_dream_3_positive_15": MEMORY,
+	"power_dream_2_negative_11": THREAT,
+	"power_dream_3_positive_10": MEMORY,
+	"power_dream_3_positive_22": CONFLICT,
+	"power_dream_3_positive_27": MEMORY,
+	"power_dream_3_negative_07": THREAT,
+	"power_ending_negative_05": THREAT,
+}
 
 @export var settings: GameConfig = preload("res://config/game_config.tres")
 var game: GameManager
@@ -32,6 +48,7 @@ func _ready() -> void:
 		var button: Button = $narrative.get_node("%" + route)
 		button.text = story.prologue.routes[route]
 		button.pressed.connect(game.choose_route.bind(route))
+	$narrative.line_shown.connect(_on_line_shown)
 	$narrative.completed.connect(_on_dialogue_completed)
 	$altar.offered.connect(game.offer)
 	$altar.rolled.connect(game.roll)
@@ -144,24 +161,26 @@ func _render() -> void:
 
 func _update_music() -> void:
 	var track: AudioStream
-	if game.day == 1 and game.phase == PHASE.DREAM:
-		track = DAY_ONE_MUSIC.get(game.route)
-	elif game.day == 1 and game.phase in [PHASE.WAKE, PHASE.REALITY, PHASE.MIRACLE]:
-		track = DAY_TWO_MORNING
-	elif (
-		game.day == 2
-		and (
-			game.phase
-			in [
-				PHASE.REQUEST_OFFERING,
-				PHASE.OFFERING,
-				PHASE.PRESENT_OFFERING,
-				PHASE.DIVINATION,
-				PHASE.OFFERING_REPLY
-			]
-		)
-	):
-		track = DAY_TWO_MORNING
+	match game.phase:
+		PHASE.TITLE:
+			track = null
+		PHASE.PROLOGUE_BRANCH:
+			track = DIVINATION_MUSIC if game.prologue_action == "cast" else THREAT
+		PHASE.ROUTE_SELECTION, PHASE.PRESENT_OFFERING, PHASE.DIVINATION:
+			track = DIVINATION_MUSIC
+		PHASE.DREAM, PHASE.ENDING:
+			track = ROUTE_MUSIC[game.route]
+		_:
+			track = DAILY_MUSIC
+	_play_music(track)
+
+
+func _on_line_shown(id: String) -> void:
+	if MUSIC_CUES.has(id):
+		_play_music(MUSIC_CUES[id])
+
+
+func _play_music(track: AudioStream) -> void:
 	var player: AudioStreamPlayer = $bgm
 	if player.stream == track:
 		return

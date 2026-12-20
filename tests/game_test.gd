@@ -78,7 +78,10 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	):
 		expected = "cinema_auditorium"
 	var id: String = line.get("id", "")
-	if id.begins_with("lust_dream_2_negative_"):
+	if id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27):
+		expected = ""
+		_check(not main.get_node("narrative/%portrait").visible, "White screen hides portrait")
+	elif id.begins_with("lust_dream_2_negative_"):
 		expected = "dream_d2_lust_negative"
 	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
 		expected = "dream_d3_power_positive"
@@ -100,6 +103,12 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 		)
 
 
+func _check_music(track: String) -> void:
+	var player: AudioStreamPlayer = main.get_node("bgm")
+	_check(player.playing and player.stream.loop, "Looping music " + track)
+	_check(player.stream.resource_path.ends_with("/%s.ogg" % track), "Playing " + track)
+
+
 func _read(lines: Array, hide_at: String = "") -> void:
 	var holding := not hide_at.is_empty()
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
@@ -115,6 +124,13 @@ func _read(lines: Array, hide_at: String = "") -> void:
 		_check(white.color == Color.WHITE, "White dream background")
 		_check(white.get_global_rect() == main.get_global_rect(), "Full screen dream background")
 	for line in lines:
+		match line.get("id"):
+			"lust_reality_3_positive_03", "power_dream_3_positive_27":
+				_check_music("breath_tenderly")
+			"lust_dream_3_intro_03", "power_dream_3_positive_22":
+				_check_music("rise_of_will")
+			"power_dream_2_negative_11", "power_ending_negative_05":
+				_check_music("tetsuya_ake_no_iraira_kibun")
 		_check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
@@ -202,9 +218,9 @@ func _test_art_fade() -> void:
 	root.add_child(screen)
 	var branch: Array = main.story.later.power.dream_3.positive
 	var cue := branch.find_custom(
-		func(line: Dictionary) -> bool: return line.id == "power_dream_3_positive_27"
+		func(line: Dictionary) -> bool: return line.id == "power_dream_3_positive_22"
 	)
-	_check(cue > 0, "Power dream CG cue exists")
+	_check(cue > 0, "Power dream white screen cue exists")
 	if cue > 0:
 		screen.play(branch.slice(cue - 1), PHASE.DREAM)
 		var overlay: ColorRect = screen.get_node("%previous_art")
@@ -212,6 +228,7 @@ func _test_art_fade() -> void:
 		_click(Vector2(50, 50))
 		if screen.index == 0:
 			_click(Vector2(50, 50))
+		_check(screen.get_node("%dream_art").texture == null, "Fade to white")
 		_check(overlay.visible and overlay.get_node("image").texture == old, "Fade from room")
 		await create_timer(screen.fade_duration * 0.5).timeout
 		_check(overlay.modulate.a > 0 and overlay.modulate.a < 1, "Art crossfade in progress")
@@ -717,6 +734,7 @@ func _play(route: String, good: bool) -> void:
 		_check(blocks.get_node("jiaobei_default").is_visible_in_tree(), "Default blocks")
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
+		_check_music("dark_slow_to_beat")
 		_press("altar", "roll")
 		var outcome: Control = blocks.get_node("jiaobei_" + result)
 		_check(not hand.is_visible_in_tree(), "Hide hand at result")
@@ -750,13 +768,11 @@ func _play(route: String, good: bool) -> void:
 		await _check_fade(PHASE.DREAM)
 		var bgm: AudioStreamPlayer = main.get_node("bgm")
 		_check(bgm.bus == &"BGM" and AudioServer.get_bus_index(&"SFX") > 0, "Audio buses")
-		_check(bgm.playing == (day == 1), "Dream music timing")
+		var tracks := {
+			"lust": "shallow_night_blue", "wealth": "yume_no_youna_jikan", "power": "noel"
+		}
+		_check_music(tracks[route])
 		if day == 1:
-			var tracks := {
-				"lust": "shallow_night_blue", "wealth": "yume_no_youna_jikan", "power": "noel"
-			}
-			_check(bgm.stream.resource_path.ends_with("/%s.ogg" % tracks[route]), "Dream music")
-			_check(bgm.stream.loop, "Dream music loops")
 			_read(story.day_one[route].dialogue)
 		elif route != "wealth" and day in [2, 3]:
 			_read(_expected_branch(story.later[route]["dream_" + str(day)], result))
@@ -770,7 +786,7 @@ func _play(route: String, good: bool) -> void:
 			_check(background.is_visible_in_tree(), "Morning uses dialogue background")
 			if day == 1:
 				_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
-				_check(bgm.stream == main.DAY_TWO_MORNING and bgm.playing, "Morning music")
+				_check(bgm.stream == main.DAILY_MUSIC and bgm.playing, "Morning music")
 				_read(story.day_two_wake.dialogue)
 			else:
 				_check(story.later.common["3"].wake.size() == 6, "Six separate DAY3 wake lines")

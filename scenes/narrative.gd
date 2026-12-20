@@ -1,13 +1,15 @@
 extends Control
 
+signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
 const TYPEWRITER := preload("res://scenes/typewriter.gd")
 
-const DREAM_CG_CUES := {
+const DREAM_ART_CUES := {
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
 	"day_one_wealth_opening": preload("res://assets/backgrounds/dream_d1_wealth.png"),
 	"lust_dream_2_negative_01": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),
+	"power_dream_3_positive_22": null,  # Show the white backdrop until the next cue.
 	"power_dream_3_positive_27": preload("res://assets/backgrounds/dream_d3_power_positive.png"),
 }
 const ROOM := preload("res://assets/backgrounds/protagonist_room.png")
@@ -36,7 +38,7 @@ var index: int
 var source: GameManager.Phase
 
 var _art_fade: Tween
-var _dream_cg: Texture2D
+var _dream_art_cue := ""
 var _fade: Tween
 
 @onready var _word_style := %words.get_theme_stylebox("normal").duplicate() as StyleBox
@@ -53,7 +55,7 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	%reveal.modulate.a = 1.0
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
-	_dream_cg = null
+	_dream_art_cue = ""
 	%background.visible = not %dream_background.visible
 	lines = dialogue
 	index = 0
@@ -78,6 +80,7 @@ func _show_line() -> void:
 	%speaker.text = line.speaker
 	%speaker_divider.visible = %speaker_divider.texture != null
 	var id: String = line.get("id", "")
+	line_shown.emit(id)
 	if id == "prologue_intro_dizzy":
 		%reveal.modulate.a = 0.0
 		%reveal.show()
@@ -87,7 +90,7 @@ func _show_line() -> void:
 		%reveal.hide()
 	_show_words(line.text, id == "prologue_intro_devotion")
 	_show_art(line, id)
-	%portrait.visible = _dream_cg == null
+	%portrait.visible = _dream_art_cue.is_empty()
 	if %portrait.visible:
 		%portrait.show_line(line, index == 0)
 
@@ -97,9 +100,9 @@ func _show_art(line: Dictionary, id: String) -> void:
 	if not background:
 		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
 	if %dream_background.visible:
-		if DREAM_CG_CUES.has(id):
-			_dream_cg = DREAM_CG_CUES[id]
-		_crossfade(%dream_art, _dream_cg if _dream_cg else background)
+		if DREAM_ART_CUES.has(id):
+			_dream_art_cue = id
+		_crossfade(%dream_art, DREAM_ART_CUES.get(_dream_art_cue, background))
 		%background.texture = _default_background
 	else:
 		_crossfade(%background, background if background else _default_background)

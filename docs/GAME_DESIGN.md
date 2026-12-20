@@ -71,7 +71,7 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。
 
-對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
+對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 
 D1 夢境依路線使用 assets/backgrounds/dream_d1_<route>.png，權路線已換成「神殿.png」。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
 
