@@ -407,6 +407,7 @@ func _start_prologue() -> void:
 	if title.visible:
 		await game.changed
 	_check(not title.visible and game.phase == GameManager.Phase.PROLOGUE, "Enter prologue")
+	_check(not main.get_node("narrative/%previous_art").visible, "No crossfade from last run")
 
 
 func _test_prologue() -> void:
@@ -929,6 +930,7 @@ func _play(route: String, good: bool) -> void:
 	_check(label.text == lines.back().text.replace("——", ""), ending + " caption")
 	_click(Vector2(50, 50))
 	_check(game.phase == PHASE.TITLE, "Title")
+	filter_checks.check_title_background(ending)
 	_check_music("antan")
 
 

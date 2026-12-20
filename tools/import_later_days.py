@@ -11,8 +11,8 @@ from import_prologue import ROOT, sync_catalog
 SHEETS = {
     "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
-    "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 25), (11, 2, 7)),
-    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 34, 21)),
+    "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 26), (11, 2, 7)),
+    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 35, 21)),
     "ending": ("DAY4結局", (0, 19, 19), (2, 18, 15), (0, 8, 8)),
 }
 CONDITIONS = {"if DAY2現實_白 =1": "positive", "if DAY2現實_白 =0": "negative"}
@@ -29,10 +29,28 @@ def read(directory, title):
             yield (row + [""] * 5)[:5]
 
 
+# Insertions keep existing localization, music and staging keys intact.
+INSERTIONS = {"power_reality_3_negative": 5, "power_dream_3_positive": 9}
+
+
+def line_id(prefix, number):
+    insertion = INSERTIONS.get(prefix)
+    if insertion and number >= insertion:
+        number -= 1
+        if number == insertion - 1:
+            return f"{prefix}_{number:02}b"
+    # The two closing thoughts traded places on both paths.
+    if prefix in ("power_reality_3_positive", "power_reality_3_negative"):
+        last = 22 if prefix.endswith("positive") else 25
+        if number in (last - 1, last):
+            number = 2 * last - 1 - number
+    return f"{prefix}_{number:02}"
+
+
 def dialogue(prefix, rows):
     lines = []
     for speaker, text, scene, cue, note in rows:
-        key = f"{prefix}_{len(lines) + 1:02}"
+        key = line_id(prefix, len(lines) + 1)
         if not text.strip():
             raise ValueError(f"{key}: empty dialogue")
         line = dict(id=key, speaker="" if speaker == "旁白" else speaker,

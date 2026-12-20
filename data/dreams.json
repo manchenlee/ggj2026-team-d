@@ -411,7 +411,7 @@
             "speaker": "我",
             "text": "拆開信件，赫然發現是份......遺囑？",
             "scene": "神明廳",
-            "cue": "",
+            "cue": "顯示物品_信件(遺囑)",
             "background": "res://assets/backgrounds/altar_background.png"
           },
           {

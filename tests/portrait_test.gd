@@ -21,6 +21,7 @@ func _run() -> void:
 	var story := NarrativeLoader.new()
 	_check(story.load_all(), "Load dialogue")
 	_check_deity_layout(scene, story)
+	_check_lust_dream(scene, story.later.lust.dream_3)
 	_check_prop_reveals(scene, story)
 	var lines: Array = story.later.lust.dream_2.positive
 	var by_id := {}
@@ -146,6 +147,29 @@ func _check_dreams(scene: Node, story: NarrativeLoader) -> void:
 			_check(portrait.visible, "Lottery shop restores portraits")
 			_check(deity.visible == (result == "negative"), line.id)
 			_check((portrait.texture == portrait.FRIEND) == (result == "positive"), line.id)
+
+
+func _check_lust_dream(scene: Node, dream: Dictionary) -> void:
+	var portrait := scene.get_node("%portrait") as TextureRect
+	var deity := portrait.get_node("deity") as TextureRect
+	for result in ["positive", "negative"]:
+		scene.play(dream.intro + dream[result], GameManager.Phase.DREAM)
+		for i in range(1, scene.lines.size()):
+			scene.index = i
+			scene._show_line()
+			var id: String = scene.lines[i].id
+			match id:
+				"lust_dream_3_positive_01", "lust_dream_3_positive_16", "lust_dream_3_positive_29":
+					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
+					_check(portrait.self_modulate == Color.WHITE, id)
+				"lust_dream_3_negative_01", "lust_dream_3_negative_09":
+					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
+					_check(portrait.self_modulate == Color.BLACK, id)
+				"lust_dream_3_positive_09", "lust_dream_3_negative_11", "lust_dream_3_negative_14":
+					_check(deity.is_visible_in_tree() and deity.is_processing(), id)
+					_check(not portrait.texture, id)
+				"lust_dream_3_positive_12", "lust_dream_3_negative_10":
+					_check(not portrait.texture and not deity.visible, id)
 
 
 func _check_prop_reveals(scene: Node, story: NarrativeLoader) -> void:

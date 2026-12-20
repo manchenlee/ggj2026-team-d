@@ -7,6 +7,17 @@ func _init(game: SceneTree) -> void:
 	_game = game
 
 
+func check_title_background(ending: String) -> void:
+	var screen: Node = _game.main.get_node("narrative")
+	var altar: Node = _game.main.get_node("altar/%background")
+	_game._check(
+		screen.get_node("%previous_art/image").texture == null, ending + " cleared overlay"
+	)
+	_game._check(
+		screen.get_node("%background").texture == altar.texture, ending + " restored altar"
+	)
+
+
 func check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	var main: Node = _game.main
 	var expected: String = (

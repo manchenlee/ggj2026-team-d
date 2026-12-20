@@ -71,6 +71,13 @@ func _ready() -> void:
 	%typewriter.excluded_button = %close_dialogue
 
 
+func reset_background() -> void:
+	_clear_previous_art()
+	%previous_art/image.texture = null
+	%background.texture = _default_background
+	%dream_art.texture = null
+
+
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	%dialogue.show()
 	if _fade:

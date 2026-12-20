@@ -2486,7 +2486,7 @@
         {
           "id": "power_dream_2_intro_14",
           "speaker": "我",
-          "text": "（不可思議！這麼了不起的事情，居然是用我的雙手完成的。）",
+          "text": "（這麼了不起的事情，居然是用我的雙手完成的。）",
           "scene": "神殿",
           "cue": ""
         },
@@ -2658,7 +2658,7 @@
         {
           "id": "power_dream_2_negative_02",
           "speaker": "",
-          "text": "「教主大人！」「教主大人偉大！！！」",
+          "text": "「教主大人！」「教主大人萬歲！！！」",
           "scene": "神殿",
           "cue": ""
         },
@@ -2852,7 +2852,7 @@
         {
           "id": "power_reality_3_positive_09",
           "speaker": "",
-          "text": "從神殿、講堂、藏書閣到可容納數千人的宿舍，\n甚至連神殿頂端的黑天鵝雕飾都畫得鉅細靡遺。",
+          "text": "從神殿、講堂、藏書閣到可容納數千人的宿舍，\n甚至還規劃了供遊客參觀的宗教文化園區。",
           "scene": "神明廳",
           "cue": ""
         },
@@ -2934,16 +2934,16 @@
           "cue": ""
         },
         {
-          "id": "power_reality_3_positive_21",
+          "id": "power_reality_3_positive_22",
           "speaker": "我",
-          "text": "（真想給從前窩囊的我看看這副風景……）",
+          "text": "（現在沒有任何我想要卻拿不到手的東西。）",
           "scene": "神明廳",
           "cue": ""
         },
         {
-          "id": "power_reality_3_positive_22",
+          "id": "power_reality_3_positive_21",
           "speaker": "我",
-          "text": "（現在的我，還有什麼想要卻得不到的？）",
+          "text": "（真想給從前窩囊的我看看這幅風景啊……）",
           "scene": "神明廳",
           "cue": ""
         }
@@ -2978,9 +2978,16 @@
           "cue": ""
         },
         {
+          "id": "power_reality_3_negative_04b",
+          "speaker": "",
+          "text": "看來自從市府宣布與本教合作，\n各家企業也爭先恐後地來攀關係了呢。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
           "id": "power_reality_3_negative_05",
           "speaker": "我",
-          "text": "哎呀，把人家畫得這麼漂亮……\n這畫師倒是挺懂得掌握人物神韻的嘛。",
+          "text": "哎呀，把人家畫得這麼漂亮……\n這些藝術家倒是挺懂得掌握人物神韻的嘛。",
           "scene": "神明廳",
           "cue": ""
         },
@@ -3111,16 +3118,16 @@
           "cue": ""
         },
         {
-          "id": "power_reality_3_negative_24",
+          "id": "power_reality_3_negative_25",
           "speaker": "我",
-          "text": "（真想給從前窩囊的我看看這副風景……）",
+          "text": "（現在沒有任何我想要卻拿不到手的東西。）",
           "scene": "神明廳",
           "cue": ""
         },
         {
-          "id": "power_reality_3_negative_25",
+          "id": "power_reality_3_negative_24",
           "speaker": "我",
-          "text": "（現在的我，還有什麼想要卻得不到的？）",
+          "text": "（真想給從前窩囊的我看看這幅風景啊……）",
           "scene": "神明廳",
           "cue": ""
         }
@@ -3196,7 +3203,14 @@
         {
           "id": "power_dream_3_positive_08",
           "speaker": "",
-          "text": "他突然正經起來反讓我不知所措。",
+          "text": "他突然一本正經反讓我不知所措。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_08b",
+          "speaker": "我",
+          "text": "你……你……你……",
           "scene": "主角房間",
           "cue": ""
         },
@@ -3624,7 +3638,7 @@
         {
           "id": "power_ending_positive_11",
           "speaker": "",
-          "text": "我的腳比頭腦更快行動，迅速朝那人奔去，\n沿途踢翻那些擋住路，或燒焦或綻開的人體軀幹。",
+          "text": "我的腳比頭腦更快行動，迅速朝那人奔去，\n沿途踢翻橫在路上的那些或燒焦或綻開的人體軀幹。",
           "scene": "倉庫",
           "cue": ""
         },
@@ -3766,14 +3780,14 @@
         {
           "id": "power_ending_negative_13",
           "speaker": "",
-          "text": "祂愜意地打了個飽嗝。",
+          "text": "祂了卻心事般愜意地打了個漫長的呵欠。",
           "scene": "",
           "cue": ""
         },
         {
           "id": "power_ending_negative_14",
           "speaker": "",
-          "text": "世人甚至來不及向他們的新神獻上供奉，\n世界便迎來了終結──",
+          "text": "在這一口氣間，世人還沒能向他們的新神獻上供奉，\n世界便迎來了終結──",
           "scene": "",
           "cue": ""
         },
@@ -4041,7 +4055,7 @@
           "speaker": "我",
           "text": "除卻供品，本該空無一物的神桌，憑空冒出了張彩券！",
           "scene": "神明廳",
-          "cue": "張開眼睛黑幕淡出"
+          "cue": "張開眼睛黑幕淡出\n顯示物品_彩券"
         },
         {
           "id": "wealth_reality_3_intro_02",

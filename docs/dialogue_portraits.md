@@ -13,6 +13,8 @@
 
 scenes/narrative.gd 的 DREAM_ART_CUES 以台詞 ID 指定 CG 起點，持續到夢境結束。CG 取代背景並隱藏所有立繪。D1 三條路線與 D2 愛慾黑線全段使用 CG，D3 權慾白線從 power_dream_3_positive_27 開始使用 CG。其他場景的神殿與 D2 財慾彩券行是一般背景。
 
+愛慾 D3 夢境依台詞 ID 補上動作旁白的立繪。白線認出竹馬後顯示原圖，魔神撲擊、胸前露出筊杯與伸手搶奪時切到魔神動畫。黑線看不清臉的竹馬使用黑色剪影，碎裂後移除，吞光與擁抱時顯示魔神動畫。
+
 執行 `godot --headless -s tests/portrait_test.gd` 檢查角色切換和動畫。
 
 Web 匯出後，使用 `godot --headless --main-pack "$PWD/dist/index.pck" -s "$PWD/tests/portrait_test.gd"` 檢查三條路線的立繪尺寸。請在 narrative.tscn 保留 portrait 實例的全畫面錨點，避免匯出後立繪縮成 0 × 0，動畫仍在換格卻無法顯示。

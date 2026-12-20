@@ -142,6 +142,8 @@ func _render() -> void:
 	else:
 		$altar/environment.visible = $title.visible
 	match game.phase:
+		PHASE.TITLE:
+			$narrative.reset_background()
 		PHASE.PROLOGUE:
 			$altar.clear_objects()
 			$narrative.play(story.prologue.dialogue, game.phase)
