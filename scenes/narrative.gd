@@ -4,6 +4,18 @@ signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
 # 每天的共同事件 B4, B9, B50, B63. CSV exports omit rich text colors.
+const POWER_SHOUTS := [
+	"day_one_power_call",
+	"day_one_power_chant",
+	"day_one_power_praise",
+	"power_dream_2_positive_03",
+	"power_dream_2_negative_02",
+	"power_dream_2_negative_07",
+	"power_dream_2_negative_09",
+	"power_dream_2_negative_11",
+	"power_dream_2_negative_18",
+	"power_ending_negative_03",
+]
 const HIGHLIGHTED_OFFERINGS := {
 	"day_one_good_chocolate": "一小顆有點融化的巧克力",
 	"day_one_bad_chips": "一包只剩下碎屑的洋芋片",
@@ -213,11 +225,11 @@ func _clear_previous_art() -> void:
 	%previous_art.hide()
 
 
-func _fit_emphasis(enabled: bool) -> int:
+func _fit_emphasis(levels: int) -> int:
 	# Keep the second baseline fixed and retain at least half the normal line gap.
 	var gap_budget := floori(_line_gap * 0.5)
-	var step := mini(emphasis_step, floori((_top_padding + gap_budget) * 0.5)) if enabled else 0
-	var growth := 2 * step
+	var step := mini(emphasis_step, floori((_top_padding + gap_budget) * 0.5))
+	var growth := levels * step
 	_word_style.content_margin_top = maxi(0, _top_padding - growth)
 	%words.add_theme_stylebox_override("normal", _word_style)
 	%words.add_theme_constant_override(
@@ -234,10 +246,16 @@ func _show_words(text: String, id: String) -> void:
 	if first_break >= 0:
 		text = text.left(first_break + 1) + text.substr(first_break + 1).replace("\n", "")
 	var parts := text.split("！", true, 2)
-	var step := _fit_emphasis(id == "prologue_intro_devotion" and parts.size() == 3)
+	var crescendo := id == "prologue_intro_devotion" and parts.size() == 3
+	var shout := id in POWER_SHOUTS
+	var step := _fit_emphasis(2 if crescendo else int(shout))
 	var offering: String = HIGHLIGHTED_OFFERINGS.get(id, "")
 	var start := text.find(offering) if not offering.is_empty() else -1
-	if step > 0:
+	if shout:
+		words.push_font_size(words.get_theme_font_size("normal_font_size") + step)
+		words.add_text(text)
+		words.pop()
+	elif crescendo:
 		var base := words.get_theme_font_size("normal_font_size")
 		words.add_text(parts[0] + "！")
 		words.push_font_size(base + step)

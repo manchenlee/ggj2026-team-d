@@ -142,6 +142,9 @@ func _read(lines: Array, hide_at: String = "") -> void:
 		var gap := displayed.get_theme_constant("line_separation")
 		if line.get("id") == "prologue_intro_devotion":
 			_check(inset < 14 and gap >= 6, "Balance enlarged text spacing")
+		elif line.get("id") in main.get_node("narrative").POWER_SHOUTS:
+			_check(inset == 4 and gap == 12, "Single emphasis step " + line.id)
+			_check(displayed.get_line_count() == 1, "Keep shout on one line " + line.id)
 		else:
 			_check(inset == 14 and gap == 12, "Restore regular dialogue spacing")
 		var expected: String = line.text

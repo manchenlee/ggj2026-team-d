@@ -23,11 +23,9 @@ var _shake: Tween
 
 func reset() -> void:
 	_clear_curtain()
-	if _tint:
-		_tint.kill()
+	_clear_tint()
 	_stop_shake()
 	%reveal.scale = Vector2.ONE
-	%ending_filter.hide()
 
 
 func show_line(id: String, shadow: Color, duration: float) -> void:
@@ -112,17 +110,21 @@ func _power_line(id: String, shadow: Color, duration: float) -> void:
 			_uncover(flash_duration)
 		"power_dream_3_positive_10":
 			_cover(Color.WHITE, flash_duration)
-		"power_dream_3_positive_11", "power_ending_positive_17":
+		"power_dream_3_positive_11":
 			_cover(Color.WHITE, 0.0)
+		"power_ending_positive_17":
+			_cover(Color.WHITE, 0.0)
+			_clear_tint()
 		"power_dream_3_positive_33", "power_ending_positive_16":
 			_cover(Color.WHITE, white_duration)
-		"power_dream_3_negative_07", "power_ending_positive_03":
+		"power_dream_3_negative_07", "power_ending_positive_03", "power_ending_positive_10":
 			_tint_background(shadow, duration)
 		"power_dream_3_negative_12":
 			_tint_background(Color(shadow, deep_shadow_alpha), duration)
 			_shake_background(0.5)
-		"power_dream_3_negative_13":
-			_tint_background(Color(shadow, room_shadow_alpha), flash_duration)
+		"power_dream_3_negative_18":
+			_tint_background(Color(shadow, 0.0), duration)
+			_tint.tween_callback(%ending_filter.hide)
 		"power_dream_3_negative_20":
 			_cover(Color.BLACK, black_duration)
 		"power_dream_3_negative_21":
@@ -134,12 +136,16 @@ func _power_line(id: String, shadow: Color, duration: float) -> void:
 			_shake_background()
 			_cover(Color.WHITE, flash_duration)
 		"power_ending_positive_05":
-			if _tint:
-				_tint.kill()
-			%ending_filter.hide()
+			_clear_tint()
 			_uncover(white_duration)
-		"power_ending_negative_05":
+		"power_dream_3_positive_31", "power_dream_3_negative_13", "power_ending_negative_05":
 			_shake_background()
+
+
+func _clear_tint() -> void:
+	if _tint:
+		_tint.kill()
+	%ending_filter.hide()
 
 
 func _clear_curtain() -> void:

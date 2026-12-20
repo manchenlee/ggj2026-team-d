@@ -99,9 +99,12 @@ func check_line(id: String) -> void:
 		return
 	var shadow := dream_step >= 11
 	if id.begins_with("power_dream_3_negative_"):
-		shadow = id.get_slice("_", 4).to_int() >= 7
+		var line := id.get_slice("_", 4).to_int()
+		if line >= 18:
+			return  # Rapid clicks may advance during the fade.
+		shadow = line >= 7
 	elif id.begins_with("power_ending_positive_"):
-		shadow = id in ["power_ending_positive_03", "power_ending_positive_04"]
+		shadow = id.get_slice("_", 3).to_int() in [3, 4, 10, 11, 12, 13, 14, 15, 16]
 	elif id.begins_with("lust_dream_3_negative_"):
 		shadow = id.get_slice("_", 4).to_int() >= 7
 	elif id.begins_with("lust_ending_negative_"):
@@ -236,9 +239,17 @@ func _check_power(screen: Node, power: Dictionary) -> void:
 					_game._check(art.scale.y > 1.0, id)
 					await _game.create_timer(0.2).timeout
 					_game._check(tint.color.a > screen.temple_shadow.a, id)
-				"power_dream_3_negative_13":
+				"power_dream_3_positive_31", "power_dream_3_negative_13":
+					_game._check(art.scale.y > 1.0, id)
+				"power_dream_3_negative_17":
+					var deep := Color(screen.temple_shadow, curtain.deep_shadow_alpha)
+					_game._check(tint.visible and tint.color == deep, id)
+				"power_dream_3_negative_18":
 					await _game.create_timer(0.2).timeout
-					_game._check(tint.color.a < screen.temple_shadow.a, id)
+					_game._check(not tint.visible, id)
+				"power_ending_positive_10", "power_ending_positive_16":
+					await _game.create_timer(0.2).timeout
+					_game._check(tint.visible and tint.color == screen.temple_shadow, id)
 				"power_dream_3_negative_21":
 					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
 				"power_ending_negative_05":
