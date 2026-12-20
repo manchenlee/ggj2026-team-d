@@ -91,6 +91,8 @@ func _input(event: InputEvent) -> void:
 	index += 1
 	if index == lines.size():
 		%milk_candy.hide()
+		if lines.back().get("id", "") == "prologue_cast_desire":
+			%curtain.finish_wish_prompt()
 		completed.emit(source)
 	else:
 		_show_line()

@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/title.gd" id="title"]
 [ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 
 [node name="title" type="VBoxContainer"]
+script = ExtResource("title")
 custom_minimum_size = Vector2(1240, 0)
 theme_override_constants/separation = 26
 
@@ -12,10 +14,15 @@ mouse_filter = 2
 
 [node name="heading" type="Label" parent="."]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 94
-theme_type_variation = &"OutlinedLabel"
-theme_override_constants/line_spacing = 28
-text = "黑天額魔神教！\n～我的筊杯居然是霸道總裁？！～"
+theme_override_font_sizes/font_size = 123
+text = "黑天額魔神教！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="subtitle" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 67
+text = "～我的筊杯居然是霸道總裁？！～"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -25,9 +32,18 @@ mouse_filter = 2
 
 [node name="start" type="Button" parent="."]
 script = ExtResource("text_button")
-theme_type_variation = &"TextButton"
+self_modulate = Color(1, 1, 1, 0)
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 40
 text = "開始遊戲"
 size_flags_horizontal = 4
 custom_minimum_size = Vector2(280, 84)
+
+[node name="start_caption" type="Label" parent="start"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1

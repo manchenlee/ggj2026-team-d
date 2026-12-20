@@ -308,6 +308,7 @@ func _test_art_fade() -> void:
 	await create_timer(screen.fade_duration).timeout
 	_check(not shadow.visible, "Shadow fade finished")
 	await filter_checks.check_transitions(screen)
+	await filter_checks.check_prologue(screen)
 	screen.free()
 
 
@@ -343,7 +344,12 @@ func _run() -> void:
 	]:
 		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 			_check(button.get_theme_stylebox(state) is StyleBoxEmpty, button.name + " text only")
-		_check(button.get_theme_constant("outline_size") > 10, button.name + " outline")
+		if button != start:
+			_check(button.get_theme_constant("outline_size") > 10, button.name + " outline")
+	var caption: Label = start.get_node("%start_caption")
+	_check(caption.text == start.text, "Start caption")
+	_check(caption.label_settings.font_color == Color("#292122"), "Start ink color")
+	_check(start.get_theme_constant("outline_size") == 0, "No black Start outline")
 	start.mouse_entered.emit()
 	await create_timer(0.2).timeout
 	_check(start.scale.x > 1.0 and start.pivot_offset == start.size / 2, "Centered hover")
@@ -351,7 +357,11 @@ func _run() -> void:
 	await create_timer(0.2).timeout
 	_check(start.scale == Vector2.ONE, "Restore button size")
 	var heading: Label = main.get_node("title").get_node("%heading")
-	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
+	var subtitle: Label = main.get_node("title").get_node("%subtitle")
+	var title_text := heading.text + "\n" + subtitle.text
+	_check(title_text == ProjectSettings.get_setting("application/config/name"), "Game title")
+	var size_ratio := float(subtitle.label_settings.font_size) / heading.label_settings.font_size
+	_check(absf(size_ratio - 0.55) < 0.01, "Subtitle size")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
 	for id in main.get_node("sfx").LINE_CUES:
@@ -662,6 +672,9 @@ func _play(route: String, good: bool) -> void:
 	_press("narrative", "cast")
 	_read(story.prologue.branches.cast)
 	_check(game.phase == PHASE.ROUTE_SELECTION and game.history.is_empty(), "Wish selection")
+	var curtain: ColorRect = narrative.get_node("%curtain")
+	_check(curtain.is_visible_in_tree() and curtain.color == Color.BLACK, "Black wish selection")
+	_check(narrative.get_node("%actions").get_index() > curtain.get_index(), "Choices above black")
 	_check(
 		main.get_node("narrative").get_node("%" + route).text == story.prologue.routes[route], route
 	)
@@ -675,6 +688,7 @@ func _play(route: String, good: bool) -> void:
 	)
 	_press("narrative", route)
 	_check(game.phase == PHASE.REQUEST_OFFERING, "Request first offering")
+	_check(not curtain.visible, "Clear wish selection backdrop")
 	_read(story.day_one.intro.dialogue)
 	await process_frame
 	var status: Label = main.get_node("altar").get_node("%status")

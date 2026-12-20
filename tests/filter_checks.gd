@@ -152,3 +152,60 @@ func _check_power(screen: Node, power: Dictionary) -> void:
 					_game._check(art.scale.y > 1.0 and tint.color == screen.temple_shadow, id)
 				"power_ending_negative_06":
 					_game._check(art.position == Vector2.ZERO and art.scale == Vector2.ONE, id)
+
+
+func check_prologue(screen: Node) -> void:
+	var story: Dictionary = _game.main.story.prologue
+	var curtain: ColorRect = screen.get_node("%curtain")
+	var art: TextureRect = screen.get_node("%background")
+	var reveal: Control = screen.get_node("%reveal")
+	var glow: TextureRect = screen.get_node("%warm_glow")
+	for lines in [story.dialogue, story.branches.burn, story.branches.eat, story.branches.cast]:
+		var intro: bool = lines == story.dialogue
+		var phase := GameManager.Phase.PROLOGUE if intro else GameManager.Phase.PROLOGUE_BRANCH
+		screen.play(lines, phase)
+		for i in lines.size():
+			if i > 0:
+				screen.index = i
+				screen._show_line()
+			var id: String = lines[i].id
+			match id:
+				"prologue_intro_dawn", "prologue_intro_pause":
+					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
+				"prologue_intro_stomach", "prologue_intro_noise", "prologue_intro_shock":
+					_game._check(art.scale.y > 1.0, id)
+				"prologue_intro_chance", "prologue_eat_meal":
+					_game._check(not curtain.visible and art.scale == Vector2.ONE, id)
+				"prologue_intro_devotion":
+					await _game.create_timer(0.2).timeout
+					_game._check(
+						curtain.visible and curtain.color.r == 1 and curtain.color.a > 0, id
+					)
+				"prologue_intro_voice", "prologue_eat_stomach":
+					await _game.create_timer(0.2).timeout
+					_game._check(curtain.visible and curtain.color == screen.temple_shadow, id)
+				"prologue_intro_command", "prologue_eat_wail":
+					await _game.create_timer(0.2).timeout
+					_game._check(curtain.color.a > screen.temple_shadow.a, id)
+				"prologue_intro_protest", "prologue_eat_strange":
+					await _game.create_timer(0.2).timeout
+					_game._check(not curtain.visible and reveal.position == Vector2.ZERO, id)
+				"prologue_cast_throw":
+					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
+				"prologue_burn_lighter":
+					await _game.create_timer(0.2).timeout
+					_game._check(curtain.color == curtain.firelight, id)
+				"prologue_burn_neighbors", "prologue_cast_desire":
+					await _game.create_timer(0.2).timeout
+					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
+				"prologue_eat_feast":
+					_game._check(reveal.scale.x > 1.0 and art.scale.y > 1.0, id)
+				"prologue_eat_feathers":
+					_game._check(
+						reveal.scale == Vector2.ONE and reveal.position == Vector2.ZERO, id
+					)
+				"prologue_eat_aroma":
+					_game._check(glow.visible and not reveal.visible, id)
+				"prologue_eat_delicious":
+					await _game.create_timer(0.2).timeout
+					_game._check(not glow.visible and curtain.color == Color.WHITE, id)
