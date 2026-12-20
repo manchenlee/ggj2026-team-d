@@ -7,14 +7,25 @@ signal miracle_finished
 
 const PHASE := GameManager.Phase
 
-const CHOCOLATE := preload("res://assets/offerings/chocolate.png")
-const POTATO_CHIPS := preload("res://assets/offerings/potato_chips.png")
+const WHITE_ART := [
+	preload("res://assets/offerings/chocolate.png"),
+	preload("res://assets/offerings/braised_pork_rice.png"),
+	preload("res://assets/offerings/roast_goose.png"),
+]
+const BLACK_ART := [
+	preload("res://assets/offerings/potato_chips.png"),
+	preload("res://assets/offerings/pork_blood_soup.png"),
+	preload("res://assets/offerings/shark_fin_soup.png"),
+]
 
 @export_group("Jiaobei")
 @export var roll_y_offset: float = 24.0
 @export_range(0.05, 2.0, 0.05) var result_duration: float = 0.4
 
 @export_group("Offerings")
+@export var day_three_plate_spacing: float = 920.0
+@export var white_names: PackedStringArray
+@export var black_names: PackedStringArray
 @export_range(1.0, 1.2, 0.01) var hover_scale: float = 1.05
 @export_range(0.05, 0.5, 0.01) var hover_duration: float = 0.15
 
@@ -24,8 +35,6 @@ var _result_motion: Tween
 
 @onready var _good_label: String = %good.text
 @onready var _bad_label: String = %bad.text
-@onready var _good_item: String = %good.tooltip_text
-@onready var _bad_item: String = %bad.tooltip_text
 
 
 func _ready() -> void:
@@ -50,8 +59,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%status.visible = not presenting
 	%probability_bar.visible = game.phase != PHASE.MIRACLE
 	if game.phase == PHASE.OFFERING:
-		_set_offering(%good, _good_label, _good_item, CHOCOLATE if game.day == 1 else null)
-		_set_offering(%bad, _bad_label, _bad_item, POTATO_CHIPS if game.day == 1 else null)
+		_set_offering(%good, _good_label, white_names, WHITE_ART, game.day)
+		_set_offering(%bad, _bad_label, black_names, BLACK_ART, game.day)
 		%probability_bar.show_bias(game.baseline, false)
 	elif (
 		presenting
@@ -68,12 +77,24 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%typewriter.start()
 
 
-func _set_offering(button: Button, label: String, item: String, art: Texture2D) -> void:
+func _set_offering(
+	button: Button, label: String, names: PackedStringArray, images: Array, day: int
+) -> void:
+	var index := day - 1
+	var art: Texture2D = images[index] if index >= 0 and index < images.size() else null
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.icon = art
 	button.flat = art != null
 	button.text = "" if art else label
-	button.tooltip_text = item if art else ""
+	button.tooltip_text = names[index] if art and index < names.size() else ""
+	button.size = Vector2(360, 86)
+	button.position.y = -button.size.y
+	var is_white := button == %good
+	var width: float = %choices.size.x
+	button.position.x = -button.size.x if is_white else width
+	if day == 3:
+		var spacing := -day_three_plate_spacing if is_white else day_three_plate_spacing
+		button.position.x = (width + spacing - button.size.x) / 2.0
 
 
 func _reset_hover(button: Button) -> void:

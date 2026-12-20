@@ -35,6 +35,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 roll_y_offset = 180.0
+white_names = PackedStringArray("巧克力", "滷肉飯", "烤鵝")
+black_names = PackedStringArray("洋芋片", "豬血湯", "魚翅羹")
 
 [node name="environment" type="CanvasLayer" parent="." unique_id=1693988330]
 layer = -1
@@ -150,7 +152,6 @@ offset_top = -86.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 40
-tooltip_text = "巧克力"
 text = "白供品"
 
 [node name="bad" type="Button" parent="content/display/choices" unique_id=1920766284]
@@ -162,7 +163,6 @@ offset_top = -86.0
 offset_right = 360.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 40
-tooltip_text = "洋芋片"
 text = "黑供品"
 
 [node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei" unique_id=1007361120]

@@ -478,7 +478,11 @@ func _play(route: String, good: bool) -> void:
 			var button: Button = altar.get_node("%" + choice)
 			_check(button.is_visible_in_tree(), "Visible offering")
 			_check(button.get_global_rect().end.y == baseline, "Shared offering baseline")
-			if day <= 2 and route == "lust" and good:
+			if day == 3:
+				var plate_x := 500.0 if choice == "good" else 1420.0
+				var center_x := button.get_global_rect().get_center().x
+				_check(absf(center_x - plate_x) <= 1.0, "D3 centered on plate " + choice)
+			if day <= 3 and route == "lust" and good:
 				for i in 3:
 					button.mouse_entered.emit()
 					button.mouse_exited.emit()
@@ -494,19 +498,28 @@ func _play(route: String, good: bool) -> void:
 					),
 					"Visual only"
 				)
-				if day == 1:
-					_check(
-						button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom"
-					)
+				_check(button.scale.is_equal_approx(Vector2.ONE * altar.hover_scale), "Hover zoom")
 				button.mouse_exited.emit()
 				await create_timer(altar.hover_duration + 0.05).timeout
 				_check(button.scale == Vector2.ONE, "Hover reset")
 				_check(is_equal_approx(bar.value, locked / 100.0), "Bar reset")
-			if day == 1:
-				var item := "巧克力" if choice == "good" else "洋芋片"
-				_check(button.tooltip_text == item, "D1 offering tooltip")
-				var file := "chocolate.png" if choice == "good" else "potato_chips.png"
-				_check(button.icon == load("res://assets/offerings/" + file), "D1 " + choice)
+			if day <= 3:
+				var items := {
+					"good":
+					[["巧克力", "chocolate"], ["滷肉飯", "braised_pork_rice"], ["烤鵝", "roast_goose"]],
+					"bad":
+					[["洋芋片", "potato_chips"], ["豬血湯", "pork_blood_soup"], ["魚翅羹", "shark_fin_soup"]]
+				}
+				var expected: Array = items[choice][day - 1]
+				_check(button.tooltip_text == expected[0], "Offering tooltip")
+				_check(
+					button.icon == load("res://assets/offerings/%s.png" % expected[1]),
+					"D%d %s" % [day, choice]
+				)
+				_check(
+					altar.get_global_rect().encloses(button.get_global_rect()),
+					"Offering within altar"
+				)
 				_check(button.flat and button.text.is_empty(), "Image offering")
 				_check(
 					(
