@@ -16,6 +16,7 @@ const ROOM := preload("res://assets/backgrounds/protagonist_room.png")
 const SCENE_ART := {
 	"主角房間": ROOM,
 	"女主房間": ROOM,
+	"豪宅": preload("res://assets/backgrounds/mansion.png"),
 	"彩券行": preload("res://assets/backgrounds/lottery_shop.png"),
 	"公園": preload("res://assets/backgrounds/park.png"),
 	"餐廳": preload("res://assets/backgrounds/fine_dining_restaurant.png"),
