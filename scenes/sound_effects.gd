@@ -14,6 +14,7 @@ const LINE_CUES := {
 	"lust_ending_positive_11": DOORBELL,
 	"wealth_reality_2_positive_09": PAYMENT,
 	"wealth_reality_2_negative_08": PAYMENT,
+	"power_reality_2_intro_01": preload("res://assets/audio/sfx/phone_ring.mp3"),
 	"power_dream_2_negative_11": THUNDER,
 	"lust_reality_2_positive_13": WRAPPER,
 	"lust_dream_2_positive_14": WRAPPER,

@@ -46,6 +46,8 @@ python3 -B tools/import_later_days.py ~/Downloads --godot /Applications/Godot.ap
 
 共同事件的第 19–39 列及第 41–88 列由此工具處理。依編劇確認，第 25、26 列在遊戲裡分別由筊杯、我發言。角色欄已修正的 CSV 也可直接匯入。分支以 B 欄「白線」「黑線」標題或 D、E 欄的「【白線】」「【黑線】」註記為界。分支註記所在列是分支的第一句台詞。愛慾線 E 欄的 DAY2 現實條件會轉為 requires_reality_2，其餘演出與備註保留在 cue 和 note。
 
+DAY2 第 21、26 列的回話保留原本的 after ID，播放完回話才擲筊。DAY3 第 41–43 列使用主角房間，從第 44 列切回神明廳。
+
 匯入器依路線、事件、分支及段內順序產生 ID。調整列數時須核對 common 的區間及 SHEETS 的各段句數。LocalizationSync 驗證成功後才會替換 data/later_days.json。台詞維持原字級，測試會列出需人工調整換行的 ID。assets/fonts/dialogue_symbols.ttf 為專案自製的兩個顏文字補充字形（˘、◡）。
 
 ## 劇本

@@ -84,10 +84,8 @@ func _test_music_fade() -> void:
 func _check_effect(effect: String) -> void:
 	var player: AudioStreamPlayer = main.get_node("sfx")
 	_check(player.playing and player.bus == &"SFX", "Play effect " + effect)
-	_check(
-		player.stream != null and player.stream.resource_path.ends_with("/" + effect + ".mp3"),
-		effect
-	)
+	var file := player.stream.resource_path.get_file() if player.stream else ""
+	_check(file == effect + ".mp3", effect)
 
 
 func _check_music(track: String) -> void:
@@ -129,6 +127,8 @@ func _read(lines: Array, hide_at: String = "") -> void:
 				_check_music("breath_tenderly")
 			"lust_dream_3_intro_03":
 				_check_music("rise_of_will")
+			"power_reality_2_intro_01":
+				_check_effect("phone_ring")
 			"power_dream_2_negative_11":
 				_check_effect("thunder")
 				_check_music("tetsuya_ake_no_iraira_kibun")
@@ -895,7 +895,7 @@ func _play(route: String, good: bool) -> void:
 				)
 				_read(story.day_two_wake.dialogue)
 			else:
-				_check(story.later.common["3"].wake.size() == 6, "Six separate DAY3 wake lines")
+				preload("res://tests/common_checks.gd").run(story.later.common, _check)
 				_read(story.later.common["3"].wake)
 			_check(game.phase == PHASE.REALITY and game.result == result, "Wake to reality")
 			_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))

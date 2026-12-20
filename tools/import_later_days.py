@@ -95,7 +95,17 @@ def common(rows):
     # Keep the original final line's ID after splitting the prayer into two clicks.
     wake = events["3"]["wake"]
     wake[4]["id"], wake[5]["id"] = "day_3_wake_04b", "day_3_wake_05"
+    apply_common_staging(events)
     return events
+
+
+def apply_common_staging(events):
+    # Move the reply after assigning IDs so localization keys remain stable.
+    for offering in ("good", "bad"):
+        day = events["2"]
+        day[f"{offering}_before"].append(day[f"{offering}_after"].pop(0))
+    for line in events["3"]["wake"][:3]:
+        line["scene"] = "主角房間"
 
 
 def import_story(directory, godot):

@@ -38,3 +38,5 @@
 | 劇情音效/3.公寓門鈴 | `ドアチャイム1.mp3` | doorbell.mp3 |
 | 劇情音效/4.溜滑梯金屬聲 | `金属.mp3` | metal.mp3 |
 | 劇情音效/6.雷劈 | `雷魔法4.mp3` | thunder.mp3 |
+
+權慾 DAY2 早上「突然，祭壇上的 xphone 響了。」（`power_reality_2_intro_01`）播放一次 `phone_ring.mp3`。原檔為團隊提供的 `40183959_telephone-ring-single-02.mp3`，作者與授權待確認。
