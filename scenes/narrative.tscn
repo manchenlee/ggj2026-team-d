@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/ui/navy/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/ui/navy/close_hover.png" id="close_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/navy/close_pressed.png" id="close_pressed"]
 [ext_resource type="Texture2D" path="res://assets/props/milk_candy.png" id="candy"]
 
 [ext_resource type="PackedScene" path="res://scenes/dialogue_portrait.tscn" id="portrait"]
@@ -191,6 +194,24 @@ autowrap_mode = 3
 unique_name_in_owner = true
 script = ExtResource("typing")
 
+[node name="overlay" type="Control" parent="dialogue"]
+mouse_filter = 2
+
+[node name="close_dialogue" type="TextureButton" parent="dialogue/overlay"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 36.0
+offset_right = -56.0
+offset_bottom = 84.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("close")
+texture_hover = ExtResource("close_hover")
+texture_pressed = ExtResource("close_pressed")
+stretch_mode = 0
+
 [node name="actions" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -236,3 +257,5 @@ theme_override_font_sizes/font_size = 40
 
 [editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]
+
+[connection signal="pressed" from="dialogue/overlay/close_dialogue" to="dialogue" method="hide"]

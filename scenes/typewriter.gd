@@ -2,6 +2,8 @@ extends Node
 
 @export_range(0.1, 200.0, 0.1, "or_greater") var characters_per_second := 20.0
 
+var excluded_button: BaseButton
+
 var _progress := 0.0
 var _total := 0
 
@@ -40,9 +42,17 @@ func _finish() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _label.is_visible_in_tree() and is_confirm(event):
+	if _label.is_visible_in_tree() and accepts_confirm(event):
 		get_viewport().set_input_as_handled()
 		_finish()
+
+
+func accepts_confirm(event: InputEvent) -> bool:
+	# Input reaches typing and line advancement before GUI buttons.
+	if event is InputEventMouseButton and excluded_button and excluded_button.is_visible_in_tree():
+		if excluded_button.get_global_rect().has_point(event.position):
+			return false
+	return is_confirm(event)
 
 
 static func is_confirm(event: InputEvent) -> bool:

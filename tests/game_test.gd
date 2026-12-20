@@ -399,9 +399,22 @@ func _test_prologue() -> void:
 		_press("title", "start")
 		_check(not main.get_node("altar/environment").visible, "Hide altar during prologue")
 		_check(game.prologue_action.is_empty(), "Reset prologue")
+		await process_frame
+		await process_frame
+		var panel: Control = main.get_node("narrative/%dialogue")
+		var close: Control = main.get_node("narrative/%close_dialogue")
+		var words: RichTextLabel = main.get_node("narrative/%words")
+		var count := words.visible_characters
+		_click(close.get_global_rect().get_center())
+		_check(not panel.visible and words.visible_characters == count, "Hide without skipping")
+		_click(Vector2(500, 900))
+		_check(panel.visible and main.get_node("narrative").index == 0, "Restore same line")
 		_read(story.dialogue)
 		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Wait for choice")
+		_click(close.get_global_rect().get_center())
+		_check(not panel.visible, "Hide while choosing")
 		_click(Vector2(50, 50))
+		_check(panel.visible, "Restore while choosing")
 		_check(story.branches.burn.back().speaker == "", "Unnamed narrator")
 		game.choose_action("invalid")
 		game.choose_route("lust")

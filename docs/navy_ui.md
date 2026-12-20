@@ -17,7 +17,7 @@ adds `textwindow.png` and the decorative speaker divider (`nametag.png`).
 Speaker names, dialogue, choices and buttons use 40 px text. Speaker names
 and dialogue are inset 48 px from both ends of the divider. Narration keeps
 the divider and leaves the speaker row blank. Append-only installs retain the older
-message frame. All buttons and choices use the original `log_panel.png`
+message frame. Story choices and text buttons use the original `log_panel.png`
 with color changes for hover, pressed and disabled states.
 Verify that narration preserves the dialogue position and both sets of three choices
 stack vertically above the panel.
@@ -25,7 +25,10 @@ stack vertically above the panel.
 During dialogue, the background covers the 16:9 canvas and may crop at the
 edges. Lines without background art show the default pattern. Portraits keep
 their proportions behind the inset bottom dialogue panel. Dialogue starts at the top and fits two lines with 12 px spacing.
-Only the first manual line break is retained on screen. Click anywhere to advance unless a choice is pending.
+Only the first manual line break is retained on screen. Click to advance unless a choice is pending.
+The top-right × uses the Navy close, close2 and close3 textures for normal,
+hover and pressed states. It hides the dialogue panel and keeps choices
+available. Click outside the choices or press confirm to restore the same line.
 
 The altar uses the same full-screen pattern for offerings, divination and
 miracles. To use dedicated artwork, assign a texture to the background node

@@ -5,6 +5,9 @@ from zipfile import ZipFile
 
 DEST = Path(__file__).resolve().parents[1] / "assets/ui/navy"
 FILES = {
+    "close.png": "close.png",
+    "close2.png": "close_hover.png",
+    "close3.png": "close_pressed.png",
     "UIset_12_navy_seamless_pattern.png": "pattern.png",
     "frame_message.png": "frame_message.png",
     "log_panel.png": "log_panel.png",

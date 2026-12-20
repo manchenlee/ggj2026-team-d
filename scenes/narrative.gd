@@ -3,8 +3,6 @@ extends Control
 signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
-const TYPEWRITER := preload("res://scenes/typewriter.gd")
-
 const DREAM_ART_CUES := {
 	"day_one_power_opening": preload("res://assets/backgrounds/dream_d1_power_cg.png"),
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
@@ -50,7 +48,12 @@ var _fade: Tween
 @onready var _default_background: Texture2D = %background.texture
 
 
+func _ready() -> void:
+	%typewriter.excluded_button = %close_dialogue
+
+
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
+	%dialogue.show()
 	if _fade:
 		_fade.kill()
 	var first_id: String = dialogue.front().get("id", "")
@@ -67,9 +70,15 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or %actions.visible or index >= lines.size():
+	if not is_visible_in_tree():
 		return
-	if not TYPEWRITER.is_confirm(event):
+	if not %typewriter.accepts_confirm(event):
+		return
+	if not %dialogue.visible:
+		get_viewport().set_input_as_handled()
+		%dialogue.show()
+		return
+	if %actions.visible or index >= lines.size():
 		return
 	get_viewport().set_input_as_handled()
 	index += 1
