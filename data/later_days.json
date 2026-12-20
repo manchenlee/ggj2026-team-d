@@ -2178,7 +2178,7 @@
         {
           "id": "lust_ending_negative_19",
           "speaker": "",
-          "text": "——愛慾．黑天鵝結局——\n——GOOD END（？）——",
+          "text": "——愛慾．黑天鵝結局——\n——BAD END（？）——",
           "scene": "主角房間",
           "cue": ""
         }
@@ -3782,6 +3782,403 @@
           "speaker": "",
           "text": "——權慾．黑天鵝結局——\n——BAD END——",
           "scene": "",
+          "cue": ""
+        }
+      ]
+    }
+  },
+  "wealth": {
+    "reality_2": {
+      "intro": [
+        {
+          "id": "wealth_reality_2_intro_01",
+          "speaker": "",
+          "text": "接著往供桌上一看，不知什麼時候多了一個紅包。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_02",
+          "speaker": "我",
+          "text": "咦？居然有人包香油錢嗎？",
+          "scene": "神明廳",
+          "cue": "出現道具_紅包袋"
+        },
+        {
+          "id": "wealth_reality_2_intro_03",
+          "speaker": "",
+          "text": "我看看……",
+          "scene": "神明廳",
+          "cue": "場景互動，點擊桌上的紅包袋?"
+        },
+        {
+          "id": "wealth_reality_2_intro_04",
+          "speaker": "",
+          "text": "紅包裡沒半張鈔票，只有一張黑卡和一張對摺的紙條。",
+          "scene": "神明廳",
+          "cue": "出現道具_黑卡、紙條"
+        },
+        {
+          "id": "wealth_reality_2_intro_05",
+          "speaker": "",
+          "text": "「女人，這張卡隨便你刷，我全買單！」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_06",
+          "speaker": "",
+          "text": "……是祂。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_07",
+          "speaker": "我",
+          "text": "只有祂送錢送得像在命令人。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_08",
+          "speaker": "",
+          "text": "我把黑卡翻面，連背面的安全碼都是同一組號碼。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_09",
+          "speaker": "",
+          "text": "卡片的邊角觸感也跟夢境如出一轍。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_intro_10",
+          "speaker": "我",
+          "text": "……總之，試刷一筆就知道了究竟是不是夢吧？",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "wealth_reality_2_positive_01",
+          "speaker": "",
+          "text": "我拿出手機，購物車最上面還是那件放了快半年的外套。",
+          "scene": "神明廳",
+          "cue": "出現道具_手機?"
+        },
+        {
+          "id": "wealth_reality_2_positive_02",
+          "speaker": "",
+          "text": "正要點進去，身後卻傳來一陣窸窸窣窣的聲音。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_03",
+          "speaker": "信徒",
+          "text": "教主大人，請問還有跪墊嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_04",
+          "speaker": "我",
+          "text": "有啊，在……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_05",
+          "speaker": "",
+          "text": "我往牆邊看了一眼，兩張跪墊都有人用了，其中一張還露出半截海綿。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_06",
+          "speaker": "我",
+          "text": "……好像是該買了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_07",
+          "speaker": "",
+          "text": "我將好幾張跪墊加入購物車後，又把之前捨不得買而刪除的桌布與燭台重新加回來。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_08",
+          "speaker": "我",
+          "text": "明天要是又多來了幾個人呢？反正祂說隨便刷。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_09",
+          "speaker": "",
+          "text": "手機跳出「交易成功」後，我忍不住笑了，捧著手機蹲到供桌前，端詳那塊已經長了灰、有些破舊的桌布。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_10",
+          "speaker": "我",
+          "text": "神明大人，桌布我挑了酒紅色喔～",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_positive_11",
+          "speaker": "我",
+          "text": "您要是不喜歡……也來不及了，喔呵呵呵──！",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "wealth_reality_2_negative_01",
+          "speaker": "",
+          "text": "我拿出手機，購物車最上面還是那件放了快半年的外套。",
+          "scene": "",
+          "cue": "出現道具_手機?"
+        },
+        {
+          "id": "wealth_reality_2_negative_02",
+          "speaker": "",
+          "text": "下面則是我每次打開都先看一眼、再假裝沒看見價格的包。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_03",
+          "speaker": "我",
+          "text": "……你們等我很久了吧～",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_04",
+          "speaker": "",
+          "text": "外套有黑色和米白色，以前的我光是想哪件比較好搭，就能在購物車裡來回看二十分鐘。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_05",
+          "speaker": "我",
+          "text": "黑的好了……等一下，為什麼我還要在那邊選？",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_06",
+          "speaker": "",
+          "text": "我把兩件都勾起來，再加上那個包包。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_07",
+          "speaker": "",
+          "text": "按下結帳時，我還用手遮住了總金額。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_08",
+          "speaker": "",
+          "text": "──手機跳出「交易成功」。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_09",
+          "speaker": "我",
+          "text": "真的刷過了……！",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_10",
+          "speaker": "",
+          "text": "我抱著手機在供桌前轉了一圈，再低頭時，螢幕已經跳回購物車。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_11",
+          "speaker": "",
+          "text": "最上面那件洋裝，我甚至不記得自己是多久以前存的。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_12",
+          "speaker": "我",
+          "text": "嗯……這件也買下來好了。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_2_negative_13",
+          "speaker": "我",
+          "text": "既然是神明大人給我的恩賜，那我就用來好好清空我的購物車吧～",
+          "scene": "",
+          "cue": ""
+        }
+      ]
+    },
+    "reality_3": {
+      "intro": [
+        {
+          "id": "wealth_reality_3_intro_01",
+          "speaker": "我",
+          "text": "除卻供品，本該空無一物的神桌，憑空冒出了張彩券！",
+          "scene": "神明廳",
+          "cue": "張開眼睛黑幕淡出"
+        },
+        {
+          "id": "wealth_reality_3_intro_02",
+          "speaker": "我",
+          "text": "夢境照進現實！！！\n號碼跟我在夢裡圈的一模一樣！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_03",
+          "speaker": "我",
+          "text": "甚至是上一期的，也就是要是號碼對上，我馬上就能去即刻兌獎！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_04",
+          "speaker": "我",
+          "text": "小心翼翼掏出手機查上一期中獎號碼......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_05",
+          "speaker": "我",
+          "text": "......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_06",
+          "speaker": "我",
+          "text": "......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_07",
+          "speaker": "我",
+          "text": "......！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_08",
+          "speaker": "我",
+          "text": "！！！！！！！！！！！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_09",
+          "speaker": "我",
+          "text": "我的媽祖！喔、不，我的黑天額！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_10",
+          "speaker": "我",
+          "text": "是、是、是頭獎！我的黑天額！！！雖不是金額超高的一期，可是，足足有一億耶！！！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_intro_11",
+          "speaker": "我",
+          "text": "我一個人，不過度消費，超級夠花的。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "wealth_reality_3_positive_01",
+          "speaker": "我",
+          "text": "仔細回想，夢裡那熟悉的人，似乎是要我幫助其他人。\n捐出去可能會更好.....",
+          "scene": "神明廳",
+          "cue": "【白線】"
+        },
+        {
+          "id": "wealth_reality_3_positive_02",
+          "speaker": "我",
+          "text": "找了些幫助弱勢跟動物的基金會，我的心意，化成部分獎金，匯了過去。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "wealth_reality_3_negative_01",
+          "speaker": "我",
+          "text": "不過......好像有個能滾更多錢的方法。",
+          "scene": "神明廳",
+          "cue": "【黑線】"
+        },
+        {
+          "id": "wealth_reality_3_negative_02",
+          "speaker": "我",
+          "text": "嘻嘻嘻嘻......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_negative_03",
+          "speaker": "我",
+          "text": "「信徒們啊！接下來就是盛大的黑天額魔神祈福大會！」",
+          "scene": "神明廳",
+          "cue": "",
+          "note": "「」"
+        },
+        {
+          "id": "wealth_reality_3_negative_04",
+          "speaker": "我",
+          "text": "信徒們歡呼，紛紛掏出身上的現金。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_negative_05",
+          "speaker": "我",
+          "text": "一聽到是重大的祈福儀式，藍色的鈔票一張、一張地，投進我事先準備好的、印著「信仰基金」幾個大字的箱型容器。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_negative_06",
+          "speaker": "我",
+          "text": "幾箱沉甸甸的「基金」，教主我就搓搓小手，欣然收下啦。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "wealth_reality_3_negative_07",
+          "speaker": "我",
+          "text": "連價格都沒看，置辦了間百坪獨棟豪宅，祭壇也就順勢搬了過去。",
+          "scene": "神明廳",
           "cue": ""
         }
       ]

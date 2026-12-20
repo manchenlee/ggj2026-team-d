@@ -12,8 +12,8 @@
 | C 愛慾，各晚夢境與結局 | Shallow_Night_Blue.mp3 | shallow_night_blue.ogg |
 | D 財慾，各晚夢境與結局 | 夢のような時間.mp3 | yume_no_youna_jikan.ogg |
 | E 權慾，各晚夢境與結局 | BGM_-_070_-__Noel.mp3 | noel.ogg |
-| F 回憶，愛慾 D3 白線拿起葉子與夢中脫險後、權慾 D3 白線夢中認出故人與告別 | 優しい呼吸で(Breath,tenderly).mp3 | breath_tenderly.ogg |
-| G 危機，愛慾 D3 夢中扭打、權慾 D3 白線夢中拿起筊杯 | Rise_of_Will.mp3 | rise_of_will.ogg |
+| F 回憶，愛慾 D3 白線拿起葉子與夢中脫險後、權慾 D3 白線夢中認出故人後持續至夢境結束 | 優しい呼吸で(Breath,tenderly).mp3 | breath_tenderly.ogg |
+| G 危機，愛慾 D3 夢中扭打 | Rise_of_Will.mp3 | rise_of_will.ogg |
 | G 危機，序章燒掉與吃掉分支、權慾黑線 D2 雷鳴、D3 警告與黑天鵝結局巨影出現 | 徹夜明けのイライラ気分.mp3 | tetsuya_ake_no_iraira_kibun.ogg |
 
 八首皆由團隊提供，以 FFmpeg libvorbis 品質 5 轉檔。作者標籤分別為 Noel 的 Sound Of Incense、優しい呼吸で的蒲鉾さちこ、徹夜明けのイライラ気分的荒木パカ。其餘作者與八首授權條件待確認。

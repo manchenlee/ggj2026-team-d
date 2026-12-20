@@ -160,11 +160,17 @@ func _read(lines: Array, hide_at: String = "") -> void:
 
 		_check(white.color == Color.WHITE, "White dream background")
 		_check(white.get_global_rect() == main.get_global_rect(), "Full screen dream background")
+	var memory_player: AudioStreamPlayer
 	for line in lines:
+		if line.get("id") == "power_dream_3_positive_10":
+			memory_player = main.music_player
+		if memory_player:
+			_check_music("breath_tenderly")
+			_check(main.music_player == memory_player, "Keep memory music until dream ends")
 		match line.get("id"):
-			"lust_reality_3_positive_03", "power_dream_3_positive_27":
+			"lust_reality_3_positive_03":
 				_check_music("breath_tenderly")
-			"lust_dream_3_intro_03", "power_dream_3_positive_22":
+			"lust_dream_3_intro_03":
 				_check_music("rise_of_will")
 			"power_dream_2_negative_11", "power_ending_negative_05":
 				_check_music("tetsuya_ake_no_iraira_kibun")
@@ -833,10 +839,9 @@ func _play(route: String, good: bool) -> void:
 			else:
 				_check(story.later.common["3"].wake.size() == 6, "Six separate DAY3 wake lines")
 				_read(story.later.common["3"].wake)
-			if route != "wealth":
-				_check(game.phase == PHASE.REALITY and game.result == result, "Wake to reality")
-				_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))
-				continue
+			_check(game.phase == PHASE.REALITY and game.result == result, "Wake to reality")
+			_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))
+			continue
 		else:
 			await _check_fade(PHASE.MIRACLE)
 		_check(game.phase == PHASE.MIRACLE, "Fallback miracle")

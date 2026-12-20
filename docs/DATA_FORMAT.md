@@ -1,6 +1,6 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON。已同步序章、三天共同事件、第二天起床、三條第一天夢境，以及愛慾和權慾的第二天至結局。財慾線後續與延長測試天數的內容仍用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。已同步序章、三天共同事件、第二天起床、三條第一天夢境，愛慾和權慾的第二天至結局，以及財慾線第二天現實、第二天夢境及第三天現實。財慾線第三天夢境、結局與延長測試天數的內容仍用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
 
 ## 更新序章
 
@@ -38,13 +38,13 @@ python3 -B tools/import_day_two_wake.py wake.csv --godot /Applications/Godot.app
 
 ## 更新第二天至結局
 
-以工作頁原名將「每天的共同事件」、愛慾線與權慾線的 DAY2 現實、DAY2 夢境、DAY3 現實、DAY3 夢境及 DAY4 結局匯出至同一資料夾，共 11 份 CSV。例如「愛慾線_DAY2現實.csv」。
+以工作頁原名將「每天的共同事件」、愛慾線與權慾線的 DAY2 現實、DAY2 夢境、DAY3 現實、DAY3 夢境及 DAY4 結局，連同「財慾線_DAY2現實」「財慾線_DAY3現實」匯出至同一資料夾，共 13 份 CSV。例如「愛慾線_DAY2現實.csv」。
 
 ```sh
 python3 -B tools/import_later_days.py ~/Downloads --godot /Applications/Godot.app/Contents/MacOS/Godot
 ```
 
-共同事件的第 19–39 列及第 41–88 列由此工具處理。依編劇確認，第 25、26 列在遊戲裡分別由筊杯、我發言。角色欄已修正的 CSV 也可直接匯入。分支以「白線」「黑線」為界，前面的共通台詞只存一次。愛慾線 E 欄的 DAY2 現實條件會轉為 requires_reality_2，其餘演出與備註保留在 cue 和 note。
+共同事件的第 19–39 列及第 41–88 列由此工具處理。依編劇確認，第 25、26 列在遊戲裡分別由筊杯、我發言。角色欄已修正的 CSV 也可直接匯入。分支以 B 欄「白線」「黑線」標題或 D 欄「【白線】」「【黑線】」註記為界。D 欄註記所在列是分支的第一句台詞。愛慾線 E 欄的 DAY2 現實條件會轉為 requires_reality_2，其餘演出與備註保留在 cue 和 note。
 
 匯入器依路線、事件、分支及段內順序產生 ID。調整列數時須核對 common 的區間及 SHEETS 的各段句數。LocalizationSync 驗證成功後才會替換 data/later_days.json。台詞維持原字級，測試會列出需人工調整換行的 ID。assets/fonts/dialogue_symbols.ttf 為專案自製的兩個顏文字補充字形（˘、◡）。
 
@@ -55,7 +55,9 @@ python3 -B tools/import_later_days.py ~/Downloads --godot /Applications/Godot.ap
 - endings.json 使用路線加 _good 或 _bad，例如 wealth_good。
 - ui.json 管理祭壇的動態文字，day 依序保留 %d、%d、%s。固定按鈕文字在各場景。
 
-例如要修改財慾第二天出現負向結果時的夢境，在 dreams.json 找到 wealth → "2" → negative，替換該物件的 dialogue 陣列。依序新增每句，speaker 可為空字串，text 不可空白。每句可指定 background 與 portrait，未填就清除該圖。
+財慾第二天夢境使用獨立匯入器。將「財慾線_DAY2夢境.csv」放入同一資料夾後執行 `python3 -B tools/import_wealth_dream.py ~/Downloads --godot /Applications/Godot.app/Contents/MacOS/Godot`，同步到 dreams.json 的 wealth → "2"。
+
+尚未同步的夢境可以以下列格式編輯。依序新增每句，speaker 可為空字串，text 不可空白。每句可指定 background 與 portrait，未填就清除該圖。
 
 ```json
 {

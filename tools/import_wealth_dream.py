@@ -6,18 +6,10 @@ from pathlib import Path
 from import_later_days import ROOT, branch, read, sync_catalog
 
 
-def marked_rows(directory):
-    for row in read(directory, "財慾線_DAY2夢境"):
-        if not any(row[:4]):  # Ignore standalone editorial notes.
-            continue
-        if row[3] in ("【白線】", "【黑線】"):
-            # This sheet marks the first spoken line instead of a separate heading.
-            yield ["", row[3][1:-1], "", "", ""]
-        yield row
-
-
 def import_dream(directory, godot):
-    parts = branch("wealth_dream_2", marked_rows(directory), (5, 15, 14))
+    # Skip standalone editorial notes.
+    rows = (row for row in read(directory, "財慾線_DAY2夢境") if any(row[:4]))
+    parts = branch("wealth_dream_2", rows, (5, 15, 14))
     lines = [line for group in parts.values() for line in group]
     if any(line["scene"] != "彩券行" for line in lines[1:]):
         raise ValueError("Check lottery shop scene boundaries")

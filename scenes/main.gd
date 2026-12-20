@@ -20,8 +20,6 @@ const MUSIC_CUES := {
 	"lust_dream_3_positive_15": MEMORY,
 	"power_dream_2_negative_11": THREAT,
 	"power_dream_3_positive_10": MEMORY,
-	"power_dream_3_positive_22": CONFLICT,
-	"power_dream_3_positive_27": MEMORY,
 	"power_dream_3_negative_07": THREAT,
 	"power_ending_negative_05": THREAT,
 }

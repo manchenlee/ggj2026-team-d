@@ -115,8 +115,11 @@ func _valid_later_days() -> bool:
 		for key in keys:
 			if not _identified_dialogue({"dialogue": common.get(key)}):
 				return _invalid("later_days/common/" + day + "/" + key)
-	for route in GameManager.STORY_ROUTES:
-		for event in ["reality_2", "dream_2", "reality_3", "dream_3", "ending"]:
+	for route in GameManager.ROUTES:
+		var events := ["reality_2", "reality_3"]
+		if route in GameManager.STORY_ROUTES:
+			events.append_array(["dream_2", "dream_3", "ending"])
+		for event in events:
 			var parts := _child(_child(later, route), event)
 			for key in ["intro", "positive", "negative"]:
 				var lines: Variant = parts.get(key)

@@ -6,11 +6,12 @@ from pathlib import Path
 
 from import_prologue import ROOT, sync_catalog
 
-# Number of spoken lines before the first branch, then white and black.
+# Counts per route (lust, power, wealth): shared intro, white, black.
+# Wealth DAY2 dream uses import_wealth_dream.py and the daily dream table.
 SHEETS = {
-    "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9)),
+    "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
-    "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 25)),
+    "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 25), (11, 2, 7)),
     "dream_3": ("DAY3夢境", (5, 30, 19), (2, 34, 21)),
     "ending": ("DAY4結局", (0, 19, 19), (2, 18, 15)),
 }
@@ -52,12 +53,15 @@ def branch(prefix, rows, counts):
     for row in rows:
         if not any(row):
             continue
-        if row[1] in ("白線", "黑線"):
-            current = "positive" if row[1] == "白線" else "negative"
+        # Some sheets mark the first spoken line in column D instead of a heading.
+        heading = row[1] in ("白線", "黑線")
+        if heading or row[3] in ("【白線】", "【黑線】"):
+            marker = row[1] if heading else row[3][1:-1]
+            current = "positive" if marker == "白線" else "negative"
             if current in parts:
                 raise ValueError(f"{prefix}: duplicate {current}")
             parts[current] = []
-        else:
+        if not heading:
             parts[current].append(row)
     if list(parts) != ["intro", "positive", "negative"] or tuple(map(len, parts.values())) != counts:
         raise ValueError(f"{prefix}: check branch markers and line counts, expected {counts}")
@@ -95,9 +99,12 @@ def common(rows):
 
 def import_story(directory, godot):
     story = {"common": common(read(directory, "每天的共同事件"))}
-    for route, name, index in [("lust", "愛慾線_", 1), ("power", "權慾線_", 2)]:
+    routes = [("lust", "愛慾線_"), ("power", "權慾線_"), ("wealth", "財慾線_")]
+    for index, (route, name) in enumerate(routes, 1):
         story[route] = {}
         for section, spec in SHEETS.items():
+            if index >= len(spec):
+                continue
             rows = read(directory, name + spec[0])
             story[route][section] = branch(f"{route}_{section}", rows, spec[index])
     lines = [line for group in story.values() for event in group.values()

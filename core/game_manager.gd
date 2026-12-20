@@ -108,7 +108,7 @@ func finish_dialogue(source: Phase) -> void:
 			else:
 				_enter(Phase.MIRACLE)
 		Phase.WAKE:
-			_enter(Phase.REALITY if route in STORY_ROUTES else Phase.MIRACLE)
+			_enter(Phase.REALITY)
 		Phase.REALITY:
 			_next_day()
 		Phase.ENDING:
