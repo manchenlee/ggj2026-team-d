@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/narrative_curtain.gd" id="curtain"]
+
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close.png" id="close"]
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close_hover.png" id="close_hover"]
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close_pressed.png" id="close_pressed"]
@@ -97,6 +99,14 @@ mouse_filter = 2
 
 [node name="portrait" parent="." instance=ExtResource("portrait")]
 unique_name_in_owner = true
+
+[node name="curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("curtain")
 
 [node name="reveal" type="Control" parent="."]
 unique_name_in_owner = true

@@ -8,6 +8,7 @@ const ROUTE_MUSIC := {
 	"wealth": preload("res://assets/audio/bgm/yume_no_youna_jikan.ogg"),
 	"power": preload("res://assets/audio/bgm/noel.ogg"),
 }
+const TITLE_MUSIC := preload("res://assets/audio/bgm/antan.ogg")
 const DAILY_MUSIC := preload("res://assets/audio/bgm/asa_no_machinami.ogg")
 
 const DIVINATION_MUSIC := preload("res://assets/audio/bgm/dark_slow_to_beat.ogg")
@@ -173,7 +174,7 @@ func _update_music() -> void:
 	var track: AudioStream
 	match game.phase:
 		PHASE.TITLE:
-			track = null
+			track = TITLE_MUSIC
 		PHASE.PROLOGUE_BRANCH:
 			track = DIVINATION_MUSIC if game.prologue_action == "cast" else THREAT
 		PHASE.REQUEST_OFFERING:

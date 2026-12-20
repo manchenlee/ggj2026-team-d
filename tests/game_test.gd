@@ -6,6 +6,7 @@ const PHASE := GameManager.Phase
 var main: Node
 var game: GameManager
 var failures := 0
+var filter_checks := preload("res://tests/filter_checks.gd").new(self)
 
 
 func _initialize() -> void:
@@ -86,6 +87,8 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	):
 		expected = ""
 		_check(not main.get_node("narrative/%portrait").visible, "White screen hides portrait")
+	elif id.begins_with("lust_dream_3_negative_"):
+		expected = "park"
 	elif id.begins_with("lust_dream_2_negative_"):
 		expected = "dream_d2_lust_negative"
 	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
@@ -112,6 +115,8 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 
 func _test_music_fade() -> void:
 	main.music_fade_duration = 0.3
+	main._play_music(null)
+	await create_timer(0.4).timeout
 	main._play_music(main.DAILY_MUSIC)
 	var first: AudioStreamPlayer = main.music_player
 	_check(is_zero_approx(first.volume_linear), "Music starts silent")
@@ -144,28 +149,6 @@ func _check_music(track: String) -> void:
 	var player: AudioStreamPlayer = main.music_player
 	_check(player.playing and player.stream.loop, "Looping music " + track)
 	_check(player.stream.resource_path.ends_with("/%s.ogg" % track), "Playing " + track)
-
-
-func _check_background_filter(id: String) -> void:
-	var overlay: ColorRect = main.get_node("narrative/%ending_filter")
-	var step := id.get_slice("_", 3).to_int() if id.begins_with("power_ending_negative_") else 0
-	var intro := id in ["power_ending_intro_01", "power_ending_intro_02"]
-	if id in ["power_ending_positive_01", "power_ending_negative_01"]:
-		_check(not main.get_node("narrative/%previous_art").visible, "No hidden backdrop flash")
-	var dream_step := (
-		id.get_slice("_", 4).to_int() if id.begins_with("power_dream_2_negative_") else 0
-	)
-	if dream_step >= 16:
-		# Rapid clicks can advance the dialogue while the shadow is fading.
-		return
-	var shadow := dream_step >= 11
-	_check(overlay.visible == (shadow or intro or step >= 5), "Background filter visibility " + id)
-	if intro or step >= 9:
-		_check(overlay.color == Color.BLACK, "Black screen " + id)
-		_check(not main.get_node("narrative/%portrait").visible, "Hide portrait " + id)
-	elif shadow or step >= 5:
-		var tint := overlay.color
-		_check(tint.r > tint.g and tint.r > tint.b and tint.a > 0 and tint.a < 1, "Red tint " + id)
 
 
 func _read(lines: Array, hide_at: String = "") -> void:
@@ -206,7 +189,7 @@ func _read(lines: Array, hide_at: String = "") -> void:
 				_check_music("tetsuya_ake_no_iraira_kibun")
 			"power_ending_negative_05":
 				_check_music("tetsuya_ake_no_iraira_kibun")
-		_check_background_filter(line.get("id", ""))
+		filter_checks.check_line(line.get("id", ""))
 		_check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
@@ -322,6 +305,7 @@ func _test_art_fade() -> void:
 	_check(shadow.visible and shadow.color.a > 0 and shadow.color.a < alpha, "Shadow fading")
 	await create_timer(screen.fade_duration).timeout
 	_check(not shadow.visible, "Shadow fade finished")
+	await filter_checks.check_transitions(screen)
 	screen.free()
 
 
@@ -370,6 +354,7 @@ func _run() -> void:
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
 	for id in main.get_node("sfx").LINE_CUES:
 		_check(main.story.ids.has(id), "Unknown sound cue " + id)
+	_check_music("antan")
 	await _test_music_fade()
 	await _test_art_fade()
 	_test_story_branches()
@@ -956,6 +941,7 @@ func _play(route: String, good: bool) -> void:
 	_check(label.text == lines.back().text.replace("——", ""), ending + " caption")
 	_click(Vector2(50, 50))
 	_check(game.phase == PHASE.TITLE, "Title")
+	_check_music("antan")
 
 
 func _expected_branch(parts: Dictionary, result: String) -> Array:

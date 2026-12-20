@@ -66,7 +66,7 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	var first_id: String = dialogue.front().get("id", "")
 	%reveal.visible = first_id in ["prologue_burn_fear", "prologue_eat_hunger"]
 	%reveal.modulate.a = 1.0
-	%ending_filter.hide()
+	%curtain.reset()
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
 	_dream_art_cue = ""
@@ -115,6 +115,7 @@ func _show_line() -> void:
 		%reveal.hide()
 	_show_words(line.text, id)
 	_show_art(line, id)
+	%curtain.show_line(id, temple_shadow, fade_duration)
 	match id:
 		"power_dream_2_negative_16":
 			_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -140,6 +141,8 @@ func _show_art(line: Dictionary, id: String) -> void:
 	if not background:
 		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
 	if %dream_background.visible:
+		if id.begins_with("lust_dream_3_negative_") and not background:
+			background = SCENE_ART["公園"]
 		if DREAM_ART_CUES.has(id):
 			_dream_art_cue = id
 		_crossfade(%dream_art, DREAM_ART_CUES.get(_dream_art_cue, background))
