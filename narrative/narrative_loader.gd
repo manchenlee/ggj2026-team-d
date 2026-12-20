@@ -4,6 +4,7 @@ extends RefCounted
 var prologue: Dictionary
 var day_one: Dictionary
 var day_two_wake: Dictionary
+var later: Dictionary
 var dreams: Dictionary
 var miracles: Dictionary
 var endings: Dictionary
@@ -26,11 +27,51 @@ func daily(table: Dictionary, game: GameManager) -> Dictionary:
 	return table[game.route][str(game.day)][game.result]
 
 
+func offering_lines(game: GameManager) -> Array:
+	if game.day == 1:
+		if game.phase == GameManager.Phase.REQUEST_OFFERING:
+			return day_one.intro.dialogue
+		var branch: Array = day_one[game.offering].dialogue
+		if game.phase == GameManager.Phase.PRESENT_OFFERING:
+			return branch.slice(0, 1)
+		return branch.slice(1) + day_one.bedtime.dialogue
+	var common: Dictionary = later.common[str(game.day)]
+	if game.phase == GameManager.Phase.REQUEST_OFFERING:
+		return common.intro
+	if game.phase == GameManager.Phase.PRESENT_OFFERING:
+		return common[game.offering + "_before"]
+	var bedtime: Array = common.bedtime if game.day == 2 else common[game.result]
+	return common[game.offering + "_after"] + bedtime
+
+
+func route_lines(game: GameManager, event: String, result: String) -> Array:
+	var parts: Dictionary = later[game.route][event]
+	var lines: Array = parts.intro + parts[result]
+	var selected := []
+	for line in lines:
+		if not line.has("requires_reality_2") or line.requires_reality_2 == game.history[0]:
+			selected.append(line)
+	return selected
+
+
+func dream_lines(game: GameManager) -> Array:
+	if game.route in GameManager.STORY_ROUTES and game.day in [2, 3]:
+		return route_lines(game, "dream_" + str(game.day), game.result)
+	return daily(dreams, game).dialogue
+
+
+func ending_lines(game: GameManager) -> Array:
+	if game.route in GameManager.STORY_ROUTES:
+		return route_lines(game, "ending", game.ending_result())
+	return endings[game.ending_id()].dialogue
+
+
 func load_all() -> bool:
 	ids.clear()
 	prologue = _read("prologue")
 	day_one = _read("day_one")
 	day_two_wake = _read("day_two_wake")
+	later = _read("later_days")
 	dreams = _read("dreams")
 	miracles = _read("miracles")
 	endings = _read("endings")
@@ -44,7 +85,7 @@ func load_all() -> bool:
 		return _invalid("prologue")
 	if not _identified_dialogue(day_two_wake):
 		return _invalid("day_two_wake")
-	return _load_day_one() and _valid_routes()
+	return _load_day_one() and _valid_later_days() and _valid_routes()
 
 
 func _load_day_one() -> bool:
@@ -58,6 +99,29 @@ func _load_day_one() -> bool:
 		if not dreams.has(route) or not dreams[route] is Dictionary:
 			return _invalid("dreams/" + route)
 		dreams[route]["1"] = {"positive": day_one[route], "negative": day_one[route]}
+	return true
+
+
+func _valid_later_days() -> bool:
+	for day in ["2", "3"]:
+		var common := _child(_child(later, "common"), day)
+		var keys := ["intro", "good_before", "good_after", "bad_before", "bad_after"]
+		keys.append_array(["bedtime"] if day == "2" else ["wake", "positive", "negative"])
+		for key in keys:
+			if not _identified_dialogue({"dialogue": common.get(key)}):
+				return _invalid("later_days/common/" + day + "/" + key)
+	for route in GameManager.STORY_ROUTES:
+		for event in ["reality_2", "dream_2", "reality_3", "dream_3", "ending"]:
+			var parts := _child(_child(later, route), event)
+			for key in ["intro", "positive", "negative"]:
+				var lines: Variant = parts.get(key)
+				if key == "intro" and lines is Array and lines.is_empty():
+					continue
+				if not _identified_dialogue({"dialogue": lines}):
+					return _invalid("later_days/" + route + "/" + event + "/" + key)
+				for line in lines:
+					if line.get("requires_reality_2", "") not in GameManager.RESULTS + [""]:
+						return _invalid(line.id)
 	return true
 
 

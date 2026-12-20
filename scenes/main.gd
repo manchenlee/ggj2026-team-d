@@ -68,7 +68,11 @@ func _on_dialogue_completed(source: GameManager.Phase) -> void:
 
 
 func _on_game_changed() -> void:
-	if game.phase in [PHASE.DREAM, PHASE.WAKE] or (game.phase == PHASE.MIRACLE and game.day > 1):
+	if (
+		game.phase in [PHASE.DREAM, PHASE.WAKE]
+		or (game.phase == PHASE.MIRACLE and game.day > 2)
+		or (game.phase == PHASE.ENDING and $narrative.source == PHASE.DREAM and $narrative.visible)
+	):
 		# Keep the first line of dialogue paused until the curtain clears.
 		$narrative.process_mode = Node.PROCESS_MODE_DISABLED
 		$black_fade.play(_render)
@@ -94,6 +98,7 @@ func _render() -> void:
 			PHASE.OFFERING_REPLY,
 			PHASE.DREAM,
 			PHASE.WAKE,
+			PHASE.REALITY,
 			PHASE.ENDING
 		]
 	)
@@ -118,33 +123,46 @@ func _render() -> void:
 			if branch.back().get("id") in BAD_END_IDS:
 				branch = branch.slice(0, -1)
 			$narrative.play(branch, game.phase)
-		PHASE.REQUEST_OFFERING:
-			$narrative.play(story.day_one.intro.dialogue, game.phase)
-		PHASE.PRESENT_OFFERING:
-			$narrative.play(story.day_one[game.offering].dialogue.slice(0, 1), game.phase)
-		PHASE.OFFERING_REPLY:
-			var reply: Array = story.day_one[game.offering].dialogue.slice(1)
-			$narrative.play(reply + story.day_one.bedtime.dialogue, game.phase)
+		PHASE.REQUEST_OFFERING, PHASE.PRESENT_OFFERING, PHASE.OFFERING_REPLY:
+			$narrative.play(story.offering_lines(game), game.phase)
 		PHASE.DREAM:
 			var backdrop: Texture2D = DAY_ONE_BACKGROUNDS.get(game.route) if game.day == 1 else null
-			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase, backdrop)
+			$narrative.play(story.dream_lines(game), game.phase, backdrop)
 		PHASE.WAKE:
-			$narrative.play(story.day_two_wake.dialogue, game.phase)
+			var wake: Array = (
+				story.day_two_wake.dialogue if game.day == 1 else story.later.common["3"].wake
+			)
+			$narrative.play(wake, game.phase)
+		PHASE.REALITY:
+			var event := "reality_" + str(game.day + 1)
+			$narrative.play(story.route_lines(game, event, game.result), game.phase)
 		PHASE.MIRACLE:
 			$altar.display_objects(
 				story.daily(story.miracles, game).objects, game.config.replace_miracles
 			)
 		PHASE.ENDING:
-			$narrative.play(story.endings[game.ending_id()].dialogue, game.phase)
+			$narrative.play(story.ending_lines(game), game.phase)
 
 
 func _update_music() -> void:
 	var track: AudioStream
 	if game.day == 1 and game.phase == PHASE.DREAM:
 		track = DAY_ONE_MUSIC.get(game.route)
-	elif game.day == 1 and game.phase in [PHASE.WAKE, PHASE.MIRACLE]:
+	elif game.day == 1 and game.phase in [PHASE.WAKE, PHASE.REALITY, PHASE.MIRACLE]:
 		track = DAY_TWO_MORNING
-	elif game.day == 2 and game.phase in [PHASE.OFFERING, PHASE.DIVINATION]:
+	elif (
+		game.day == 2
+		and (
+			game.phase
+			in [
+				PHASE.REQUEST_OFFERING,
+				PHASE.OFFERING,
+				PHASE.PRESENT_OFFERING,
+				PHASE.DIVINATION,
+				PHASE.OFFERING_REPLY
+			]
+		)
+	):
 		track = DAY_TWO_MORNING
 	var player: AudioStreamPlayer = $bgm
 	if player.stream == track:

@@ -21,7 +21,7 @@
     "dialogue": [
       {
         "id": "day_one_good_chocolate",
-        "text": "東翻西找，翻出一小顆有點融化的巧克力給祂",
+        "text": "東翻西找，翻出一小顆有點融化的巧克力給祂。",
         "scene": "神明廳",
         "speaker": "我",
         "cue": "(供品的文字想變色)選完之後開始擲筊"
@@ -60,7 +60,7 @@
     "dialogue": [
       {
         "id": "day_one_bad_chips",
-        "text": "東翻西找，翻出一包只剩下碎屑的洋芋片 給祂",
+        "text": "東翻西找，翻出一包只剩下碎屑的洋芋片給祂。",
         "scene": "神明廳",
         "speaker": "我",
         "cue": "(供品的文字想變色)選完之後開始擲筊"
@@ -132,184 +132,184 @@
       {
         "id": "day_one_power_opening",
         "text": "……",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
-        "cue": ""
+        "cue": "張開眼睛黑幕淡出"
       },
       {
         "id": "day_one_power_wake",
         "text": "張開眼睛，我發現自己搖搖晃晃坐在半空中，\n直面著澄清的藍天。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_crowd",
-        "text": "放眼望去，從神殿外牆到天邊的山稜全擠滿了人，\n他們極力壓抑興奮，可到了我腳下，仍不禁如沸水鼓譟。",
-        "scene": "戶外",
+        "text": "放眼望去，從神殿外牆到天邊的山稜全擠滿了人。\n他們極力壓抑興奮，可到了我腳下，依然忍不住沸水般的鼓譟。",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_surprise",
         "text": "哎呀？",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_voice",
         "text": "似乎聽見了我的聲音，\n底下陡然歸於寧靜，接著傳來一波波錯落的吆喝──",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_call",
         "text": "「──教主大人！」",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_chant",
         "text": "「教主大人！」「教主大人！！」「教主大人！！！」",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_air",
         "text": "（高處的空氣原來這麼清新啊。）",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_ground",
         "text": "（遙遠的地面上萬頭攢動，大家一邊歡呼，\n一邊焦急地等我的神諭。）",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_authority",
         "text": "（這就是，萬人之上的感覺嗎……）",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_wait",
         "text": "我故意等到最洪亮的嚷聲變得嘶啞，才慢悠悠開口。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_will",
         "text": "各位，我帶著神的意旨來了！",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_echo",
         "text": "我堅定的聲音無比清晰地穿過眾人的喧嘩：",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_journey",
         "text": "汝等千里跋涉來到這邊，\n要嘛是獲了罪的，要嘛是犯了罪的。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_sins",
         "text": "小則不簽聯絡簿，大則在火鍋加芋頭；\n汝等因罪經受的苦難，黑天額全都看在眼裡！",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_witness",
         "text": "沒錯，祂看到了！\n大愛的祂敢於直視、並接納纏身於汝等的污穢。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_regret",
         "text": "所以，別再心懷憾恨！\n獻上虔誠的供奉，讓黑天額包容汝等的罪過吧！",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_creed",
         "text": "這就是黑天額魔神教的使命！黑天額魔神教──",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_praise",
         "text": "「偉大！！！」",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_gifts",
         "text": "歡聲雷動間，信徒爭相向前，匍匐著獻上豪奢的供奉──",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_pottery",
         "text": "請教主大人收下這份陶紅隱園的地契。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "信徒Ａ",
         "cue": ""
       },
       {
         "id": "day_one_power_business",
-        "text": "我國內國外有好幾家天鵝牧場，全都可以轉到教主大人名下！請黑天額寬恕我的罪愆吧！",
-        "scene": "戶外",
+        "text": "我國內國外有好幾家最新型的天鵝牧場，全都可以轉到教主大人名下！請黑天額寬恕我的罪愆吧！",
+        "scene": "神殿",
         "speaker": "信徒Ｂ",
         "cue": ""
       },
       {
         "id": "day_one_power_priest",
         "text": "身前的祭司微笑著攙扶起信徒，命下人將供奉收入倉庫。\n我不經意瞥見那人的臉孔──",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
         "cue": ""
       },
       {
         "id": "day_one_power_familiar",
         "text": "什麼嘛，生著一張令人懷念的臉。\n害我都有點愧疚了呢。",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_memory",
         "text": "不過……是誰來著？",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "我",
         "cue": ""
       },
       {
         "id": "day_one_power_closing",
         "text": "……",
-        "scene": "戶外",
+        "scene": "神殿",
         "speaker": "",
-        "cue": ""
+        "cue": "閉上眼睛黑幕淡入"
       }
     ]
   },
@@ -554,7 +554,7 @@
         "id": "day_one_wealth_handbag",
         "text": "我還記得，昨天我也有看中那款棕色的包包，也幫我刷那件。",
         "scene": "豪華房間",
-        "speaker": "",
+        "speaker": "我",
         "cue": ""
       },
       {

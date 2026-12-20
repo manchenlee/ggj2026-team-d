@@ -57,7 +57,7 @@ def import_day(args):
         "good": section("good", common[2:7], "神明廳"),
         "bad": section("bad", common[7:12], "神明廳"),
         "bedtime": section("bedtime", common[12:], "神明廳"),
-        "power": section("power", read(args.power), "戶外"),
+        "power": section("power", read(args.power), "神殿"),
         "lust": section("lust", read(args.lust), "男公關俱樂部"),
         "wealth": section("wealth", read(args.wealth), "豪華房間"),
     }

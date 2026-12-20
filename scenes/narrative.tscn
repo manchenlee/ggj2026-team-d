@@ -11,6 +11,13 @@
 [ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
 [ext_resource type="PackedScene" path="res://scenes/hand.tscn" id="hand"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/gen_wan_min_2_tw/gen_wan_min_2_tw_regular.otf" id="regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/dialogue_symbols.ttf" id="symbols"]
+
+[sub_resource type="FontVariation" id="dialogue_font"]
+base_font = ExtResource("regular")
+fallbacks = Array[Font]([ExtResource("symbols")])
+
 [sub_resource type="AtlasTexture" id="frame_blocks"]
 atlas = ExtResource("blocks")
 region = Rect2(0, 0, 565, 693)
@@ -128,6 +135,7 @@ mouse_filter = 2
 [node name="words" type="RichTextLabel" parent="dialogue/padding/content"]
 unique_name_in_owner = true
 theme_override_styles/normal = SubResource("dialogue_indent")
+theme_override_fonts/normal_font = SubResource("dialogue_font")
 theme_override_font_sizes/normal_font_size = 40
 horizontal_alignment = 0
 vertical_alignment = 0

@@ -1,0 +1,3790 @@
+{
+  "common": {
+    "2": {
+      "intro": [
+        {
+          "id": "day_2_intro_01",
+          "speaker": "筊杯",
+          "text": "「女人，喜歡你的禮物嗎？要是想實現願望就繼續獻上你的供品吧。」",
+          "scene": "神明廳",
+          "cue": "DAY2供品"
+        }
+      ],
+      "good_before": [
+        {
+          "id": "day_2_good_before_01",
+          "speaker": "筊杯",
+          "text": "「一碗魯肉飯？女人，雖然這比昨天好，但怎麼都如此.....市井氣，配不上我。」",
+          "scene": "神明廳",
+          "cue": "[2選1選擇供品]\n\nDAY2\n→一碗魯肉飯(+白)\n→一碗豬血湯(+黑)"
+        }
+      ],
+      "good_after": [
+        {
+          "id": "day_2_good_after_01",
+          "speaker": "我",
+          "text": "因為我就是個市井小民啊！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_good_after_02",
+          "speaker": "我",
+          "text": "「現在教團錢還不夠多，神明大人再多忍忍吧，以後一定讓你大富大ㄍㄟˋ」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_good_after_03",
+          "speaker": "筊杯",
+          "text": "「ㄍㄟˋ？我才不是GAY！」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_good_after_04",
+          "speaker": "",
+          "text": "說完，筊杯就不再開口了，只見「黑天額魔神教」的信徒默默地增加。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "bad_before": [
+        {
+          "id": "day_2_bad_before_01",
+          "speaker": "筊杯",
+          "text": "「一碗豬血湯？女人，血也要拿來吃，此等穢物，怎配得上我。」",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "bad_after": [
+        {
+          "id": "day_2_bad_after_01",
+          "speaker": "我",
+          "text": "那是你沒品嘗過！吃過了就知道有多好吃。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bad_after_02",
+          "speaker": "我",
+          "text": "「現在教團錢還不夠多，神明大人再多忍忍吧，以後一定讓你大富大ㄍㄟˋ」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bad_after_03",
+          "speaker": "筊杯",
+          "text": "「ㄍㄟˋ？我才不是GAY！」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bad_after_04",
+          "speaker": "",
+          "text": "說完，筊杯就不再開口了，只見「黑天額魔神教」的信徒默默地增加。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "bedtime": [
+        {
+          "id": "day_2_bedtime_01",
+          "speaker": "我",
+          "text": "哇......堅持這麼久，我創辦的「黑天額魔神教」總算有信徒來了！",
+          "scene": "神明廳",
+          "cue": "DAY2供品後吃泡麵"
+        },
+        {
+          "id": "day_2_bedtime_02",
+          "speaker": "我",
+          "text": "祭壇前終於有了除我以外的人，真的是好讓人興奮！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_03",
+          "speaker": "我",
+          "text": "幸福來得太突然， 感覺好不真實......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_04",
+          "speaker": "我",
+          "text": "哎呀！還是吃飯要緊，多虧信徒們的奉獻，今天有錢買泡麵來吃了！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_05",
+          "speaker": "我",
+          "text": "盯著一碗完整的泡麵，不用再一碗分成好幾餐吃，難道，這便是所謂的小確幸？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_06",
+          "speaker": "",
+          "text": "軟硬適中的麵條、剛泡好有些燙嘴的湯汁，組在一起，莫名性感起來，吹出熱氣，一口接一口，把、它、吃、光、光。(啾咪)",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_07",
+          "speaker": "我",
+          "text": "啊嘶——爽！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_08",
+          "speaker": "我",
+          "text": "接待平常少有的一大群信徒，再加上大快朵頤之後，倦意襲來。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_09",
+          "speaker": "我",
+          "text": "周公......上次雖然想把你生吞......活剝，但我......有錢了，今天吃很飽，我們純......下棋......",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_2_bedtime_10",
+          "speaker": "",
+          "text": "如此這般，頓入夢鄉，睡得很香。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ]
+    },
+    "3": {
+      "wake": [
+        {
+          "id": "day_3_wake_01",
+          "speaker": "我",
+          "text": "啊......頭腦昏昏沉沉的，怎麼有睡跟沒睡一樣？\n我又沒跟周公打架。",
+          "scene": "神明廳",
+          "cue": "DAY3  女主醒來後"
+        },
+        {
+          "id": "day_3_wake_02",
+          "speaker": "我",
+          "text": "挖靠，睡到快中午了，我也睡太死了吧，我承認都是月亮惹的禍？\n那樣的月色太美，美夢做太久。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_wake_03",
+          "speaker": "我",
+          "text": "轉開水龍頭，清涼的水潑到臉上，瞬間清醒許多。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "day_3_wake_04",
+          "speaker": "我",
+          "text": "整理好儀容，就繼續今日份的祈求——",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_wake_04b",
+          "speaker": "我",
+          "text": "哇賽！昨天真不是我在作夢，今天也還是有信徒來，甚至有幾個是熟面孔，昨天見過。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_wake_05",
+          "speaker": "我",
+          "text": "咦？桌上這是——",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "intro": [
+        {
+          "id": "day_3_intro_01",
+          "speaker": "",
+          "text": "回過神來，狀似黑天鵝的生物已經消失，筊杯又說話了",
+          "scene": "神明廳",
+          "cue": "DAY3供品"
+        },
+        {
+          "id": "day_3_intro_02",
+          "speaker": "筊杯",
+          "text": "「你的教團現在藉由我的力量越來越強了，把身心都交給我，讓我為你實現一切吧！」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_intro_03",
+          "speaker": "我",
+          "text": "這時候是不是應該擺出JOJO POSE？\n再來一句：搭ㄍㄚˇ口頭哇魯。",
+          "scene": "神明廳",
+          "cue": "跳出供品讓玩家選",
+          "note": "[2選1選擇供品]\n\nDAY3\n→整隻烤鵝(+白)\n→魚翅羹(+黑)"
+        }
+      ],
+      "good_before": [
+        {
+          "id": "day_3_good_before_01",
+          "speaker": "我",
+          "text": "用十二萬分的恭敬，端上一盤整隻已經片好的烤鵝呈上。",
+          "scene": "神明廳",
+          "cue": "DAY3供品【白】"
+        },
+        {
+          "id": "day_3_good_before_02",
+          "speaker": "我",
+          "text": "烤得油亮、酥脆的金黃外皮，鵝油外溢，底下的鵝肉比舌頭還柔嫩。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_before_03",
+          "speaker": "我",
+          "text": "不要問我為什麼知道。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_before_04",
+          "speaker": "筊杯",
+          "text": "「這次終於有合乎我身份的——高級供品了，女人，我吃得很滿足，\n明天就能完成你的願望了，好好睡一晚吧。」",
+          "scene": "神明廳",
+          "cue": "選完之後開始擲茭"
+        }
+      ],
+      "good_after": [
+        {
+          "id": "day_3_good_after_01",
+          "speaker": "我",
+          "text": "聲音聽起來很滿意呢！不枉費我下血本，買了超級貴的好料給他當供品，哼哼<(▱˘◡˘▱)>",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_02",
+          "speaker": "我",
+          "text": "我真棒！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_03",
+          "speaker": "筊杯",
+          "text": "「晚安，大小姐。」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_04",
+          "speaker": "我",
+          "text": "唉呦～竟然知道這個哏！\n啊你的「呀ㄌㄟ呀ㄌㄟ」呢？\n那極具顛覆性的舞呢？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_05",
+          "speaker": "我",
+          "text": "「想看完整版的晚安大小姐。」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_06",
+          "speaker": "筊杯",
+          "text": "「......」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_07",
+          "speaker": "筊杯",
+          "text": "「女人，沒有足夠的額度，妄想超額的服務？」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_08",
+          "speaker": "我",
+          "text": "「......」\n好啦好啦，自給自足可以了吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_good_after_09",
+          "speaker": "我",
+          "text": "「呀ㄌㄟ呀ㄌㄟ，歐馬膩ㄋㄡˇ哪嘎系～」",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "bad_before": [
+        {
+          "id": "day_3_bad_before_01",
+          "speaker": "我",
+          "text": "用十二萬分的恭敬，端上一盅一品魚翅羹呈上。",
+          "scene": "神明廳",
+          "cue": "DAY3供品【黑】"
+        },
+        {
+          "id": "day_3_bad_before_02",
+          "speaker": "我",
+          "text": "頂級高湯慢火熬製，勾芡恰到好處，鹹淡適中，味道淡雅，嚐的是口感，品的是身分。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_before_03",
+          "speaker": "我",
+          "text": "不要問我為什麼知道，你、會、怕～",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_before_04",
+          "speaker": "我",
+          "text": "像我一個普通人，只是魚翅覺得沒什麼味道，除卻食材取得、割下魚鰭殘忍的部分，稀少反倒使其成了逸品。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_before_05",
+          "speaker": "筊杯",
+          "text": "「這次終於有合乎我身份的——高級供品了，女人，我吃得很滿足，\n明天就能完成你的願望了，好好睡一晚吧。」",
+          "scene": "神明廳",
+          "cue": "選完之後開始擲茭"
+        }
+      ],
+      "bad_after": [
+        {
+          "id": "day_3_bad_after_01",
+          "speaker": "我",
+          "text": "聲音聽起來很滿意呢！不枉費我下血本，買了超級貴的好料給他當供品，哼哼<(▱˘◡˘▱)>",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_02",
+          "speaker": "我",
+          "text": "我真棒！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_03",
+          "speaker": "筊杯",
+          "text": "「晚安，大小姐。」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_04",
+          "speaker": "我",
+          "text": "唉呦～竟然知道這個哏！\n啊你的「呀ㄌㄟ呀ㄌㄟ」呢？\n那極具顛覆性的舞呢？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_05",
+          "speaker": "我",
+          "text": "「想看完整版的晚安大小姐。」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_06",
+          "speaker": "筊杯",
+          "text": "「......」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_07",
+          "speaker": "筊杯",
+          "text": "「女人，沒有足夠的額度，妄想超額的服務？」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_08",
+          "speaker": "我",
+          "text": "「......」\n好啦好啦，自給自足可以了吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_bad_after_09",
+          "speaker": "我",
+          "text": "「呀ㄌㄟ呀ㄌㄟ，歐馬膩ㄋㄡˇ哪嘎系～」",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "day_3_positive_01",
+          "speaker": "我",
+          "text": "「夜已深，還有什麼人，讓你這樣醒著數傷痕~」\n我哼著歌，心思卻不在歌上。",
+          "scene": "神明廳",
+          "cue": "DAY3要去睡覺中【白線】"
+        },
+        {
+          "id": "day_3_positive_02",
+          "speaker": "我",
+          "text": "親眼見到「黑天額魔神」的「厲害」，現在倒覺得有些後怕。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_positive_03",
+          "speaker": "我",
+          "text": "萬一，這力量是對我使用，萬一，這力量對我圖謀，我大概會死無葬身之地，默默登出，無人想起。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_positive_04",
+          "speaker": "我",
+          "text": "血糖飆到頂峰，興許，肚皮好久沒如此盡興，鼓鼓地向我打招呼，而我就這樣不敵，眼皮緩緩闔上，去向周公諮商的時間到了！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_positive_05",
+          "speaker": "我",
+          "text": "我的專屬心理諮商師——周公。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_positive_06",
+          "speaker": "我",
+          "text": "睡夢中夢見......",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "day_3_negative_01",
+          "speaker": "我",
+          "text": "「夜已深，還有什麼人，讓你這樣醒著數傷痕~」\n我哼著歌，心思卻不在歌上。",
+          "scene": "神明廳",
+          "cue": "DAY3要去睡覺中【黑線】"
+        },
+        {
+          "id": "day_3_negative_02",
+          "speaker": "我",
+          "text": "親眼見到「黑天額魔神」的「厲害」，現在我難掩興奮！！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_negative_03",
+          "speaker": "我",
+          "text": "第一次有「人」為了我，實現承諾！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_negative_04",
+          "speaker": "我",
+          "text": "興頭上，低頭吻了筊杯，如小鳥輕啄。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_negative_05",
+          "speaker": "我",
+          "text": "血糖飆到頂峰，肚皮好久沒如此盡興，鼓鼓地向我打招呼，而我就這樣，眼皮緩緩闔上，去向周公炫耀的時間到了！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "day_3_negative_06",
+          "speaker": "我",
+          "text": "睡夢中夢見......",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ]
+    }
+  },
+  "lust": {
+    "reality_2": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "lust_reality_2_positive_01",
+          "speaker": "",
+          "text": "咕嚕——",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_02",
+          "speaker": "",
+          "text": "我的肚子發出了雷聲般的叫聲。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_03",
+          "speaker": "我",
+          "text": "啊──怎麼可以在這時候肚子餓啊！對神明大人真不好意思！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_04",
+          "speaker": "我",
+          "text": "神明大人，等我一下，我去找個東西吃就回來。",
+          "scene": "神明廳",
+          "cue": "這邊考慮是否做成場景互動點擊? 點擊桌子下方的區域假裝是抽屜?"
+        },
+        {
+          "id": "lust_reality_2_positive_05",
+          "speaker": "",
+          "text": "我拉開供桌底下放零食的抽屜，餅乾袋是空的，最裡面倒是卡著一顆牛奶糖。",
+          "scene": "神明廳",
+          "cue": "出現道具_牛奶糖"
+        },
+        {
+          "id": "lust_reality_2_positive_06",
+          "speaker": "",
+          "text": "糖紙的顏色都褪了，一邊的紙角還被折得整整齊齊，看起來放了很久。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_07",
+          "speaker": "我",
+          "text": "……奇怪？我有買過這種零食嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_08",
+          "speaker": "",
+          "text": "肚子再度發出轟隆巨響，我只好決定吃這顆糖果。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_09",
+          "speaker": "",
+          "text": "我捏住糖紙的兩端，正要拆開，手卻一下子縮了回來。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_10",
+          "speaker": "我",
+          "text": "……不能吃。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_11",
+          "speaker": "",
+          "text": "這句話脫口而出，連我自己都愣了一下。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_12",
+          "speaker": "",
+          "text": "等等，為什麼不能吃？就一顆糖而已啊。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_13",
+          "speaker": "",
+          "text": "但當我再度嘗試拆開時，糖紙才摩擦發出聲音，我就趕緊把捏皺的角壓平。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_14",
+          "speaker": "",
+          "text": "……不行，寧願餓死也絕不能吃掉這顆。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_15",
+          "speaker": "",
+          "text": "它是……很重要的人給我的。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_positive_16",
+          "speaker": "",
+          "text": "我把牛奶糖小心翼翼收進盒子裡，蓋上蓋子，確認不會有任何讓螞蟻入侵的縫隙，才重新塞回抽屜中。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "lust_reality_2_negative_01",
+          "speaker": "？？？",
+          "text": "教主大人，早安。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_02",
+          "speaker": "",
+          "text": "我抬起頭，看到好幾雙熟悉的手臂。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_03",
+          "speaker": "我",
+          "text": "……咦？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_04",
+          "speaker": "",
+          "text": "最前面的信徒把袖子挽到手肘，正是昨晚替我切肉的那個人。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_05",
+          "speaker": "",
+          "text": "他身後還站著替我倒酒的，以及把外套披到我肩上的人。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_06",
+          "speaker": "我",
+          "text": "等一下，我們是不是有見過……？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_07",
+          "speaker": "信徒",
+          "text": "嗯？沒有喔，教主大人，我們今天是第一次來。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_08",
+          "speaker": "我",
+          "text": "啊、這樣啊，是我認錯了，不好意思。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_09",
+          "speaker": "",
+          "text": "他們朝祭壇低頭祈禱，神情虔誠得不得了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_10",
+          "speaker": "我",
+          "text": "（這畫面……真是養眼美容啊……）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_11",
+          "speaker": "我",
+          "text": "（這真的是神明大人給我的恩賜嗎？未免也太好了吧！）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_12",
+          "speaker": "",
+          "text": "我看得入神，結果不小心打了個噴嚏。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_13",
+          "speaker": "我",
+          "text": "哈啾！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_14",
+          "speaker": "信徒",
+          "text": "教主大人，小心別感冒了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_15",
+          "speaker": "",
+          "text": "祈禱完後的其中一人還將他手上的外套遞給我。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_2_negative_16",
+          "speaker": "",
+          "text": "──而我也順手接了過來。",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ]
+    },
+    "dream_2": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "lust_dream_2_positive_01",
+          "speaker": "",
+          "text": "……",
+          "scene": "公園",
+          "cue": "張開眼睛黑幕淡出"
+        },
+        {
+          "id": "lust_dream_2_positive_02",
+          "speaker": "",
+          "text": "我發現自己走在家附近的人行道上，旁邊有個人，走得跟我一樣慢。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_03",
+          "speaker": "",
+          "text": "經過公園時，我還沒開口，他就停下來了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_04",
+          "speaker": "？？？",
+          "text": "妳還記不記得這個地方？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_05",
+          "speaker": "我",
+          "text": "記得啊！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_06",
+          "speaker": "我",
+          "text": "那座溜滑梯以前是鐵皮的，鞋子踩上去就會發出咚咚咚的聲音。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_07",
+          "speaker": "我",
+          "text": "有一次我爬到最上面後，不敢滑下來。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_08",
+          "speaker": "我",
+          "text": "後來你爬上來陪我，結果我們兩個一起卡在上面，害得後面的小孩不能玩，一直在催。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_09",
+          "speaker": "我",
+          "text": "……所以那天我們最後是怎麼下來的啊？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_10",
+          "speaker": "",
+          "text": "我轉頭想看看他有沒有笑。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_11",
+          "speaker": "",
+          "text": "──夕陽正好照在他臉上，我只看見他攤開手，掌心躺著一顆牛奶糖。",
+          "scene": "公園",
+          "cue": "出現道具_牛奶糖"
+        },
+        {
+          "id": "lust_dream_2_positive_12",
+          "speaker": "我",
+          "text": "欸，跟我今天找到的那顆一樣，連這個角都折過！",
+          "scene": "公園",
+          "cue": "",
+          "note": "if DAY2現實_白 =1",
+          "requires_reality_2": "positive"
+        },
+        {
+          "id": "lust_dream_2_positive_13",
+          "speaker": "我",
+          "text": "這是、牛奶糖……？",
+          "scene": "公園",
+          "cue": "",
+          "note": "if DAY2現實_白 =0",
+          "requires_reality_2": "negative"
+        },
+        {
+          "id": "lust_dream_2_positive_14",
+          "speaker": "",
+          "text": "我才剛接過來，糖紙隨著放到手心時摩擦發出聲響，接著，整顆糖像碎紙一樣散開，從我的指縫飄了出去。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_15",
+          "speaker": "我",
+          "text": "啊、等一下——",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_16",
+          "speaker": "",
+          "text": "我伸手去撈，但等我回過頭，身邊的人已經不見了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_17",
+          "speaker": "",
+          "text": "只有一隻神似黑天鵝的異形人站在溜滑梯前，祂低下頭，連祂羽翼上的眼珠子們也一齊看向我。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_18",
+          "speaker": "黑天額魔神",
+          "text": "妳怎麼跟別的男人走這麼近？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_19",
+          "speaker": "我",
+          "text": "……你看得清楚他的臉嗎？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_20",
+          "speaker": "",
+          "text": "祂沒有回答，背後的滑梯忽然咚了一聲，似乎是用鞋跟表達他的不滿。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_21",
+          "speaker": "黑天額魔神",
+          "text": "妳只有我一個就夠了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_22",
+          "speaker": "",
+          "text": "我把手握緊，剛才那顆糖放在掌心的地方，還殘留著一點溫度。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_positive_23",
+          "speaker": "",
+          "text": "……",
+          "scene": "公園",
+          "cue": "閉上眼睛黑幕淡入"
+        }
+      ],
+      "negative": [
+        {
+          "id": "lust_dream_2_negative_01",
+          "speaker": "",
+          "text": "……",
+          "scene": "女主房間",
+          "cue": "張開眼睛黑幕淡出"
+        },
+        {
+          "id": "lust_dream_2_negative_02",
+          "speaker": "",
+          "text": "再抬起頭時，我還坐在桌前，那碗吃到一半的泡麵也還冒著熱氣。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_03",
+          "speaker": "",
+          "text": "我正要拿起叉子，一隻覆著黑羽的手從旁邊伸過來，把整碗端走了。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_04",
+          "speaker": "我",
+          "text": "欸！我還沒吃完！！給我還來！",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_05",
+          "speaker": "",
+          "text": "我一抬頭，有隻神似黑天鵝的異形人站在桌邊，無法看清他的表情。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_06",
+          "speaker": "",
+          "text": "祂低頭看了看碗裡軟掉的麵，又看了看我。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_07",
+          "speaker": "黑天額魔神",
+          "text": "妳都已經有權有勢了，怎麼還吃這麼寒酸的東西？",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_08",
+          "speaker": "我",
+          "text": "……多虧你的幫忙，今天可是有權有勢到連晚飯都沒空吃了。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_09",
+          "speaker": "我",
+          "text": "祢先把碗還我啦。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_10",
+          "speaker": "",
+          "text": "祂把碗擱到一旁，用翅膀輕輕掃過桌面。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_11",
+          "speaker": "",
+          "text": "──眨眼間，桌上就擺滿了沙拉、牛排、奶油濃湯，還有一盤淋著巧克力的甜點。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_12",
+          "speaker": "我",
+          "text": "……但是這些我也想吃。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_13",
+          "speaker": "",
+          "text": "黑天鵝走到我身後，替我拉開椅子。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_14",
+          "speaker": "黑天額魔神",
+          "text": "請坐，教主大人。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_15",
+          "speaker": "我",
+          "text": "祢倒是也會好好講話嘛，白天怎麼不這樣？",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_16",
+          "speaker": "",
+          "text": "祂沒接話，只把切好的第一塊肉放進我盤裡。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_17",
+          "speaker": "",
+          "text": "我嘗了一口，牛排鮮嫩多汁、彷彿入口即化，我到底有幾年沒吃過這人間美味了？",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_18",
+          "speaker": "",
+          "text": "回過神抬頭，發現祂還站在旁邊。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_19",
+          "speaker": "我",
+          "text": "你也坐啊，這一大桌菜我哪吃得完？",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_20",
+          "speaker": "",
+          "text": "祂這才坐到我對面，甚至還幫我剝好了波士頓龍蝦。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_21",
+          "speaker": "我",
+          "text": "……算祢有誠意，那這塊肉給祢，來、啊──",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_22",
+          "speaker": "",
+          "text": "我們就這樣共度了豐盛的晚餐時光，祂替我添湯，我替祂夾菜。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_23",
+          "speaker": "",
+          "text": "吃到後來，我連祂究竟替我倒水幾次都懶得數了。",
+          "scene": "女主房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_2_negative_24",
+          "speaker": "",
+          "text": "……",
+          "scene": "女主房間",
+          "cue": "閉上眼睛黑幕淡入"
+        }
+      ]
+    },
+    "reality_3": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "lust_reality_3_positive_01",
+          "speaker": "",
+          "text": "供桌上多了一片葉子，在整潔的供桌上看起來十分顯眼。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_02",
+          "speaker": "我",
+          "text": "這樹葉是哪裡來的，窗戶明明沒開呀？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_03",
+          "speaker": "",
+          "text": "我把葉子拿起後，忽然想起昨晚那座公園。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_04",
+          "speaker": "",
+          "text": "──溜滑梯旁邊的那棵樹，葉子似乎跟這片是同一種。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_05",
+          "speaker": "我",
+          "text": "……等一下，那座公園，是不是就在這附近？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_06",
+          "speaker": "",
+          "text": "我跟信徒們說我出去一下。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_07",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_08",
+          "speaker": "",
+          "text": "沿著家旁邊那條巷子走，到了轉角，我本來想右轉，腳卻不聽使喚地先往左拐了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_09",
+          "speaker": "",
+          "text": "巷子盡頭，真的有一座公園。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_10",
+          "speaker": "我",
+          "text": "哇……這座溜滑梯居然還在。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_11",
+          "speaker": "",
+          "text": "我伸手碰了碰滑道，鐵皮被太陽曬得有點燙，我用指節敲了敲了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_12",
+          "speaker": "",
+          "text": "咚咚！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_13",
+          "speaker": "我",
+          "text": "對，就是這個聲音……以前總覺得這聲音很可怕，很像滑梯隨時會垮。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_14",
+          "speaker": "",
+          "text": "我正想著要不要爬上去溜一下，餘光就瞥見樹根旁有個東西閃了一下。",
+          "scene": "公園",
+          "cue": "探索點擊樹下？"
+        },
+        {
+          "id": "lust_reality_3_positive_15",
+          "speaker": "",
+          "text": "我蹲下來撥開泥土，發亮的是一截露在外面的鐵盒邊角，盒蓋上的圖案已經磨得快看不見了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_16",
+          "speaker": "我",
+          "text": "……餅乾鐵盒？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_17",
+          "speaker": "",
+          "text": "我用指甲撬開盒蓋，裡面只有一張照片，用透明袋包得好好的。",
+          "scene": "公園",
+          "cue": "出現物品-主角與青梅竹馬的合照"
+        },
+        {
+          "id": "lust_reality_3_positive_18",
+          "speaker": "",
+          "text": "照片裡，我坐在溜滑梯頂端，兩隻手死抓著扶手。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_19",
+          "speaker": "",
+          "text": "旁邊那個男孩也擠在上面，膝蓋都伸出去了，還回頭朝鏡頭笑。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_20",
+          "speaker": "我",
+          "text": "原來是你……呵呵呵！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_21",
+          "speaker": "",
+          "text": "我忽然想起那天我們是怎麼下來的了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_22",
+          "speaker": "",
+          "text": "──最後是他陪我從梯子一格一格倒退下去。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_23",
+          "speaker": "",
+          "text": "踩到地上時，他塞了一顆牛奶糖給我，說我下樓梯時都沒哭，非常棒。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_24",
+          "speaker": "我",
+          "text": "我當時明明有哭，你還叫我不要跟別人說……",
+          "scene": "公園",
+          "cue": "",
+          "note": "if DAY2現實_白 =1",
+          "requires_reality_2": "positive"
+        },
+        {
+          "id": "lust_reality_3_positive_25",
+          "speaker": "",
+          "text": "我噗哧笑了一聲，想起昨天怎麼也捨不得吃的牛奶糖。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_26",
+          "speaker": "",
+          "text": "前兩天的夢境，把水杯推到我手邊的是他、昨晚陪我走到這裡的也是他。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_27",
+          "speaker": "我",
+          "text": "……難怪我一直覺得，我應該知道你的名字。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_28",
+          "speaker": "",
+          "text": "我把照片翻過來，背面是我小時候的字，歪歪扭扭地寫著我們兩個人的名字。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_positive_29",
+          "speaker": "",
+          "text": "──這一次，我念得出來了。",
+          "scene": "公園",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "lust_reality_3_negative_01",
+          "speaker": "",
+          "text": "供桌上擺著兩張電影票，我才剛拿起來，就聽見有人叫我。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_02",
+          "speaker": "？？？",
+          "text": "女人。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_03",
+          "speaker": "我",
+          "text": "幹嘛？我今天還沒要擲——",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_04",
+          "speaker": "",
+          "text": "我低頭看著筊杯，聲音卻是從背後傳來的。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_05",
+          "speaker": "",
+          "text": "一轉身，我的背就碰到了牆，一隻覆著黑羽的手撐在我耳邊。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_06",
+          "speaker": "",
+          "text": "祂低下頭，那張昨晚還坐在我對面陪我吃飯的臉，現在離我近到有點過分。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_07",
+          "speaker": "我",
+          "text": "……？！祢、祢可以在現實中出現嗎？！！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_08",
+          "speaker": "黑天額魔神",
+          "text": "今天妳只能看著我。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_09",
+          "speaker": "",
+          "text": "我張開嘴，本來想問祂憑什麼，卻始終發不出聲音。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_10",
+          "speaker": "",
+          "text": "倒是先聽見自己的心跳，撲通撲通地無法抑制住高昂的頻率。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_11",
+          "speaker": "我",
+          "text": "……那祢可不可以先後退半步？靠得這麼近，我都要鬥雞眼了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_12",
+          "speaker": "",
+          "text": "祂盯著我看了一會兒，真的退了半步。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_13",
+          "speaker": "黑天額魔神",
+          "text": "電影快開場了，走吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_14",
+          "speaker": "我",
+          "text": "等一下，所以這是約會嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_15",
+          "speaker": "",
+          "text": "……",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_16",
+          "speaker": "",
+          "text": "到了電影院，祂問我要小杯還是大杯爆米花，我說小杯就好。",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_17",
+          "speaker": "",
+          "text": "過了五分鐘，祂抱著一桶比我的頭還大的爆米花回來。",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_18",
+          "speaker": "我",
+          "text": "所以剛才到底問我幹嘛？",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_19",
+          "speaker": "黑天額魔神",
+          "text": "小杯是妳的，這桶是我的。",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_20",
+          "speaker": "",
+          "text": "電影演到一半，伸手進大桶裡吃得最多的人是我。",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_21",
+          "speaker": "",
+          "text": "祂有發現，還把桶子往我這邊挪了一點。",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_22",
+          "speaker": "",
+          "text": "……",
+          "scene": "電影院",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_23",
+          "speaker": "",
+          "text": "看完電影，祂帶我去吃晚餐。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_24",
+          "speaker": "",
+          "text": "店員拉開椅子前，祂已經先一步伸出手，動作跟昨晚夢裡一模一樣。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_25",
+          "speaker": "我",
+          "text": "昨晚搶我泡麵，今天請我看電影、吃晚餐。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_26",
+          "speaker": "",
+          "text": "──祢對祢的信徒都是這樣的喔？",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_27",
+          "speaker": "黑天額魔神",
+          "text": "今天的晚餐不好吃？",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_28",
+          "speaker": "我",
+          "text": "……好吃，還有不要迴避我的問題。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_29",
+          "speaker": "黑天額魔神",
+          "text": "那妳明天有空嗎？",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_30",
+          "speaker": "我",
+          "text": "就說不要迴避我的問題。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_31",
+          "speaker": "",
+          "text": "我咬下一口牛排，頭仍低低的，臉上的熱度卻沒有減退。",
+          "scene": "餐廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_reality_3_negative_32",
+          "speaker": "我",
+          "text": "……晚餐以後有空。",
+          "scene": "餐廳",
+          "cue": ""
+        }
+      ]
+    },
+    "dream_3": {
+      "intro": [
+        {
+          "id": "lust_dream_3_intro_01",
+          "speaker": "",
+          "text": "……",
+          "scene": "公園",
+          "cue": "張開眼睛黑幕淡出"
+        },
+        {
+          "id": "lust_dream_3_intro_02",
+          "speaker": "",
+          "text": "睜開眼睛時，我站在公園入口，天還沒全黑，溜滑梯頂端留著一點夕陽。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_intro_03",
+          "speaker": "",
+          "text": "遠處有兩個人影扭打在一起，一個跌到地上，另一個張開翅膀，掀起一地枯葉。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_intro_04",
+          "speaker": "我",
+          "text": "……等一下，那不是黑天鵝嗎？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_intro_05",
+          "speaker": "",
+          "text": "我沿著小路跑過去。被祂壓在地上的人回過頭，朝我看了一眼。",
+          "scene": "公園",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "lust_dream_3_positive_01",
+          "speaker": "我",
+          "text": "……是你！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_02",
+          "speaker": "",
+          "text": "我喊出他的名字，他愣了一下，魔神趁機一翅膀打過來。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_03",
+          "speaker": "",
+          "text": "他往旁邊一滾，肩膀撞上溜滑梯的支架。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_04",
+          "speaker": "",
+          "text": "咚！",
+          "scene": "公園",
+          "cue": "震動效果？"
+        },
+        {
+          "id": "lust_dream_3_positive_05",
+          "speaker": "",
+          "text": "下個瞬間，魔神倏地朝我飛撲過來！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_06",
+          "speaker": "青梅竹馬",
+          "text": "小心！！！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_07",
+          "speaker": "",
+          "text": "我害怕到腳完全無法動彈，但青梅竹馬仍然飛奔到我面前擋住祂。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_08",
+          "speaker": "",
+          "text": "──接著，我看見祂胸前的羽毛飛起掀開了一角。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_09",
+          "speaker": "我",
+          "text": "筊杯！在祂胸口！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_10",
+          "speaker": "",
+          "text": "他低頭避開揮過來的翅膀，一把扯出那對筊杯。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_11",
+          "speaker": "",
+          "text": "黑天額魔神伸手要搶，他迅速地將筊杯往外丟。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_12",
+          "speaker": "",
+          "text": "筊杯在碰到溜滑梯，發出「咚！」的巨響後，碎落一地。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_13",
+          "speaker": "",
+          "text": "喀啦。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_14",
+          "speaker": "",
+          "text": "黑天額魔神張開嘴，聲音還沒出來，整個身形就散成一陣煙。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_15",
+          "speaker": "",
+          "text": "我趕緊跑到他面前，上上下下檢查他是否有受傷。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_16",
+          "speaker": "我",
+          "text": "讓我看看！你有沒有受傷？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_17",
+          "speaker": "青梅竹馬",
+          "text": "沒事沒事，我毫髮無傷。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_18",
+          "speaker": "",
+          "text": "他拍掉衣服上的灰塵，一副「我怎麼如此大驚小怪的樣子」？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_19",
+          "speaker": "我",
+          "text": "……我在樹下找到我們以前埋的照片了，你以前的頭髮好蠢。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_20",
+          "speaker": "青梅竹馬",
+          "text": "妳那時候還答應過我，下次要一起來玩溜滑梯，記得嗎？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_21",
+          "speaker": "",
+          "text": "我想起來了，那天因為我不服氣，吵著下次要再一起玩溜滑梯，到時候要讓他看著我成功滑下來。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_22",
+          "speaker": "我",
+          "text": "記得啊，你說好下次會在下面等我。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_23",
+          "speaker": "青梅竹馬",
+          "text": "擇日不如撞日，約定就是今天，那我在下面等妳。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_24",
+          "speaker": "",
+          "text": "我爬上梯子，坐在滑道最上面，他果然站在底下，仰著頭看我。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_25",
+          "speaker": "我",
+          "text": "看好了喔，這次我不會怕了！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_26",
+          "speaker": "",
+          "text": "我一鬆手，眨眼就滑到了底，他伸手來接，我起身順勢抱住了他。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_27",
+          "speaker": "我",
+          "text": "接住你了！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_28",
+          "speaker": "青梅竹馬",
+          "text": "應該是我接住妳了吧。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_29",
+          "speaker": "兩人",
+          "text": "……哈哈哈哈哈！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_positive_30",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": "閉上眼睛黑幕淡入"
+        }
+      ],
+      "negative": [
+        {
+          "id": "lust_dream_3_negative_01",
+          "speaker": "",
+          "text": "那張臉還是糊的，我都離他這麼近了，還是連他的樣貌都看不清。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_02",
+          "speaker": "我",
+          "text": "欸……你是昨天那個人嗎？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_03",
+          "speaker": "",
+          "text": "黑影想站起來，手才撐到一半，就被一隻黑翅膀拍回地上。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_04",
+          "speaker": "我",
+          "text": "等一下！你們不要打了！",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_05",
+          "speaker": "黑天額魔神",
+          "text": "才幾天而已，妳來求我，妳的信徒也來求我。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_06",
+          "speaker": "黑天額魔神",
+          "text": "你們每求一次，我就從你們拿走一點元氣，現在，他已經攔不住我了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_07",
+          "speaker": "",
+          "text": "祂用翅膀把黑影按在地上，一道裂痕從那人撐地的指尖往上爬，裡面漏出細細的光。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_08",
+          "speaker": "",
+          "text": "他向我伸出手，嘴唇動了一下，那口型好像在叫我，可是我聽不見。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_09",
+          "speaker": "我",
+          "text": "我是不是……應該知道你的名字？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_10",
+          "speaker": "",
+          "text": "但他還沒放下手，整個人就碎開了。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_11",
+          "speaker": "",
+          "text": "──那些光往上飄，魔神仰起頭，脖子瞬間伸長，把光點吞了下去。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_12",
+          "speaker": "",
+          "text": "我往他剛才倒下的地方看，那裡只剩一片被壓扁的葉子。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_13",
+          "speaker": "我",
+          "text": "……他到底、是誰……？",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_14",
+          "speaker": "",
+          "text": "黑天額魔神走過來，把我抱進懷裡。",
+          "scene": "公園",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_15",
+          "speaker": "",
+          "text": "祂的翅膀從兩側慢慢將我包覆，讓我的的視線只剩下祂的身體和羽翼。",
+          "scene": "黑幕？",
+          "cue": "黑幕淡入"
+        },
+        {
+          "id": "lust_dream_3_negative_16",
+          "speaker": "邪神",
+          "text": "這樣，我們就能永遠在一起了。",
+          "scene": "黑幕？",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_17",
+          "speaker": "",
+          "text": "祂在我耳邊叫了我一聲，用的是一個我從未聽過的暱稱。",
+          "scene": "黑幕？",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_18",
+          "speaker": "",
+          "text": "──但我竟然對此毫無抗拒，甚至愛上他這樣稱呼我……",
+          "scene": "黑幕？",
+          "cue": ""
+        },
+        {
+          "id": "lust_dream_3_negative_19",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": ""
+        }
+      ]
+    },
+    "ending": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "lust_ending_positive_01",
+          "speaker": "",
+          "text": "醒來時，我的手還抱著棉被，像是捨不得與對方分開。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_02",
+          "speaker": "",
+          "text": "我想起昨晚那個擁抱，躺了一會兒才起床。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_03",
+          "speaker": "",
+          "text": "……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_04",
+          "speaker": "",
+          "text": "神明廳的供桌上，那對一黑一白的筊杯不見了，原本的位置放著一對全白的羽翼筊杯。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_05",
+          "speaker": "我",
+          "text": "……是你嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_06",
+          "speaker": "",
+          "text": "我把筊杯捧起來，還沒擲下，掌心就傳來一聲小小的「嗯」。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_07",
+          "speaker": "我",
+          "text": "那你能夠出來嗎？我想跟你再見一面。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_08",
+          "speaker": "青梅竹馬",
+          "text": "像昨晚那樣，大概沒辦法了，我的力量消耗了大半在消滅黑天額魔神上，需要時間恢復。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_09",
+          "speaker": "青梅竹馬",
+          "text": "可是如果妳像這樣找我說話，隨時都可以。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_10",
+          "speaker": "",
+          "text": "這時外頭的門鈴響起，有人正在往裡面探頭。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_11",
+          "speaker": "",
+          "text": "叮咚──",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_12",
+          "speaker": "信徒",
+          "text": "請問教主在家嗎？今天可以問事嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_13",
+          "speaker": "",
+          "text": "我看了一眼手裡的筊杯。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_14",
+          "speaker": "我",
+          "text": "可以，進來吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_15",
+          "speaker": "",
+          "text": "……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_16",
+          "speaker": "",
+          "text": "後來，信徒們都知道，有什麼疑難雜症，只要來到這裡，供桌上的白翼神明會用筊杯回答。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_17",
+          "speaker": "",
+          "text": "等信徒都離開後，我也會把椅子拉到供桌前，用茭杯與他對話。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_18",
+          "speaker": "",
+          "text": "「等你能夠顯現後，我們再一起去公園吧。」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_positive_19",
+          "speaker": "",
+          "text": "——愛慾．白天鵝結局——\n——GOOD END——",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "lust_ending_negative_01",
+          "speaker": "",
+          "text": "醒來時，黑天額魔神坐在我房裡的椅子上。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_02",
+          "speaker": "",
+          "text": "陽光照在祂的黑羽上，祂看起來和昨晚一樣清楚。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_03",
+          "speaker": "我",
+          "text": "……天都亮了，你還在啊？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_04",
+          "speaker": "黑天額魔神",
+          "text": "嗯，吃下他以後，我在這裡待多久都可以。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_05",
+          "speaker": "",
+          "text": "樓下傳來信徒的聲音，我掀開棉被，才剛踩到地上，又被祂塞回床上。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_06",
+          "speaker": "黑天額魔神",
+          "text": "妳再睡一會兒，今天的祈禱，我替妳主持。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_07",
+          "speaker": "",
+          "text": "……",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_08",
+          "speaker": "",
+          "text": "我後來才知道，那天祂也替我打點了所有事情。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_09",
+          "speaker": "",
+          "text": "再後來，連信徒幾點來、要向誰問事、我能不能下樓，全部由祂決定。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_10",
+          "speaker": "",
+          "text": "大多數時候，我待在房裡，樓下有唱詩聲、有人喊「教主大人」，我有時還是會下意識應一聲。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_11",
+          "speaker": "",
+          "text": "門只有在祂想見我的時候才會開，通常是晚餐時光或睡前。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_12",
+          "speaker": "",
+          "text": "甚至有時我已經睡了，祂也會把我叫醒。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_13",
+          "speaker": "黑天額魔神",
+          "text": "女人，今天的祈禱結束了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_14",
+          "speaker": "",
+          "text": "祂進房後，替我把椅子挪好。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_15",
+          "speaker": "",
+          "text": "桌上是兩人份的晚餐，跟每一晚的夢境一樣。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_16",
+          "speaker": "我",
+          "text": "……如果我今天不想見你呢？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_17",
+          "speaker": "",
+          "text": "祂低頭替我擺好叉子，像是沒聽清楚。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_18",
+          "speaker": "黑天額魔神",
+          "text": "今天的晚餐是妳最愛吃的，坐吧。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "lust_ending_negative_19",
+          "speaker": "",
+          "text": "——愛慾．黑天鵝結局——\n——GOOD END（？）——",
+          "scene": "主角房間",
+          "cue": ""
+        }
+      ]
+    }
+  },
+  "power": {
+    "reality_2": {
+      "intro": [
+        {
+          "id": "power_reality_2_intro_01",
+          "speaker": "",
+          "text": "突然，祭壇上的 xphone 響了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_02",
+          "speaker": "我",
+          "text": "哪來的 xphone 啊？我可是連買金漢大餐都覺得奢侈的窮光蛋耶？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_03",
+          "speaker": "",
+          "text": "然而尊嚴敵不過卑賤的好奇心，我心虛按下綠色按鈕。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_04",
+          "speaker": "我",
+          "text": "喂您好，這裡黑天額魔神教教主！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_05",
+          "speaker": "我",
+          "text": "咦市長？您、您找我啊？哎呀，幸會幸會……\n嗯？您是我陶紅隱園的鄰居？說我嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_06",
+          "speaker": "我",
+          "text": "陶紅隱園？嘻……真的？真的嗎？嘿嘿……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_07",
+          "speaker": "我",
+          "text": "嘿嘿神啊黑天額魔神啊我是哪裡這裡是誰我他鴨的直接晉升有房一族還是最名貴的那種嘻嘻嘻根本憋不住笑意",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_08",
+          "speaker": "我",
+          "text": "喔不好意思剛才黑天額在呼喚我。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_intro_09",
+          "speaker": "我",
+          "text": "……您剛說什麼？市中心的公用土地？\n要讓售給黑天額魔神教蓋總部？",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "power_reality_2_positive_01",
+          "speaker": "我",
+          "text": "這、這真是太好了！萬分感謝市長的宅心仁厚！\n願黑天額庇佑您……！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_02",
+          "speaker": "我",
+          "text": "哎呀，最近佈教比較忙啦……之後再給市長拜碼頭啦。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_03",
+          "speaker": "",
+          "text": "一掛斷電話，我興奮得彈了三尺高，旋即以五體投地式咚一聲拜伏在祭壇前。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_04",
+          "speaker": "我",
+          "text": "夢境成真了！\n神啊……您總算垂憐從小追隨您的我了……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_05",
+          "speaker": "我",
+          "text": "這些年來受父母冷落、被同儕孤立，\n幾乎沒有人願意看我一眼──",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_06",
+          "speaker": "我",
+          "text": "（不對，曾經有過正視我的人……\n但是已經不能停下腳步了。）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_07",
+          "speaker": "我",
+          "text": "今天，我聽見了您的回應！\n感謝您賜給我的試煉，讓我得以享受苦盡甘來的此時此刻！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_08",
+          "speaker": "我",
+          "text": "我決定把此生獻給黑天額魔神教，赴湯蹈火在所不辭！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_09",
+          "speaker": "",
+          "text": "我望著祭壇上的壁畫，忍不住咧嘴笑了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_positive_10",
+          "speaker": "我",
+          "text": "（不知道您還打算賜給我多少好東西呢……嘻嘻。）",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "power_reality_2_negative_01",
+          "speaker": "我",
+          "text": "不……比起土地，我更希望為這座城市的人民建立共同的精神寄託。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_02",
+          "speaker": "我",
+          "text": "若能由市府提供場地、民間企業共同出資，興建宗教文化地標，\n想必也能為本市的觀光產業帶來不少助益。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_03",
+          "speaker": "我",
+          "text": "哎呀，最近佈教比較忙啦……之後再給市長拜碼頭啦。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_04",
+          "speaker": "",
+          "text": "一掛斷電話，我索性一屁股坐上祭壇，蹺起二郎腿思忖。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_05",
+          "speaker": "我",
+          "text": "夢境成真了！陶紅隱園到手，\n大家都在呼喊「教主大人」，市長也對我言聽計從……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_06",
+          "speaker": "我",
+          "text": "那對雞翅的力量可真好用呢。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_07",
+          "speaker": "我",
+          "text": "照這個勢頭下去，掌握足以撼動世界的力量，讓世人朝拜於我，想必也是指日可待了吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_08",
+          "speaker": "",
+          "text": "我望向黑天額壁畫。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_2_negative_09",
+          "speaker": "我",
+          "text": "嘻嘻，您也很期待那一天吧？",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ]
+    },
+    "dream_2": {
+      "intro": [
+        {
+          "id": "power_dream_2_intro_01",
+          "speaker": "",
+          "text": "……",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_02",
+          "speaker": "",
+          "text": "今天的神殿也一如既往地熱鬧。\n不過，這回我可不是來激情演講的。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_03",
+          "speaker": "",
+          "text": "兩名信徒抬著一位雙腿癱瘓的年邁男子來到我跟前，\n小心翼翼地將他安置在祭壇下。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_04",
+          "speaker": "信徒",
+          "text": "教主大人……我已經數十年不曾用自己的雙腳走路了。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_05",
+          "speaker": "信徒",
+          "text": "求您垂憐，讓我再體會一次腳踏實地的滋味吧！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_06",
+          "speaker": "我",
+          "text": "哎呀，這有什麼難的呢？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_07",
+          "speaker": "",
+          "text": "我從懷中抽出一根黑天鵝的羽毛，\n煞有介事地在他頭頂揮舞了幾下。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_08",
+          "speaker": "我",
+          "text": "黑天額啊，請讓汝忠實的信徒見證祢的偉大──",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_09",
+          "speaker": "",
+          "text": "語畢，男子的腳趾微微抽動。\n他不可置信地摸了摸自己的雙腿，顫巍巍地撐起身子。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_10",
+          "speaker": "信徒",
+          "text": "……啊！我……我站起來啦！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_11",
+          "speaker": "",
+          "text": "他興奮地在祭壇前來回踱步，\n走著走著竟跑了起來，嚇得兩旁的信徒紛紛走避。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_12",
+          "speaker": "我",
+          "text": "（跑慢一點啊。跌斷腿可就要再來一次了耶。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_13",
+          "speaker": "",
+          "text": "人群中傳來此起彼落的驚嘆聲，\n無數雙熾熱的眼睛齊刷刷地望向我。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_14",
+          "speaker": "我",
+          "text": "（不可思議！這麼了不起的事情，居然是用我的雙手完成的。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_intro_15",
+          "speaker": "我",
+          "text": "我故作玄虛地吸氣，底下的信徒便不約而同地安靜下來。",
+          "scene": "神殿",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "power_dream_2_positive_01",
+          "speaker": "我",
+          "text": "各位，看見了嗎？這就是黑天額魔神的力量！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_02",
+          "speaker": "我",
+          "text": "一輩子的苦難，竟抵不過一份虔誠的供奉！\n世間還有哪尊神明，能如黑天額這般慷慨地接納汝等的罪過呢？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_03",
+          "speaker": "",
+          "text": "「黑天額魔神教！偉大！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_04",
+          "speaker": "",
+          "text": "我笑盈盈地接受眾人的歡呼，\n不知何時，那位面善的祭司已來到我身旁。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_05",
+          "speaker": "祭司？",
+          "text": "恭喜您，教主大人。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_06",
+          "speaker": "我",
+          "text": "嘿嘿，不過是舉手之勞罷了。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_07",
+          "speaker": "",
+          "text": "他望著我笑了。那副笑容莫名令我有些心虛。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_08",
+          "speaker": "我",
+          "text": "……話說回來，你到底是誰啊？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_09",
+          "speaker": "祭司？",
+          "text": "我是您最忠貞的信徒呀。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_10",
+          "speaker": "我",
+          "text": "少來。哪有信徒見了教主不行禮的？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_11",
+          "speaker": "祭司？",
+          "text": "被您發現了。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_12",
+          "speaker": "",
+          "text": "他這才慢條斯理朝我鞠了個躬。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_13",
+          "speaker": "我",
+          "text": "（怎麼連這副惹人厭的模樣都令人懷念啊……）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_14",
+          "speaker": "祭司？",
+          "text": "您從前說的話，總算有人肯聽了呢。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_15",
+          "speaker": "我",
+          "text": "……咦？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_16",
+          "speaker": "祭司？",
+          "text": "既然好不容易有了權力，就牢牢攥在手裡吧。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_17",
+          "speaker": "祭司？",
+          "text": "不必再費心討人喜歡，也不必再向誰證明自己。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_18",
+          "speaker": "祭司？",
+          "text": "從今往後，只要是您做的，就是正確的事。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_19",
+          "speaker": "",
+          "text": "真是個擅長阿諛奉承的傢伙。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_20",
+          "speaker": "",
+          "text": "可不知怎地，聽他這麼說，\n竟遠比聽底下成千上萬的信徒讚頌我來得高興。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_positive_21",
+          "speaker": "",
+          "text": "……",
+          "scene": "神殿",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "power_dream_2_negative_01",
+          "speaker": "我",
+          "text": "各位，看見了嗎？這就是我的力量！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_02",
+          "speaker": "",
+          "text": "「教主大人！」「教主大人萬歲！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_03",
+          "speaker": "我",
+          "text": "（哎唷──我可沒教他們這麼喊喔。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_04",
+          "speaker": "",
+          "text": "方才還在地上爬的男子，如今正跪在我腳下，\n涕淚縱橫地親吻、舔拭我的鞋尖。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_05",
+          "speaker": "我",
+          "text": "（人家一輩子的苦難，只消我揮兩下手就能解決。\n世上哪還有什麼事是我辦不到的啊？）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_06",
+          "speaker": "我",
+          "text": "各位！是誰賜予了你們幸福？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_07",
+          "speaker": "",
+          "text": "「教主大人！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_08",
+          "speaker": "我",
+          "text": "是誰值得你們獻上一生的忠誠？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_09",
+          "speaker": "",
+          "text": "「教主大人！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_10",
+          "speaker": "我",
+          "text": "沒錯！就是我──",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_11",
+          "speaker": "",
+          "text": "「轟隆──！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_12",
+          "speaker": "",
+          "text": "方才還湛藍的青空不知何時積滿了烏雲。\n一道白光直劈而下，將神殿前高聳的教旗攔腰折斷──",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_13",
+          "speaker": "我",
+          "text": "嗚哇！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_14",
+          "speaker": "",
+          "text": "底下頓時亂成一團。\n遠方傳來低沉的雷鳴，像是飢餓巨獸發自喉嚨深處的咕噥。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_15",
+          "speaker": "我",
+          "text": "（該不會是那隻鳥在鬧脾氣吧？\n真小氣。不過是少提了幾次祂的名字嘛。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_16",
+          "speaker": "",
+          "text": "我若無其事地將羽毛收回懷中。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_17",
+          "speaker": "我",
+          "text": "各位莫慌！方才是黑天額為慶賀神跡而施放的天雷！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_18",
+          "speaker": "",
+          "text": "「喔喔喔喔喔──！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_19",
+          "speaker": "我",
+          "text": "（……真好騙。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_2_negative_20",
+          "speaker": "",
+          "text": "……",
+          "scene": "神殿",
+          "cue": ""
+        }
+      ]
+    },
+    "reality_3": {
+      "intro": [],
+      "positive": [
+        {
+          "id": "power_reality_3_positive_01",
+          "speaker": "",
+          "text": "一到神明廳，我便被祭壇上堆積如山的文件和資料夾嚇了一跳。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_02",
+          "speaker": "我",
+          "text": "哇啊！我什麼時候有這麼多公文要批了？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_03",
+          "speaker": "",
+          "text": "我隨手抽出一本資料夾翻閱，\n裡頭爬滿密密麻麻的數字。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_04",
+          "speaker": "我",
+          "text": "土地使用分區變更……容積率……\n真是的，這些東西交給信徒處理就好了嘛。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_05",
+          "speaker": "",
+          "text": "然而，一份蓋滿紅色印章的文件引起了我的注意。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_06",
+          "speaker": "我",
+          "text": "……黑天額魔神教教團中心暨信徒宿舍新建工程？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_07",
+          "speaker": "我",
+          "text": "咦？已經核准了？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_08",
+          "speaker": "",
+          "text": "我迫不及待地攤開夾在文件後頭的建築設計圖。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_09",
+          "speaker": "",
+          "text": "從神殿、講堂、藏書閣到可容納數千人的宿舍，\n甚至連神殿頂端的黑天鵝雕飾都畫得鉅細靡遺。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_10",
+          "speaker": "我",
+          "text": "好大……這些全都要蓋在市中心嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_11",
+          "speaker": "我",
+          "text": "嘻嘻，預計三年內完工……\n屆時附近的捷運站也該改個名字了吧？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_12",
+          "speaker": "",
+          "text": "我從前可是連在公園發放宣教傳單，\n都會被警察伯伯驅趕的呢。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_13",
+          "speaker": "我",
+          "text": "神啊……您可知道我等這一天等了多久嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_14",
+          "speaker": "",
+          "text": "我小心翼翼地將設計圖攤平在祭壇上，\n用指尖反覆描摹神殿的輪廓。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_15",
+          "speaker": "我",
+          "text": "有了這麼氣派的據點，往後就算不出門宣教，\n也會有數不清的人慕名而來吧。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_16",
+          "speaker": "我",
+          "text": "說不定還能蓋一棟美術館，\n讓文青和名流以發揚藝術價值的名義為我護航！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_17",
+          "speaker": "我",
+          "text": "到時候，不論出身、不論貴賤，\n舉目所及皆是黑天額魔神教的信徒……",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_18",
+          "speaker": "我",
+          "text": "（光是想像那副光景，就興奮得渾身發癢……！）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_19",
+          "speaker": "我",
+          "text": "請您再稍候片刻吧。\n我會讓黑天額成為世上最尊貴的名諱！",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_20",
+          "speaker": "",
+          "text": "我細細審視設計圖，感慨油然而生。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_21",
+          "speaker": "我",
+          "text": "（真想給從前窩囊的我看看這副風景……）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_positive_22",
+          "speaker": "我",
+          "text": "（現在的我，還有什麼想要卻得不到的？）",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "power_reality_3_negative_01",
+          "speaker": "",
+          "text": "今天的祭壇格外金光閃閃。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_02",
+          "speaker": "",
+          "text": "我困惑地揉了揉眼，定睛一瞧──",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_03",
+          "speaker": "我",
+          "text": "嗚哇！這不是我嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_04",
+          "speaker": "",
+          "text": "祭壇正中央端坐著一尊我的青銅像，\n兩旁還擺著好幾幅大小不一的肖像畫。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_05",
+          "speaker": "我",
+          "text": "哎呀，把人家畫得這麼漂亮……\n這畫師倒是挺懂得掌握人物神韻的嘛。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_06",
+          "speaker": "",
+          "text": "除此之外，各式週邊琳瑯滿目。印著我臉孔的馬克杯、抱枕、壓克力立牌，\n甚至還有可隨身攜帶的教主御守。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_07",
+          "speaker": "我",
+          "text": "……怎麼連衛生紙上都有我的臉啊？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_08",
+          "speaker": "",
+          "text": "我興致勃勃地把玩起自己的等比例縮小模型，\n這才注意到青銅像底下還壓著一封信。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_09",
+          "speaker": "我",
+          "text": "咦？這不是那家鼎鼎有名的出版社嗎？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_10",
+          "speaker": "我",
+          "text": "「鑒於教主大人傳奇的人生經歷，以及對當代社會的深遠影響……」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_11",
+          "speaker": "我",
+          "text": "「敝社誠摯邀請您授權出版個人自傳……」",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_12",
+          "speaker": "我",
+          "text": "嘻、嘻嘻……\n我的人生居然已經到了值得出自傳的地步啊？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_13",
+          "speaker": "我",
+          "text": "書名就叫《我的奮……》\n不行不行，還是取個平易近人一點的名字好了。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_14",
+          "speaker": "",
+          "text": "我托著下巴，思索有哪些童年往事值得後世傳頌。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_15",
+          "speaker": "我",
+          "text": "（小時候那些破事，稍加潤飾，不就成了偉人必經的磨難嗎？）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_16",
+          "speaker": "我",
+          "text": "（搞不好連當年被老師罰站的地方，都會有信徒特地前去朝聖！）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_17",
+          "speaker": "",
+          "text": "我愈想愈高興，忍不住捧起自己的青銅像親了一口。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_18",
+          "speaker": "我",
+          "text": "嘻嘻，真了不起。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_19",
+          "speaker": "",
+          "text": "我將青銅像放回祭壇正中央，退了幾步端詳。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_20",
+          "speaker": "我",
+          "text": "……嗯？",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_21",
+          "speaker": "",
+          "text": "從這個角度望去，黑天額壁畫上的臉孔，恰巧被我的青銅像遮得嚴嚴實實。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_22",
+          "speaker": "我",
+          "text": "（算了，就擺這兒吧。怪好看的。）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_23",
+          "speaker": "",
+          "text": "我細細端詳青銅像的面容，感慨油然而生。",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_24",
+          "speaker": "我",
+          "text": "（真想給從前窩囊的我看看這副風景……）",
+          "scene": "神明廳",
+          "cue": ""
+        },
+        {
+          "id": "power_reality_3_negative_25",
+          "speaker": "我",
+          "text": "（現在的我，還有什麼想要卻得不到的？）",
+          "scene": "神明廳",
+          "cue": ""
+        }
+      ]
+    },
+    "dream_3": {
+      "intro": [
+        {
+          "id": "power_dream_3_intro_01",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_intro_02",
+          "speaker": "",
+          "text": "教團發展至今，我早已不用親自佈教。\n行政事務也委由信任的幹部辦理。",
+          "scene": "",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "power_dream_3_positive_01",
+          "speaker": "",
+          "text": "今晚，吃完高級壽喜燒，我讓下人洗了廢人澡。\n一進房間，卻看見那眼熟的祭司站在筊杯旁。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_02",
+          "speaker": "我",
+          "text": "你來哀家的房間做什麼？\n大膽刁徒！竟敢隨意觸碰本教的聖物！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_03",
+          "speaker": "祭司？",
+          "text": "急什麼？我又還沒碰。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_04",
+          "speaker": "我",
+          "text": "那不就是打算碰嗎！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_05",
+          "speaker": "祭司？",
+          "text": "您真要我碰，我奉旨碰就是了嘛。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_06",
+          "speaker": "我",
+          "text": "我沒這麼說！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_07",
+          "speaker": "祭司？",
+          "text": "你還想不起來？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_08",
+          "speaker": "",
+          "text": "他突然正經起來反讓我不知所措。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_09",
+          "speaker": "祭司？",
+          "text": "怎麼？難道你還遇過比我欠揍的傢伙啊？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_10",
+          "speaker": "我",
+          "text": "啊！你是──",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_11",
+          "speaker": "",
+          "text": "「如果明天還能見面，再一起玩溜滑梯吧。」",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_12",
+          "speaker": "我",
+          "text": "怎麼會？為什麼你會在這裡？你不是已經……",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_13",
+          "speaker": "我",
+          "text": "……你是來罵我的嗎……？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_14",
+          "speaker": "青梅竹馬",
+          "text": "早說了，我是你最忠貞的信徒。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_15",
+          "speaker": "青梅竹馬",
+          "text": "況且，壯大教團不是你一直掛在嘴邊的夢想嗎？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_16",
+          "speaker": "我",
+          "text": "是沒錯。可是我已經不是當時的我了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_17",
+          "speaker": "青梅竹馬",
+          "text": "正因為不是當時的你，才能走到這裡。\n畢竟那時候的你，真的很弱啊──",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_18",
+          "speaker": "我",
+          "text": "你才弱。弱到小學都沒畢業就死了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_19",
+          "speaker": "青梅竹馬",
+          "text": "對呀。不過現在我跟你一樣，遠比當時來得強喔。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_20",
+          "speaker": "我",
+          "text": "我才不相信呢。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_21",
+          "speaker": "青梅竹馬",
+          "text": "我就知道你會這麼說。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_22",
+          "speaker": "",
+          "text": "他突然抄起筊杯，用尖端扎向自己的心窩──",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_23",
+          "speaker": "我",
+          "text": "你……你幹什麼！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_24",
+          "speaker": "青梅竹馬",
+          "text": "要壓制這東西，燒掉或吃掉都是不管用的……\n只能用這種方法封印它。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_25",
+          "speaker": "青梅竹馬",
+          "text": "反正你現在這麼強。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_26",
+          "speaker": "",
+          "text": "我只能乾看他的身軀化為光點消逝。\n明明掌握了千萬生靈心之所向，卻連重要的人都留不住……",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_27",
+          "speaker": "我",
+          "text": "喂……",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_28",
+          "speaker": "青梅竹馬",
+          "text": "怎麼了？這是最後了喔。",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_29",
+          "speaker": "我",
+          "text": "即使是現在的我，你也願意喜歡嗎？",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_30",
+          "speaker": "",
+          "text": "他坦然笑了，轉頭步入光芒中──",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_31",
+          "speaker": "我",
+          "text": "不、不准小看我！我是全世界最有影響力的人！",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_32",
+          "speaker": "我",
+          "text": "你等著！管他什麼陰曹地府、牛鬼蛇神，\n不論你在哪裡，不論用什麼手段，我都會找到你的！",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_33",
+          "speaker": "我",
+          "text": "我會……找到你……",
+          "scene": "",
+          "cue": "權慾夢3白"
+        },
+        {
+          "id": "power_dream_3_positive_34",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "power_dream_3_negative_01",
+          "speaker": "",
+          "text": "今晚，吃完高級壽喜燒，我讓下人洗了廢人澡。\n一進房間，卻看見有人穿著西裝大剌剌坐在我床上。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_02",
+          "speaker": "我",
+          "text": "大膽刁徒！哀家的床鋪可不是下人休憩的竹蓆！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_03",
+          "speaker": "黑天額魔神",
+          "text": "女人，妳近日過得挺滋潤的嘛。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_04",
+          "speaker": "我",
+          "text": "……啊，是您啊。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_05",
+          "speaker": "我",
+          "text": "（嚇死我了，還以為是哪個不知好歹的信徒。）",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_06",
+          "speaker": "黑天額魔神",
+          "text": "我聽聞，最近的信徒只知教主大人，不知黑天額。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_07",
+          "speaker": "黑天額魔神",
+          "text": "得意忘形的女人啊，妳莫不會忘了今日能有如此成就，全都拜誰所賜？",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_08",
+          "speaker": "我",
+          "text": "哎呀，這話可說的不對了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_09",
+          "speaker": "我",
+          "text": "勞心勞力佈教的是哀家，應付信徒的也是哀家。\n哪像您高枕無憂，成天躺在祭壇上等人餵飯。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_10",
+          "speaker": "黑天額魔神",
+          "text": "呵，有意思。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_11",
+          "speaker": "黑天額魔神",
+          "text": "我欣賞有野心的女人，卻不喜歡不知分寸的女人。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_12",
+          "speaker": "黑天額魔神",
+          "text": "若妳執意僭越，我必會出手處置。這是通知，不是商量──",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_13",
+          "speaker": "我",
+          "text": "噗──哈哈哈哈哈哈！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_14",
+          "speaker": "我",
+          "text": "區區一對雞翅，怎敢對哀家指手畫腳！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_15",
+          "speaker": "我",
+          "text": "那時要不是哀家憐你孤苦，親手擲筊應了你心願，\n你早流落到NONO網購的中秋烤盤上啦！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_16",
+          "speaker": "我",
+          "text": "賦閒的傢伙就老實點，少來添亂！\n哀家還想把你的價值榨得一乾二淨呢！",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_17",
+          "speaker": "",
+          "text": "我滿心期待對方的反唇相譏，\n可出乎意料的是，黑天額竟不為所動。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_18",
+          "speaker": "黑天額魔神",
+          "text": "真是心直口快的女人啊。妳可真討我喜歡。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_19",
+          "speaker": "黑天額魔神",
+          "text": "看在妳如此賣力的份上，我不追究妳今日的無禮。\n畢竟，妳已經做得夠多了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_20",
+          "speaker": "",
+          "text": "祂露出一抹意味深長的微笑，\n我還來不及反應，祂便化為一抹煙消失了。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_negative_21",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": ""
+        }
+      ]
+    },
+    "ending": {
+      "intro": [
+        {
+          "id": "power_ending_intro_01",
+          "speaker": "",
+          "text": "數年過去，黑天額魔神教的據點遍及世界各地。\n就連南極洲的科考站都設有本教的祭壇。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_intro_02",
+          "speaker": "",
+          "text": "黑天額魔神教儼然成了世上第一大教團，\n而我也成了各國政要爭相巴結的對象。",
+          "scene": "",
+          "cue": ""
+        }
+      ],
+      "positive": [
+        {
+          "id": "power_ending_positive_01",
+          "speaker": "",
+          "text": "而今天，正是我引頸期盼的日子──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_02",
+          "speaker": "",
+          "text": "我買下廢棄的港口倉庫，\n花了整整一個月，在地上繪製了半徑兩百公尺的精密魔法陣。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_03",
+          "speaker": "",
+          "text": "排列九百九十九根燭火、宰殺九十九隻牲畜……\n最後，一口氣點燃排成天鵝形狀的血肉供品──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_04",
+          "speaker": "",
+          "text": "魔法陣驟然放出白煙和光束，竄出肉體焚燒的難聞氣味。\n待視界再度清晰，中央出現的正是我魂牽夢縈的那個人──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_05",
+          "speaker": "我",
+          "text": "啊！好久不見……",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_06",
+          "speaker": "",
+          "text": "再會的感動迫著我眼淚奪眶而出。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_07",
+          "speaker": "",
+          "text": "他似乎還搞不清楚狀況，不敢置信地四處張望。\n過了好一會兒才怔然望向我。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_08",
+          "speaker": "青梅竹馬",
+          "text": "這是怎麼回事？",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_09",
+          "speaker": "我",
+          "text": "不是說過了嗎。\n不論用什麼手段，我一定會找到你的。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_10",
+          "speaker": "",
+          "text": "我擦去自前額流下的鮮血，裡頭還摻著肉末。\n唉，當初是想避免儀式失敗才多用了素材，果然還是太嚇人了嗎？",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_11",
+          "speaker": "",
+          "text": "我的腳比頭腦更快行動，迅速朝那人奔去，\n沿途踢翻或燒焦或破碎擋路的人體軀幹。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_12",
+          "speaker": "",
+          "text": "他一時似乎有些膽怯，\n可在我們對上目光後，他無奈地苦笑起來。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_13",
+          "speaker": "青梅竹馬",
+          "text": "你還是這麼任性啊。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_14",
+          "speaker": "",
+          "text": "此時我已來到他面前，淚眼汪汪地朝他傻笑。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_15",
+          "speaker": "我",
+          "text": "畢竟我是全世界最有權勢的人嘛。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_16",
+          "speaker": "",
+          "text": "在數不清生死契闊的夢境之後，\n我們終於再一次實在地握住彼此的手──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_17",
+          "speaker": "我",
+          "text": "復活你，也只是我對世界小小的惡作劇喔。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_positive_18",
+          "speaker": "",
+          "text": "——權慾．白天鵝結局——\n——GOOD END——",
+          "scene": "",
+          "cue": ""
+        }
+      ],
+      "negative": [
+        {
+          "id": "power_ending_negative_01",
+          "speaker": "",
+          "text": "而今天，正是各國信徒引頸期盼的日子──哀家的成神大典！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_02",
+          "speaker": "我",
+          "text": "汝等何其有幸，得以親眼見證一尊神明的誕生！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_03",
+          "speaker": "",
+          "text": "「教主大人！」「教主大人萬歲！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04",
+          "speaker": "我",
+          "text": "從今以後，可得改口稱呼我為神明大人啦！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_05",
+          "speaker": "",
+          "text": "語音剛落，一道巨大的黑影驀然籠罩了整座神殿。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_06",
+          "speaker": "我",
+          "text": "……咦？",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_07",
+          "speaker": "黑天額魔神",
+          "text": "女人，妳做得比我預想的還要出色嘛。",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_08",
+          "speaker": "我",
+          "text": "哎呀，區區雞翅也敢來給哀家──",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_09",
+          "speaker": "",
+          "text": "……",
+          "scene": "",
+          "cue": "畫面轉黑"
+        },
+        {
+          "id": "power_ending_negative_10",
+          "speaker": "我",
+          "text": "奇怪，我怎麼看不見東西了──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_11",
+          "speaker": "",
+          "text": "那日，數十億名信徒親眼見證了神明的誕生。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_12",
+          "speaker": "",
+          "text": "吞下教主的黑天額魔神舒展雙翼，\n左翼向上化為彌黑天色。右翼向下延展為霓綠滄海──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_13",
+          "speaker": "",
+          "text": "祂愜意地打了個飽嗝。",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_14",
+          "speaker": "",
+          "text": "世人甚至來不及向他們的新神獻上供奉，\n世界便迎來了終結──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_15",
+          "speaker": "",
+          "text": "——權慾．黑天鵝結局——\n——BAD END——",
+          "scene": "",
+          "cue": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON。序章、第一天劇本與第二天起床對話已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。已同步序章、三天共同事件、第二天起床、三條第一天夢境，以及愛慾和權慾的第二天至結局。財慾線後續與延長測試天數的內容仍用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
 
 ## 更新序章
 
@@ -35,6 +35,18 @@ python3 -B tools/import_day_two_wake.py wake.csv --godot /Applications/Godot.app
 ```
 
 匯入器依序讀取 A–E 欄的角色、對話、場景、演出和備註。主角房間 15 句、神明廳 9 句，旁白角色名為空字串。增刪或重排時需核對 ROOM 和 ALTAR 的語意 ID。通過 LocalizationSync 逐字核對後才會替換 data/day_two_wake.json。
+
+## 更新第二天至結局
+
+以工作頁原名將「每天的共同事件」、愛慾線與權慾線的 DAY2 現實、DAY2 夢境、DAY3 現實、DAY3 夢境及 DAY4 結局匯出至同一資料夾，共 11 份 CSV。例如「愛慾線_DAY2現實.csv」。
+
+```sh
+python3 -B tools/import_later_days.py ~/Downloads --godot /Applications/Godot.app/Contents/MacOS/Godot
+```
+
+共同事件的第 19–39 列及第 41–88 列由此工具處理。依編劇確認，第 25、26 列在遊戲裡分別由筊杯、我發言。角色欄已修正的 CSV 也可直接匯入。分支以「白線」「黑線」為界，前面的共通台詞只存一次。愛慾線 E 欄的 DAY2 現實條件會轉為 requires_reality_2，其餘演出與備註保留在 cue 和 note。
+
+匯入器依路線、事件、分支及段內順序產生 ID。調整列數時須核對 common 的區間及 SHEETS 的各段句數。LocalizationSync 驗證成功後才會替換 data/later_days.json。台詞維持原字級，測試會列出需人工調整換行的 ID。assets/fonts/dialogue_symbols.ttf 為專案自製的兩個顏文字補充字形（˘、◡）。
 
 ## 劇本
 

@@ -92,6 +92,7 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			_check(displayed.get_parsed_text().replace("\n", "") == expected, line.text)
 		else:
 			_check(displayed.get_parsed_text() == expected, line.text)
+		_check(displayed.get_theme_font_size("normal_font_size") == 40, "Keep dialogue font size")
 		_check(displayed.get_line_count() <= 2, "Two dialogue lines: " + line.text)
 		var speaker: Label = main.get_node("narrative/%speaker")
 		_check(speaker.visible and speaker.text == line.speaker, "Reserve speaker row")
@@ -187,6 +188,7 @@ func _run() -> void:
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
+	_test_story_branches()
 	await _test_prologue()
 	_test_rng()
 	_test_carryover()
@@ -201,6 +203,9 @@ func _run() -> void:
 			for good in [true, false]:
 				await _play(route, good)
 	await _test_debug_jump()
+	main.queue_free()
+	await process_frame
+	await create_timer(0.15).timeout
 	print("12 playthroughs, failures: ", failures)
 	quit(int(failures > 0))
 
@@ -237,6 +242,7 @@ func _test_debug_jump() -> void:
 				)
 				if column > 1:
 					game.offer("good")
+					game.finish_dialogue(PHASE.PRESENT_OFFERING)
 					game.roll()
 					_check(not game.result.is_empty(), "Roll after jump")
 			else:
@@ -277,7 +283,10 @@ func _test_prologue() -> void:
 		var label: Label = fade.get_node("bad_end")
 		_check(fade.visible and not label.visible, "Fade before BAD END")
 		_click(Vector2(50, 50))
-		await create_timer(fade.fade_duration + 0.1).timeout
+		for frame in 120:
+			if label.visible:
+				break
+			await process_frame
 		_check(game.phase == PHASE.PROLOGUE_BRANCH, "Ignore clicks during fade")
 		_check(fade.get_node("curtain").color == Color.BLACK, "Black ending screen")
 		_check(label.is_visible_in_tree() and label.text == "BAD END", "Show BAD END")
@@ -327,7 +336,7 @@ func _test_sequence(choices: Array, chances: Array, updated: Array) -> void:
 			run.offer(choices[i])
 			run.offer("bad" if choices[i] == "good" else "good")
 			_check(run.baseline == before and run.locked_probability == chances[i], "Lock")
-			if i == 0:
+			if i < 3:
 				run.finish_dialogue(PHASE.PRESENT_OFFERING)
 			run.divination.forced_result = forced
 			run.roll()
@@ -335,12 +344,15 @@ func _test_sequence(choices: Array, chances: Array, updated: Array) -> void:
 			_check(run.result == forced and run.history.size() == i + 1, "One result")
 			_check(run.baseline == updated[i], "Baseline day %d" % run.day)
 			run.enter_dream()
-			if run.day == 1:
+			if run.day <= 3:
 				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
-			if run.day == 1:
+			if run.day <= 2:
 				run.finish_dialogue(PHASE.WAKE)
-			run.finish_miracle()
+				run.finish_dialogue(PHASE.REALITY)
+				run.finish_dialogue(PHASE.REQUEST_OFFERING)
+			else:
+				run.finish_miracle()
 		run.finish_dialogue(PHASE.ENDING)
 
 
@@ -387,13 +399,17 @@ func _test_carryover() -> void:
 			run.finish_dialogue(PHASE.PRESENT_OFFERING)
 			run.roll()
 			run.enter_dream()
-			if run.day == 1:
+			if run.day <= 3:
 				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
-			if run.day == 1:
+			if run.day <= 2:
 				run.finish_dialogue(PHASE.WAKE)
-			run.finish_miracle()
+				run.finish_dialogue(PHASE.REALITY)
+				run.finish_dialogue(PHASE.REQUEST_OFFERING)
+			else:
+				run.finish_miracle()
 			run.offer("good")
+			run.finish_dialogue(PHASE.PRESENT_OFFERING)
 			run.roll()
 			positives += int(run.result == "positive")
 			_check(run.baseline == (70 if first == "good" else 50), "Two-day shift")
@@ -409,10 +425,13 @@ func _check_fade(destination: GameManager.Phase) -> void:
 		return
 	_check(curtain.get_global_rect() == main.get_global_rect(), "Full screen curtain")
 	_click(Vector2(50, 50))
-	while fade.visible and curtain.color.a < 1.0:
+	# The tween can round to opaque one frame before its completion callback.
+	var altar := main.get_node("altar") as Control
+	var show_altar := destination == PHASE.MIRACLE
+	while fade.visible and (curtain.color.a < 1.0 or altar.visible != show_altar):
 		await process_frame
 	_check(curtain.color == Color.BLACK, "Fully black at scene change")
-	_check(main.get_node("altar").visible == (destination == PHASE.MIRACLE), "Switch at black")
+	_check(altar.visible == show_altar, "Switch at black")
 	_click(Vector2(50, 50))
 	if fade.visible:
 		await fade.finished
@@ -511,6 +530,9 @@ func _play(route: String, good: bool) -> void:
 	var baseline: float = main.get_node("altar/%good").get_global_rect().end.y
 	_check(baseline < main.get_node("altar/%message").global_position.y, "Offerings above prompt")
 	for day in range(1, game.config.total_days + 1):
+		if day in [2, 3]:
+			_check(game.phase == PHASE.REQUEST_OFFERING, "Request after reality")
+			_read(story.later.common[str(day)].intro)
 		await process_frame
 		await process_frame
 		_check(
@@ -604,12 +626,15 @@ func _play(route: String, good: bool) -> void:
 		game.roll()
 		_check(game.result == "", "Early roll")
 		_press("altar", "bad" if good else "good")
-		if day == 1:
+		if day <= 3:
 			game.roll()
 			_check(game.result == "" and game.phase == PHASE.PRESENT_OFFERING, "Before roll")
 			_check(bar.is_visible_in_tree(), "Bias visible during offering dialogue")
 			_check(not status.is_visible_in_tree(), "Keep altar status out of dialogue")
-			_read(story.day_one[game.offering].dialogue.slice(0, 1))
+			if day == 1:
+				_read(story.day_one[game.offering].dialogue.slice(0, 1))
+			else:
+				_read(story.later.common[str(day)][game.offering + "_before"])
 		_check(bar.is_visible_in_tree(), "Bias visible before roll")
 		game.offer("good" if good else "bad")
 		game.enter_dream()
@@ -657,6 +682,10 @@ func _play(route: String, good: bool) -> void:
 			_read(story.day_one[game.offering].dialogue.slice(1))
 			_check(game.phase == PHASE.OFFERING_REPLY, "Shared bedtime before dream")
 			_read(story.day_one.bedtime.dialogue)
+		elif day <= 3:
+			var common: Dictionary = story.later.common[str(day)]
+			_read(common[game.offering + "_after"])
+			_read(common.bedtime if day == 2 else common[result])
 		await _check_fade(PHASE.DREAM)
 		var bgm: AudioStreamPlayer = main.get_node("bgm")
 		_check(bgm.bus == &"BGM" and AudioServer.get_bus_index(&"SFX") > 0, "Audio buses")
@@ -668,20 +697,30 @@ func _play(route: String, good: bool) -> void:
 			_check(bgm.stream.resource_path.ends_with("/%s.ogg" % tracks[route]), "Dream music")
 			_check(bgm.stream.loop, "Dream music loops")
 			_read(story.day_one[route].dialogue)
+		elif route != "wealth" and day in [2, 3]:
+			_read(_expected_branch(story.later[route]["dream_" + str(day)], result))
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
-			await _check_fade(PHASE.MIRACLE)
-		if day == 1:
+		if day == game.config.total_days and route != "wealth":
+			await _check_fade(PHASE.ENDING)
+			break
+		if day <= 2:
 			await _check_fade(PHASE.WAKE)
 			_check(background.is_visible_in_tree(), "Morning uses altar background")
-			_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
-			_check(bgm.stream == main.DAY_TWO_MORNING, "Morning music starts at wake")
-			_read(story.day_two_wake.dialogue)
-			_check(game.phase == PHASE.MIRACLE and game.result == result, "Wake to miracle")
-			_check(
-				bgm.playing and bgm.stream.resource_path.ends_with("/asa_no_machinami.ogg"),
-				"Morning music"
-			)
+			if day == 1:
+				_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
+				_check(bgm.stream == main.DAY_TWO_MORNING and bgm.playing, "Morning music")
+				_read(story.day_two_wake.dialogue)
+			else:
+				_check(story.later.common["3"].wake.size() == 6, "Six separate DAY3 wake lines")
+				_read(story.later.common["3"].wake)
+			if route != "wealth":
+				_check(game.phase == PHASE.REALITY and game.result == result, "Wake to reality")
+				_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))
+				continue
+		else:
+			await _check_fade(PHASE.MIRACLE)
+		_check(game.phase == PHASE.MIRACLE, "Fallback miracle")
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
 		_check(prompt.text.is_empty(), "No miracle message")
@@ -696,5 +735,39 @@ func _play(route: String, good: bool) -> void:
 		game.finish_miracle()
 	var ending := route + ("_good" if good else "_bad")
 	_check(game.phase == PHASE.ENDING and game.ending_id() == ending, ending)
-	_read(story.endings[ending].dialogue)
+	if route == "wealth":
+		_read(story.endings[ending].dialogue)
+	else:
+		var parts: Dictionary = story.later[route].ending
+		_read(parts.intro + (parts.positive if good else parts.negative))
 	_check(game.phase == PHASE.TITLE, "Title")
+
+
+func _expected_branch(parts: Dictionary, result: String) -> Array:
+	var lines: Array = parts.intro.duplicate()
+	for line in parts[result]:
+		if line.has("note") and line.note.begins_with("if DAY2"):
+			if line.note.ends_with("=1") != (game.history[0] == "positive"):
+				continue
+		lines.append(line)
+	return lines
+
+
+func _test_story_branches() -> void:
+	var story: NarrativeLoader = main.story
+	var font: Font = main.get_node("narrative/%words").get_theme_font("normal_font")
+	for ch in "˘◡":
+		_check(font.has_char(ch.unicode_at(0)), "Offering symbol " + ch)
+	var run := GameManager.new(GameConfig.new())
+	run.route = "lust"
+	run.day = 2
+	for first in GameManager.RESULTS:
+		run.history.assign([first, "positive"])
+		var dream := story.dream_lines(run)
+		_check(dream.size() == 22, "Only one candy line")
+		_check(dream[11].requires_reality_2 == first, "Candy remembers the first roll")
+		var reality := story.route_lines(run, "reality_3", run.result)
+		_check(reality.size() == (29 if first == "positive" else 28), "Conditional memory")
+	run.day = 3
+	run.history.assign(["negative", "negative", "positive"])
+	_check(run.ending_result() == "negative", "Majority differs from final roll")

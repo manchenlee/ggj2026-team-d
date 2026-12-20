@@ -16,12 +16,14 @@ enum Phase {
 	OFFERING_REPLY,
 	DREAM,
 	WAKE,
+	REALITY,
 	MIRACLE,
 	ENDING
 }
 
 const ACTIONS := ["cast", "eat", "burn"]
 const ROUTES := ["lust", "wealth", "power"]
+const STORY_ROUTES := ["lust", "power"]
 const RESULTS := ["positive", "negative"]
 
 var config: GameConfig
@@ -99,9 +101,16 @@ func finish_dialogue(source: Phase) -> void:
 		Phase.OFFERING_REPLY:
 			_enter(Phase.DREAM)
 		Phase.DREAM:
-			_enter(Phase.WAKE if day == 1 else Phase.MIRACLE)
+			if day == config.total_days and route in STORY_ROUTES:
+				_enter(Phase.ENDING)
+			elif day <= 2:
+				_enter(Phase.WAKE)
+			else:
+				_enter(Phase.MIRACLE)
 		Phase.WAKE:
-			_enter(Phase.MIRACLE)
+			_enter(Phase.REALITY if route in STORY_ROUTES else Phase.MIRACLE)
+		Phase.REALITY:
+			_next_day()
 		Phase.ENDING:
 			_enter(Phase.TITLE)
 
@@ -128,7 +137,7 @@ func offer(value: String) -> void:
 	if phase == Phase.OFFERING and value in ["good", "bad"]:
 		offering = value
 		locked_probability = _shifted_baseline(value, config.offering_probability_offset)
-		_enter(Phase.PRESENT_OFFERING if day == 1 else Phase.DIVINATION)
+		_enter(Phase.PRESENT_OFFERING if day <= 3 else Phase.DIVINATION)
 
 
 func roll() -> void:
@@ -140,7 +149,7 @@ func roll() -> void:
 
 func enter_dream() -> void:
 	if phase == Phase.DIVINATION and not result.is_empty():
-		_enter(Phase.OFFERING_REPLY if day == 1 else Phase.DREAM)
+		_enter(Phase.OFFERING_REPLY if day <= 3 else Phase.DREAM)
 
 
 func finish_miracle() -> void:
@@ -149,15 +158,23 @@ func finish_miracle() -> void:
 	if day == config.total_days:
 		_enter(Phase.ENDING)
 	else:
-		day += 1
-		locked_probability = 0
-		offering = ""
-		_enter(Phase.OFFERING)
+		_next_day()
+
+
+func _next_day() -> void:
+	day += 1
+	locked_probability = 0
+	offering = ""
+	_enter(Phase.REQUEST_OFFERING if day <= 3 else Phase.OFFERING)
+
+
+func ending_result() -> String:
+	var good := history.count("positive") > config.total_days * config.positive_ratio_threshold
+	return "positive" if good else "negative"
 
 
 func ending_id() -> String:
-	var good := history.count("positive") > config.total_days * config.positive_ratio_threshold
-	return route + ("_good" if good else "_bad")
+	return route + ("_good" if ending_result() == "positive" else "_bad")
 
 
 func _shifted_baseline(choice: String, amount: int) -> int:
