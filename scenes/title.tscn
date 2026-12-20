@@ -10,7 +10,8 @@ unique_name_in_owner = true
 theme_override_font_sizes/font_size = 94
 theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
 theme_override_constants/outline_size = 10
-text = "黑天額魔神教"
+theme_override_constants/line_spacing = 28
+text = "黑天額魔神教！\n～我的筊杯居然是霸道總裁？！～"
 horizontal_alignment = 1
 vertical_alignment = 1
 

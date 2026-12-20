@@ -3,6 +3,13 @@ extends Control
 signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
+# 每天的共同事件 B4, B9, B50, B63. CSV exports omit rich text colors.
+const RED_OFFERINGS := {
+	"day_one_good_chocolate": "一小顆有點融化的巧克力",
+	"day_one_bad_chips": "一包只剩下碎屑的洋芋片",
+	"day_3_good_before_01": "整隻已經片好的烤鵝",
+	"day_3_bad_before_01": "一品魚翅羹",
+}
 const DREAM_ART_CUES := {
 	"day_one_power_opening": preload("res://assets/backgrounds/dream_d1_power_cg.png"),
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
@@ -106,7 +113,7 @@ func _show_line() -> void:
 		_fade.tween_property(%reveal, "modulate:a", 1.0, fade_duration)
 	elif id in ["prologue_burn_lighter", "prologue_eat_cook"]:
 		%reveal.hide()
-	_show_words(line.text, id == "prologue_intro_devotion")
+	_show_words(line.text, id)
 	_show_art(line, id)
 	match id:
 		"power_ending_negative_05":
@@ -174,7 +181,7 @@ func _fit_emphasis(enabled: bool) -> int:
 	return step
 
 
-func _show_words(text: String, emphasize: bool) -> void:
+func _show_words(text: String, id: String) -> void:
 	var words: RichTextLabel = %words
 	words.clear()
 	# Keep the first authored break and flow subsequent phrases together.
@@ -182,7 +189,9 @@ func _show_words(text: String, emphasize: bool) -> void:
 	if first_break >= 0:
 		text = text.left(first_break + 1) + text.substr(first_break + 1).replace("\n", "")
 	var parts := text.split("！", true, 2)
-	var step := _fit_emphasis(emphasize and parts.size() == 3)
+	var step := _fit_emphasis(id == "prologue_intro_devotion" and parts.size() == 3)
+	var offering: String = RED_OFFERINGS.get(id, "")
+	var start := text.find(offering) if not offering.is_empty() else -1
 	if step > 0:
 		var base := words.get_theme_font_size("normal_font_size")
 		words.add_text(parts[0] + "！")
@@ -194,6 +203,12 @@ func _show_words(text: String, emphasize: bool) -> void:
 		words.add_text(last)
 		words.pop()
 		words.add_text(parts[2].substr(last.length()))
+	elif start >= 0:
+		words.add_text(text.left(start))
+		words.push_color(Color("#cc0000"))
+		words.add_text(offering)
+		words.pop()
+		words.add_text(text.substr(start + offering.length()))
 	else:
 		words.add_text(text)
 	words.scroll_to_line(0)
