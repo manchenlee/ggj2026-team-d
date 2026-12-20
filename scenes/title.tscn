@@ -6,6 +6,10 @@
 custom_minimum_size = Vector2(1240, 0)
 theme_override_constants/separation = 26
 
+[node name="top_spacing" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 26)
+mouse_filter = 2
+
 [node name="heading" type="Label" parent="."]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 94
@@ -14,6 +18,10 @@ theme_override_constants/line_spacing = 28
 text = "黑天額魔神教！\n～我的筊杯居然是霸道總裁？！～"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="button_spacing" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 26)
+mouse_filter = 2
 
 [node name="start" type="Button" parent="."]
 script = ExtResource("text_button")
