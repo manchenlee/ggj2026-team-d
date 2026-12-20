@@ -289,10 +289,13 @@ func _run() -> void:
 			_check(button.get_theme_stylebox(state) is StyleBoxEmpty, button.name + " text only")
 		if button != start:
 			_check(button.get_theme_constant("outline_size") > 10, button.name + " outline")
-	var caption: Label = start.get_node("%start_caption")
-	_check(caption.text == start.text, "Start caption")
-	_check(caption.label_settings.font_color == Color("#292122"), "Start ink color")
-	_check(start.get_theme_constant("outline_size") == 0, "No black Start outline")
+	var art: TextureRect = start.get_node("%title_art")
+	_check(art.texture != null and art.is_visible_in_tree(), "Title artwork")
+	_check(start.self_modulate.a == 0 and start.text == "開始遊戲", "Invisible start button")
+	start.button_down.emit()
+	_check(art.scale.x < 1.0 and art.modulate.r < 1.0, "Title press feedback")
+	start.button_up.emit()
+	_check(art.scale == Vector2.ONE and art.modulate == Color.WHITE, "Title release")
 	start.mouse_entered.emit()
 	await create_timer(0.2).timeout
 	_check(start.scale.x > 1.0 and start.pivot_offset == start.size / 2, "Centered hover")
@@ -303,8 +306,7 @@ func _run() -> void:
 	var subtitle: Label = main.get_node("title").get_node("%subtitle")
 	var title_text := heading.text + "\n" + subtitle.text
 	_check(title_text == ProjectSettings.get_setting("application/config/name"), "Game title")
-	var size_ratio := float(subtitle.label_settings.font_size) / heading.label_settings.font_size
-	_check(absf(size_ratio - 0.55) < 0.01, "Subtitle size")
+	_check(not heading.visible and not subtitle.visible, "Hide previous title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
 	for id in main.get_node("sfx").LINE_CUES:
@@ -801,7 +803,12 @@ func _play(route: String, good: bool) -> void:
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_check_music("dark_slow_to_beat")
-		_press("altar", "roll")
+		if day == 1:
+			_debug_key(KEY_ENTER)
+		elif day == 2:
+			_click(Vector2(50, 50))
+		else:
+			_press("altar", "roll")
 		_check_effect("jiaobei")
 		_check_music("dark_slow_to_beat")
 		_check(main.music_player == offering_music, "Keep offering music through roll")
@@ -824,7 +831,12 @@ func _play(route: String, good: bool) -> void:
 		for picture in blocks.get_children():
 			_check(picture.size == picture.texture.get_size(), "Original block size")
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
-		_press("altar", "proceed")
+		if day == 1:
+			_click(Vector2(50, 50))
+		elif day == 2:
+			_debug_key(KEY_ENTER)
+		else:
+			_press("altar", "proceed")
 		if day == 1:
 			_check(game.phase == PHASE.OFFERING_REPLY, "After roll")
 			_read(story.day_one[game.offering].dialogue.slice(1))

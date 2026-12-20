@@ -78,6 +78,16 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%typewriter.start()
 
 
+func _input(event: InputEvent) -> void:
+	if not %typewriter.accepts_confirm(event):
+		return
+	for button: Button in [%roll, %proceed, %finish]:
+		if button.is_visible_in_tree() and not button.disabled:
+			get_viewport().set_input_as_handled()
+			button.pressed.emit()
+			return
+
+
 func _set_offering(button: Button, label: String, images: Array, day: int) -> void:
 	var index := day - 1
 	var art: Texture2D = images[index] if index >= 0 and index < images.size() else null
