@@ -29,6 +29,7 @@ const AUDITORIUM_LINES := [
 	"lust_reality_3_negative_22",
 ]
 
+@export var temple_shadow := Color(0.25, 0.0, 0.0, 0.65)
 @export_range(1, 20) var emphasis_step := 12
 
 @export_range(0.05, 3.0, 0.05) var fade_duration := 0.6
@@ -53,6 +54,7 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	var first_id: String = dialogue.front().get("id", "")
 	%reveal.visible = first_id in ["prologue_burn_fear", "prologue_eat_hunger"]
 	%reveal.modulate.a = 1.0
+	%ending_filter.hide()
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
 	_dream_art_cue = ""
@@ -90,7 +92,15 @@ func _show_line() -> void:
 		%reveal.hide()
 	_show_words(line.text, id == "prologue_intro_devotion")
 	_show_art(line, id)
-	%portrait.visible = _dream_art_cue.is_empty()
+	match id:
+		"power_ending_negative_05":
+			%ending_filter.color = temple_shadow
+			%ending_filter.show()
+		"power_ending_negative_09":
+			%ending_filter.color = Color.BLACK
+			%ending_filter.show()
+	var blackout: bool = %ending_filter.visible and %ending_filter.color == Color.BLACK
+	%portrait.visible = _dream_art_cue.is_empty() and not blackout
 	if %portrait.visible:
 		%portrait.show_line(line, index == 0)
 

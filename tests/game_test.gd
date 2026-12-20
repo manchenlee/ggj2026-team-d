@@ -109,6 +109,22 @@ func _check_music(track: String) -> void:
 	_check(player.stream.resource_path.ends_with("/%s.ogg" % track), "Playing " + track)
 
 
+func _check_ending_filter(id: String) -> void:
+	var overlay: ColorRect = main.get_node("narrative/%ending_filter")
+	var step := (
+		id.trim_prefix("power_ending_negative_").to_int()
+		if id.begins_with("power_ending_negative_")
+		else 0
+	)
+	_check(overlay.visible == (step >= 5), "Ending filter visibility " + id)
+	if step >= 9:
+		_check(overlay.color == Color.BLACK, "Black screen " + id)
+		_check(not main.get_node("narrative/%portrait").visible, "Hide portrait " + id)
+	elif step >= 5:
+		var tint := overlay.color
+		_check(tint.r > tint.g and tint.r > tint.b and tint.a > 0 and tint.a < 1, "Red tint " + id)
+
+
 func _read(lines: Array, hide_at: String = "") -> void:
 	var holding := not hide_at.is_empty()
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
@@ -131,6 +147,7 @@ func _read(lines: Array, hide_at: String = "") -> void:
 				_check_music("rise_of_will")
 			"power_dream_2_negative_11", "power_ending_negative_05":
 				_check_music("tetsuya_ake_no_iraira_kibun")
+		_check_ending_filter(line.get("id", ""))
 		_check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
