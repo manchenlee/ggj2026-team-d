@@ -341,7 +341,7 @@ func _test_prologue() -> void:
 		var hide_at := "prologue_burn_lighter" if action == "burn" else "prologue_eat_cook"
 		_read(story.branches[action].slice(0, -1), hide_at)
 		var fade := main.get_node("black_fade")
-		var label: Label = fade.get_node("bad_end")
+		var label: Label = fade.get_node("ending_label")
 		_check(fade.visible and not label.visible, "Fade before BAD END")
 		_click(Vector2(50, 50))
 		for frame in 120:
@@ -800,7 +800,21 @@ func _play(route: String, good: bool) -> void:
 		_read(story.endings[ending].dialogue)
 	else:
 		var parts: Dictionary = story.later[route].ending
-		_read(parts.intro + (parts.positive if good else parts.negative))
+		var lines: Array = parts.intro + (parts.positive if good else parts.negative)
+		_read(lines.slice(0, -1))
+		var fade := main.get_node("black_fade")
+		var label: Label = fade.get_node("ending_label")
+		_check(fade.visible and not label.visible, "Fade before ending")
+		_click(Vector2(50, 50))
+		for frame in 120:
+			if label.visible:
+				break
+			await process_frame
+		_check(game.phase == PHASE.ENDING and label.is_visible_in_tree(), ending)
+		_check(fade.get_node("curtain").color == Color.BLACK, "Black ending screen")
+		_check(label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT, "Right aligned")
+		_check(label.text == lines.back().text.replace("——", ""), ending + " caption")
+		_click(Vector2(50, 50))
 	_check(game.phase == PHASE.TITLE, "Title")
 
 

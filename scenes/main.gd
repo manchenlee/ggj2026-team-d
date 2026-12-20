@@ -53,11 +53,16 @@ func _on_debug_jump(route: String, day: int, ending: String) -> void:
 
 
 func _on_dialogue_completed(source: GameManager.Phase) -> void:
+	var caption := ""
 	if source == PHASE.PROLOGUE_BRANCH:
 		var branch: Array = story.prologue.branches[game.prologue_action]
 		if branch.back().get("id") in BAD_END_IDS:
-			$black_fade.show_bad_end()
-			await $black_fade.finished
+			caption = branch.back().text.get_slice("\n", 1).replace("——", "")
+	elif source == PHASE.ENDING and game.route in GameManager.STORY_ROUTES:
+		caption = story.ending_caption(game)
+	if not caption.is_empty():
+		$black_fade.show_ending(caption)
+		await $black_fade.finished
 	game.finish_dialogue(source)
 
 

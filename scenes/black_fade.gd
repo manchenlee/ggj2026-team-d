@@ -22,17 +22,18 @@ func _fade_to(alpha: float) -> void:
 	await tween.finished
 
 
-func show_bad_end() -> void:
+func show_ending(caption: String) -> void:
 	show()
 	await _fade_to(1.0)
-	$bad_end.show()
+	$ending_label.text = caption
+	$ending_label.show()
 
 
 func _input(event: InputEvent) -> void:
 	if visible:
 		get_viewport().set_input_as_handled()
-		if $bad_end.visible and preload("res://scenes/typewriter.gd").is_confirm(event):
-			$bad_end.hide()
+		if $ending_label.visible and preload("res://scenes/typewriter.gd").is_confirm(event):
+			$ending_label.hide()
 			hide()
 			$curtain.color.a = 0.0
 			finished.emit()

@@ -62,8 +62,13 @@ func dream_lines(game: GameManager) -> Array:
 
 func ending_lines(game: GameManager) -> Array:
 	if game.route in GameManager.STORY_ROUTES:
-		return route_lines(game, "ending", game.ending_result())
+		return route_lines(game, "ending", game.ending_result()).slice(0, -1)
 	return endings[game.ending_id()].dialogue
+
+
+func ending_caption(game: GameManager) -> String:
+	var marker: Dictionary = later[game.route].ending[game.ending_result()].back()
+	return marker.text.replace("——", "")
 
 
 func load_all() -> bool:
@@ -119,6 +124,10 @@ func _valid_later_days() -> bool:
 					continue
 				if not _identified_dialogue({"dialogue": lines}):
 					return _invalid("later_days/" + route + "/" + event + "/" + key)
+				if event == "ending" and key != "intro":
+					var marker: Dictionary = lines.back()
+					if not marker.text.contains("結局——\n——") or not marker.text.contains("END"):
+						return _invalid(marker.id)
 				for line in lines:
 					if line.get("requires_reality_2", "") not in GameManager.RESULTS + [""]:
 						return _invalid(line.id)
