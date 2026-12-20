@@ -3,7 +3,7 @@
 在 Godot 的 Audio 面板調整 `default_bus_layout.tres`。BGM 和 SFX 分別控制音樂與音效，兩者都輸出到 Master。
 主場景的 `bgm` 使用 AudioStreamPlayer 和 Stream 播放模式。新增配樂時，先轉成 OGG Vorbis，放入 `assets/audio/bgm/`，在 Import 面板設定 Loop，再更新 `scenes/main.gd` 的曲目與播放時機。新增音效時，將對應場景的 AudioStreamPlayer 指向 SFX。
 
-標題保持靜音。開始遊戲後依階段選曲，同曲跨階段連續播放。回憶與危機依 scenes/main.gd 的 MUSIC_CUES 對白 ID 切入，持續到下一個切換點或階段結束。
+開始遊戲時淡入，回標題時淡出至靜音。換曲時舊曲與新曲同步交叉淡化，預設 0.8 秒，可在主場景根節點的 Music Fade Duration 調整。快速切回仍在淡出的曲目時，從原播放位置恢復音量。開始遊戲後依階段選曲，同曲跨階段連續播放。回憶與危機依 scenes/main.gd 的 MUSIC_CUES 對白 ID 切入，持續到下一個切換點或階段結束。
 
 | 資料夾與時機 | 原始 MP3 | OGG 檔名 |
 | --- | --- | --- |

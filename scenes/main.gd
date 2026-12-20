@@ -27,8 +27,13 @@ const MUSIC_CUES := {
 }
 
 @export var settings: GameConfig = preload("res://config/game_config.tres")
+@export_range(0.1, 5.0, 0.1) var music_fade_duration := 0.8
 var game: GameManager
 var story := NarrativeLoader.new()
+var music_player: AudioStreamPlayer
+var _music_fades: Dictionary[AudioStreamPlayer, Tween] = {}
+
+@onready var _music_gain: float = $bgm.volume_linear
 
 
 func _ready() -> void:
@@ -181,13 +186,46 @@ func _on_line_shown(id: String) -> void:
 
 
 func _play_music(track: AudioStream) -> void:
-	var player: AudioStreamPlayer = $bgm
-	if player.stream == track:
+	if music_player and music_player.stream == track:
 		return
+	if music_player:
+		_fade_music(music_player, 0.0)
+		music_player = null
+	if not track:
+		return
+
+	# Reverse an unfinished fade when fast dialogue returns to the same track.
+	for player in _music_fades:
+		if player.stream == track:
+			music_player = player
+			break
+	if not music_player:
+		music_player = $bgm
+		if _music_fades.has(music_player):
+			music_player = $bgm.duplicate()
+			add_child(music_player)
+		music_player.stream = track
+		music_player.volume_linear = 0.0
+		music_player.play()
+	_fade_music(music_player, _music_gain)
+
+
+func _fade_music(player: AudioStreamPlayer, gain: float) -> void:
+	if _music_fades.has(player):
+		_music_fades[player].kill()
+	var fade := create_tween()
+	_music_fades[player] = fade
+	fade.tween_property(player, "volume_linear", gain, music_fade_duration)
+	if gain == 0.0:
+		fade.tween_callback(_stop_music.bind(player))
+
+
+func _stop_music(player: AudioStreamPlayer) -> void:
+	_music_fades.erase(player)
 	player.stop()
-	player.stream = track
-	if track:
-		player.play()
+	player.stream = null
+	if player != $bgm:
+		player.queue_free()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

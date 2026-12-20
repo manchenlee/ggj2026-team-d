@@ -103,8 +103,29 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 		)
 
 
+func _test_music_fade() -> void:
+	main.music_fade_duration = 0.3
+	main._play_music(main.DAILY_MUSIC)
+	var first: AudioStreamPlayer = main.music_player
+	_check(is_zero_approx(first.volume_linear), "Music starts silent")
+	await create_timer(0.4).timeout
+	var gain := first.volume_linear
+	main._play_music(main.MEMORY)
+	var second: AudioStreamPlayer = main.music_player
+	await create_timer(0.12).timeout
+	_check(first.volume_linear > 0 and first.volume_linear < gain, "Old track fades out")
+	_check(second.volume_linear > 0 and second.volume_linear < gain, "New track fades in")
+	main._play_music(main.DAILY_MUSIC)
+	_check(main.music_player == first, "Reuse fading track")
+	await create_timer(0.4).timeout
+	_check(not is_instance_valid(second) and first.playing, "Only resumed track remains")
+	main._play_music(null)
+	await create_timer(0.4).timeout
+	_check(not first.playing, "Stop after fade to silence")
+
+
 func _check_music(track: String) -> void:
-	var player: AudioStreamPlayer = main.get_node("bgm")
+	var player: AudioStreamPlayer = main.music_player
 	_check(player.playing and player.stream.loop, "Looping music " + track)
 	_check(player.stream.resource_path.ends_with("/%s.ogg" % track), "Playing " + track)
 
@@ -282,6 +303,7 @@ func _run() -> void:
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
+	await _test_music_fade()
 	await _test_art_fade()
 	_test_story_branches()
 	await _test_prologue()
@@ -783,7 +805,7 @@ func _play(route: String, good: bool) -> void:
 			_read(common[game.offering + "_after"])
 			_read(common.bedtime if day == 2 else common[result])
 		await _check_fade(PHASE.DREAM)
-		var bgm: AudioStreamPlayer = main.get_node("bgm")
+		var bgm: AudioStreamPlayer = main.music_player
 		_check(bgm.bus == &"BGM" and AudioServer.get_bus_index(&"SFX") > 0, "Audio buses")
 		var tracks := {
 			"lust": "shallow_night_blue", "wealth": "yume_no_youna_jikan", "power": "noel"
@@ -803,7 +825,10 @@ func _play(route: String, good: bool) -> void:
 			_check(background.is_visible_in_tree(), "Morning uses dialogue background")
 			if day == 1:
 				_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
-				_check(bgm.stream == main.DAILY_MUSIC and bgm.playing, "Morning music")
+				_check(
+					main.music_player.stream == main.DAILY_MUSIC and main.music_player.playing,
+					"Morning music"
+				)
 				_read(story.day_two_wake.dialogue)
 			else:
 				_check(story.later.common["3"].wake.size() == 6, "Six separate DAY3 wake lines")
