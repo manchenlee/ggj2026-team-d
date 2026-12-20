@@ -69,3 +69,5 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 ## 夢境背景
 
 D1 依路線使用 assets/backgrounds/dream_d1_<route>.png。財慾（wealth）使用「財慾夢1.png」，權（power）暫用神殿往下眺望，愛慾（lust）使用正式背景「色慾夢1.png」。D2 起沿用白幕。三張原圖由團隊提供，作者及授權待確認。
+
+除錯版本開啟 `config/game_config.tres` 的 `debug_enabled` 後，可在右上角按 Debug，依路線選 Day 1（請求供品對話）、Day 2 或 Day 3（選供品），也可直接播放好結局或壞結局。跳轉會清除當局進度、祭壇物件及指定結果，機率回到初始值。略過的天數從正向開始交替補入正負結果，直接看結局則使用全正向或全負向紀錄。

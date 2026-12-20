@@ -1,5 +1,6 @@
 extends SceneTree
 
+const MAIN_SCENE := preload("res://scenes/main.tscn")
 const PHASE := GameManager.Phase
 
 var main: Node
@@ -160,7 +161,7 @@ func _test_typewriter() -> void:
 
 func _run() -> void:
 	_test_typewriter()
-	main = preload("res://scenes/main.tscn").instantiate()
+	main = MAIN_SCENE.instantiate()
 	main.settings = main.settings.duplicate()
 	main.settings.debug_enabled = true
 	main.get_node("black_fade").fade_duration = 0.05
@@ -199,8 +200,51 @@ func _run() -> void:
 		for route in GameManager.ROUTES:
 			for good in [true, false]:
 				await _play(route, good)
+	await _test_debug_jump()
 	print("12 playthroughs, failures: ", failures)
 	quit(int(failures > 0))
+
+
+func _test_debug_jump() -> void:
+	var normal := MAIN_SCENE.instantiate()
+	normal.settings = normal.settings.duplicate()
+	normal.settings.debug_enabled = false
+	root.add_child(normal)
+	_check(not normal.has_node("debug_jump"), "Debug menu disabled")
+	normal.game.debug_jump("lust", 2)
+	_check(normal.game.phase == PHASE.TITLE, "Disabled jump ignored")
+	normal.free()
+	var box: VBoxContainer = main.get_node("debug_jump").get_child(0)
+	var toggle: Button = box.get_child(0)
+	var grid: GridContainer = box.get_child(1)
+	for row in range(GameManager.ROUTES.size()):
+		for column in range(1, 6):
+			await process_frame
+			var index: int = main.get_node("narrative").index
+			_click(toggle.get_global_rect().get_center())
+			await process_frame
+			await process_frame
+			_check(grid.visible, "Debug menu opens")
+			_check(main.get_node("narrative").index == index, "Menu preserves dialogue")
+			var button: Button = grid.get_child(row * grid.columns + column)
+			_click(button.get_global_rect().get_center())
+			_check(not grid.visible and game.route == GameManager.ROUTES[row], "Jump route")
+			if column <= 3:
+				_check(game.day == column and game.history.size() == column - 1, "Jump day")
+				_check(
+					game.phase == (PHASE.REQUEST_OFFERING if column == 1 else PHASE.OFFERING),
+					"Day start"
+				)
+				if column > 1:
+					game.offer("good")
+					game.roll()
+					_check(not game.result.is_empty(), "Roll after jump")
+			else:
+				var suffix := "_good" if column == 4 else "_bad"
+				_check(
+					game.phase == PHASE.ENDING and game.ending_id() == game.route + suffix,
+					"Jump ending"
+				)
 
 
 func _debug_key(key: Key) -> void:

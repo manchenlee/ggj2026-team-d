@@ -46,6 +46,34 @@ func _init(settings: GameConfig) -> void:
 func start() -> void:
 	if phase != Phase.TITLE or not config.is_valid():
 		return
+	_reset_run()
+	_enter(Phase.PROLOGUE)
+
+
+func debug_jump(target_route: String, target_day: int, ending := "") -> void:
+	if not OS.is_debug_build() or not config.debug_enabled or not config.is_valid():
+		return
+	if target_route not in ROUTES or target_day not in range(1, config.total_days + 1):
+		return
+	if ending not in ["", "good", "bad"]:
+		return
+	_reset_run()
+	prologue_action = "cast"
+	route = target_route
+	if not ending.is_empty():
+		day = config.total_days
+		history.resize(day)
+		history.fill("positive" if ending == "good" else "negative")
+		_enter(Phase.ENDING)
+		return
+	day = target_day
+	# Alternate skipped rolls so the next roll occupies the correct history slot.
+	for index in range(day - 1):
+		history.append(RESULTS[index % RESULTS.size()])
+	_enter(Phase.REQUEST_OFFERING if day == 1 else Phase.OFFERING)
+
+
+func _reset_run() -> void:
 	prologue_action = ""
 	route = ""
 	day = 1
@@ -54,7 +82,6 @@ func start() -> void:
 	locked_probability = 0
 	history.clear()
 	divination.forced_result = ""
-	_enter(Phase.PROLOGUE)
 
 
 func finish_dialogue(source: Phase) -> void:

@@ -44,7 +44,18 @@ func _ready() -> void:
 	$altar.dream_requested.connect(game.enter_dream)
 	$altar.miracle_finished.connect(game.finish_miracle)
 	set_process_unhandled_key_input(OS.is_debug_build() and settings.debug_enabled)
+	if is_processing_unhandled_key_input():
+		var menu := preload("res://scenes/debug_jump.gd").new()
+		menu.name = "debug_jump"
+		add_child(menu)
+		menu.setup(game, story.ui)
+		menu.jump_requested.connect(_on_debug_jump)
 	_render()
+
+
+func _on_debug_jump(route: String, day: int, ending: String) -> void:
+	$altar.clear_objects()
+	game.debug_jump(route, day, ending)
 
 
 func _on_dialogue_completed(source: GameManager.Phase) -> void:

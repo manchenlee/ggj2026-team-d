@@ -50,6 +50,7 @@ static func is_confirm(event: InputEvent) -> bool:
 		event.is_action_pressed("ui_accept")
 		or (
 			event is InputEventMouseButton
+			and not event.has_meta(&"debug_menu_click")
 			and event.button_index == MOUSE_BUTTON_LEFT
 			and event.pressed
 		)
