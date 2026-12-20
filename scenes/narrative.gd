@@ -4,6 +4,26 @@ signal completed(source: GameManager.Phase)
 
 const TYPEWRITER := preload("res://scenes/typewriter.gd")
 
+const DREAM_CUES := {
+	"lust_dream_2_negative_01": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),
+	"power_dream_3_positive_27": preload("res://assets/backgrounds/dream_d3_power_positive.png"),
+}
+const ROOM := preload("res://assets/backgrounds/protagonist_room.png")
+const SCENE_ART := {
+	"主角房間": ROOM,
+	"女主房間": ROOM,
+	"公園": preload("res://assets/backgrounds/park.png"),
+	"餐廳": preload("res://assets/backgrounds/fine_dining_restaurant.png"),
+	"神殿": preload("res://assets/backgrounds/dream_d1_power.png"),
+	"電影院": preload("res://assets/backgrounds/cinema_lobby.png"),
+}
+const AUDITORIUM := preload("res://assets/backgrounds/cinema_auditorium.png")
+const AUDITORIUM_LINES := [
+	"lust_reality_3_negative_20",
+	"lust_reality_3_negative_21",
+	"lust_reality_3_negative_22",
+]
+
 @export_range(1, 20) var emphasis_step := 12
 
 @export_range(0.05, 3.0, 0.05) var fade_duration := 0.6
@@ -12,6 +32,9 @@ var lines: Array
 var index: int
 var source: GameManager.Phase
 
+var _dream_backdrop: Texture2D
+var _art_fade: Tween
+var _dream_cg: Texture2D
 var _fade: Tween
 
 @onready var _word_style := %words.get_theme_stylebox("normal").duplicate() as StyleBox
@@ -28,7 +51,8 @@ func play(dialogue: Array, phase: GameManager.Phase, backdrop: Texture2D = null)
 	%reveal.modulate.a = 1.0
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
-	%dream_art.texture = backdrop
+	_dream_backdrop = backdrop
+	_dream_cg = null
 	%background.visible = not %dream_background.visible
 	lines = dialogue
 	index = 0
@@ -61,9 +85,47 @@ func _show_line() -> void:
 	elif id in ["prologue_burn_lighter", "prologue_eat_cook"]:
 		%reveal.hide()
 	_show_words(line.text, id == "prologue_intro_devotion")
+	_show_art(line, id)
+	%portrait.show_line(line, index == 0)
+
+
+func _show_art(line: Dictionary, id: String) -> void:
 	var background := NarrativeLoader.texture(line.get("background", ""))
-	%background.texture = background if background else _default_background
-	%portrait.texture = NarrativeLoader.texture(line.get("portrait", ""))
+	if not background:
+		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
+	if %dream_background.visible:
+		if DREAM_CUES.has(id):
+			_dream_cg = DREAM_CUES[id]
+		_crossfade(
+			%dream_art, _dream_cg if _dream_cg else (background if background else _dream_backdrop)
+		)
+		%background.texture = _default_background
+	else:
+		_crossfade(%background, background if background else _default_background)
+		%dream_art.texture = null
+
+
+func _crossfade(target: TextureRect, next: Texture2D) -> void:
+	# Phase changes already switch behind the full-screen black curtain.
+	if not can_process():
+		_clear_previous_art()
+	elif target.texture == next:
+		return
+	else:
+		_clear_previous_art()
+		%previous_art.get_node("image").texture = target.texture
+		%previous_art.modulate.a = 1.0
+		%previous_art.show()
+		_art_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_art_fade.tween_property(%previous_art, "modulate:a", 0.0, fade_duration)
+		_art_fade.tween_callback(%previous_art.hide)
+	target.texture = next
+
+
+func _clear_previous_art() -> void:
+	if _art_fade:
+		_art_fade.kill()
+	%previous_art.hide()
 
 
 func _fit_emphasis(enabled: bool) -> int:

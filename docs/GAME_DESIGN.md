@@ -67,8 +67,10 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 既有 LocalizationSync 位於 Git 忽略的 addons 目錄，乾淨簽出時編輯器可能警告並停用它。離線遊戲及測試不需此外掛。
 
-## 夢境背景
+## 對話與夢境背景
 
-D1 依路線使用 assets/backgrounds/dream_d1_<route>.png。財慾（wealth）使用「財慾夢1.png」，權（power）暫用神殿往下眺望，愛慾（lust）使用正式背景「色慾夢1.png」。D2 起沿用白幕。三張原圖由團隊提供，作者及授權待確認。
+對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
+
+D1 夢境依路線使用 assets/backgrounds/dream_d1_<route>.png，權路線已換成「神殿.png」。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
 
 除錯版本開啟 `config/game_config.tres` 的 `debug_enabled` 後，可在右上角按 Debug，依路線選 Day 1（請求供品對話）、Day 2 或 Day 3（選供品），也可直接播放好結局或壞結局。跳轉會清除當局進度、祭壇物件及指定結果，機率回到初始值。略過的天數從正向開始交替補入正負結果，直接看結局則使用全正向或全負向紀錄。

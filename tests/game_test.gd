@@ -57,6 +57,48 @@ func _check_hand_position(hand: TextureRect) -> void:
 	)
 
 
+func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
+	var expected: String = (
+		{
+			"主角房間": "protagonist_room",
+			"女主房間": "protagonist_room",
+			"公園": "park",
+			"神殿": "dream_d1_power",
+			"餐廳": "fine_dining_restaurant",
+			"電影院": "cinema_lobby",
+		}
+		. get(line.get("scene", ""), "")
+	)
+	if (
+		line.get("id", "")
+		in [
+			"lust_reality_3_negative_20", "lust_reality_3_negative_21", "lust_reality_3_negative_22"
+		]
+	):
+		expected = "cinema_auditorium"
+	var id: String = line.get("id", "")
+	if id.begins_with("lust_dream_2_negative_"):
+		expected = "dream_d2_lust_negative"
+	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
+		expected = "dream_d3_power_positive"
+	var node := "%dream_art" if dreaming else "%background"
+	var art: TextureRect = main.get_node("narrative").get_node(node)
+	if expected:
+		var path := "res://assets/backgrounds/%s.png" % expected
+		_check(
+			art.texture != null and art.texture.resource_path == path,
+			line.get("id", "") + " " + path
+		)
+	elif dreaming:
+		if game.day != 1:
+			_check(art.texture == null, "Unmapped dreams keep white backdrop")
+	elif line.get("background", "") == "":
+		_check(
+			art.texture == main.get_node("altar").get_node("%background").texture,
+			"Default dialogue background"
+		)
+
+
 func _read(lines: Array, hide_at: String = "") -> void:
 	var holding := not hide_at.is_empty()
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
@@ -68,17 +110,11 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			var path := "res://assets/backgrounds/dream_d1_%s.png" % game.route
 			_check(art.texture != null and art.texture.resource_path == path, path)
 			_check(art.get_global_rect() == main.get_global_rect(), "Full screen dream art")
-		else:
-			_check(art.texture == null, "Later dreams keep white backdrop")
+
 		_check(white.color == Color.WHITE, "White dream background")
 		_check(white.get_global_rect() == main.get_global_rect(), "Full screen dream background")
 	for line in lines:
-		if line.get("background", "") == "":
-			var background: TextureRect = main.get_node("narrative").get_node("%background")
-			_check(
-				background.texture == main.get_node("altar").get_node("%background").texture,
-				"Default dialogue background"
-			)
+		_check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
 		var gap := displayed.get_theme_constant("line_separation")
@@ -160,6 +196,29 @@ func _test_typewriter() -> void:
 	words.free()
 
 
+func _test_art_fade() -> void:
+	var screen := preload("res://scenes/narrative.tscn").instantiate()
+	root.add_child(screen)
+	var branch: Array = main.story.later.power.dream_3.positive
+	var cue := branch.find_custom(
+		func(line: Dictionary) -> bool: return line.id == "power_dream_3_positive_27"
+	)
+	_check(cue > 0, "Power dream CG cue exists")
+	if cue > 0:
+		screen.play(branch.slice(cue - 1), PHASE.DREAM)
+		var overlay: ColorRect = screen.get_node("%previous_art")
+		var old: Texture2D = screen.get_node("%dream_art").texture
+		_click(Vector2(50, 50))
+		if screen.index == 0:
+			_click(Vector2(50, 50))
+		_check(overlay.visible and overlay.get_node("image").texture == old, "Fade from room")
+		await create_timer(screen.fade_duration * 0.5).timeout
+		_check(overlay.modulate.a > 0 and overlay.modulate.a < 1, "Art crossfade in progress")
+		await create_timer(screen.fade_duration).timeout
+		_check(not overlay.visible, "Art crossfade finished")
+	screen.free()
+
+
 func _run() -> void:
 	_test_typewriter()
 	main = MAIN_SCENE.instantiate()
@@ -188,6 +247,7 @@ func _run() -> void:
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
+	await _test_art_fade()
 	_test_story_branches()
 	await _test_prologue()
 	_test_rng()
@@ -706,7 +766,7 @@ func _play(route: String, good: bool) -> void:
 			break
 		if day <= 2:
 			await _check_fade(PHASE.WAKE)
-			_check(background.is_visible_in_tree(), "Morning uses altar background")
+			_check(background.is_visible_in_tree(), "Morning uses dialogue background")
 			if day == 1:
 				_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
 				_check(bgm.stream == main.DAY_TWO_MORNING and bgm.playing, "Morning music")
