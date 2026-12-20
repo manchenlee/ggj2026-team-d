@@ -555,7 +555,21 @@ func _play(route: String, good: bool) -> void:
 					[["洋芋片", "potato_chips"], ["豬血湯", "pork_blood_soup"], ["魚翅羹", "shark_fin_soup"]]
 				}
 				var expected: Array = items[choice][day - 1]
-				_check(button.tooltip_text == expected[0], "Offering tooltip")
+				var hint: Label = altar.get_node("%offering_hint")
+				button.mouse_entered.emit()
+				_check(
+					hint.is_visible_in_tree() and hint.text == expected[0],
+					"Immediate offering hint"
+				)
+				_check(hint.get_theme_font_size("font_size") == 40, "Offering hint font")
+				var rect := hint.get_global_rect()
+				_check(
+					absf(rect.get_center().x - button.get_global_rect().get_center().x) <= 1,
+					"Centered hint"
+				)
+				_check(rect.end.y <= button.global_position.y, "Hint above offering")
+				button.mouse_exited.emit()
+				_check(not hint.visible, "Hide hint on exit")
 				_check(
 					button.icon == load("res://assets/offerings/%s.png" % expected[1]),
 					"D%d %s" % [day, choice]
@@ -574,7 +588,9 @@ func _play(route: String, good: bool) -> void:
 					"Native icon"
 				)
 			else:
-				_check(button.tooltip_text.is_empty(), "Clear D1 tooltip")
+				button.mouse_entered.emit()
+				_check(not altar.get_node("%offering_hint").visible, "No hint for text offering")
+				button.mouse_exited.emit()
 				_check(button.size == Vector2(360, 86), "Original offering size")
 				_check(
 					button.icon == null and not button.flat and button.text != "", "Text offering"

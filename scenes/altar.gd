@@ -33,6 +33,7 @@ var _game: GameManager
 var _hover_motion: Dictionary[Button, Tween] = {}
 var _result_motion: Tween
 
+@onready var _hint: Label = %offering_hint
 @onready var _good_label: String = %good.text
 @onready var _bad_label: String = %bad.text
 
@@ -59,8 +60,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 	%status.visible = not presenting
 	%probability_bar.visible = game.phase != PHASE.MIRACLE
 	if game.phase == PHASE.OFFERING:
-		_set_offering(%good, _good_label, white_names, WHITE_ART, game.day)
-		_set_offering(%bad, _bad_label, black_names, BLACK_ART, game.day)
+		_set_offering(%good, _good_label, WHITE_ART, game.day)
+		_set_offering(%bad, _bad_label, BLACK_ART, game.day)
 		%probability_bar.show_bias(game.baseline, false)
 	elif (
 		presenting
@@ -77,16 +78,14 @@ func render(game: GameManager, ui: Dictionary) -> void:
 		%typewriter.start()
 
 
-func _set_offering(
-	button: Button, label: String, names: PackedStringArray, images: Array, day: int
-) -> void:
+func _set_offering(button: Button, label: String, images: Array, day: int) -> void:
 	var index := day - 1
 	var art: Texture2D = images[index] if index >= 0 and index < images.size() else null
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.icon = art
 	button.flat = art != null
 	button.text = "" if art else label
-	button.tooltip_text = names[index] if art and index < names.size() else ""
+	_hint.hide()
 	button.size = Vector2(360, 86)
 	button.position.y = -button.size.y
 	var is_white := button == %good
@@ -101,6 +100,7 @@ func _reset_hover(button: Button) -> void:
 	if _hover_motion.has(button):
 		_hover_motion[button].kill()
 		_hover_motion.erase(button)
+	_hint.hide()
 	button.scale = Vector2.ONE
 
 
@@ -114,6 +114,16 @@ func _hover_offering(button: Button, hovered: bool) -> void:
 	%probability_bar.show_bias(target_bias, true, hover_duration)
 	if not button.icon:
 		return
+	var names := white_names if button == %good else black_names
+	var index := _game.day - 1
+	_hint.visible = hovered and index >= 0 and index < names.size()
+	if _hint.visible:
+		_hint.text = names[index]
+		_hint.reset_size()
+		var center := button.position + button.size / 2
+		_hint.position = (
+			center - Vector2(_hint.size.x / 2, button.size.y * hover_scale / 2 + _hint.size.y)
+		)
 	if _hover_motion.has(button):
 		_hover_motion[button].kill()
 	button.pivot_offset = button.size / 2

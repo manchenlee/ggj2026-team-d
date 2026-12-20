@@ -169,6 +169,16 @@ offset_right = 230.0
 offset_bottom = 348.0
 mouse_filter = 2
 
+[node name="offering_hint" type="Label" parent="content/display/choices"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
 [node name="good" type="Button" parent="content/display/choices" unique_id=1270901196]
 unique_name_in_owner = true
 layout_mode = 0
