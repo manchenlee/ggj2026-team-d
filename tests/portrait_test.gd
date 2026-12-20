@@ -77,7 +77,7 @@ func _run() -> void:
 func _check_dreams(scene: Node, story: NarrativeLoader) -> void:
 	var portrait := scene.get_node("%portrait") as TextureRect
 	var deity := portrait.get_node("deity") as TextureRect
-	for route in ["wealth", "lust"]:
+	for route in ["wealth", "lust", "power"]:
 		scene.play(story.day_one[route].dialogue, GameManager.Phase.DREAM)
 		for i in scene.lines.size():
 			scene.index = i

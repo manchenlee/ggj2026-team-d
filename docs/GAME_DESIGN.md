@@ -75,6 +75,6 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 權慾黑結局從 power_ending_negative_05 起在神殿背景疊上暗紅濾鏡（narrative 的 temple_shadow）。「……」（power_ending_negative_09）起切至黑幕並隱藏立繪，保留對話文字直到結局字幕。
 
-D1 夢境依路線使用 assets/backgrounds/dream_d1_<route>.png，權路線已換成「神殿.png」。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
+D1 三條路線全程使用 CG。權慾使用 assets/backgrounds/dream_d1_power_cg.png（原圖「權慾夢境1.png」），原有 dream_d1_power.png 保留為一般神殿背景。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
 
 除錯版本開啟 `config/game_config.tres` 的 `debug_enabled` 後，可在右上角按 Debug，依路線選 Day 1（請求供品對話）、Day 2 或 Day 3（選供品），也可直接播放好結局或壞結局。跳轉會清除當局進度、祭壇物件及指定結果，機率回到初始值。略過的天數從正向開始交替補入正負結果，直接看結局則使用全正向或全負向紀錄。

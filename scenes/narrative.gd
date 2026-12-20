@@ -6,6 +6,7 @@ signal completed(source: GameManager.Phase)
 const TYPEWRITER := preload("res://scenes/typewriter.gd")
 
 const DREAM_ART_CUES := {
+	"day_one_power_opening": preload("res://assets/backgrounds/dream_d1_power_cg.png"),
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
 	"day_one_wealth_opening": preload("res://assets/backgrounds/dream_d1_wealth.png"),
 	"lust_dream_2_negative_01": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),

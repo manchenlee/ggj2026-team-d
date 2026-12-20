@@ -79,7 +79,11 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	):
 		expected = "cinema_auditorium"
 	var id: String = line.get("id", "")
-	if id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27):
+	if id.begins_with("day_one_power_"):
+		expected = "dream_d1_power_cg"
+	elif (
+		id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27)
+	):
 		expected = ""
 		_check(not main.get_node("narrative/%portrait").visible, "White screen hides portrait")
 	elif id.begins_with("lust_dream_2_negative_"):
@@ -157,7 +161,8 @@ func _read(lines: Array, hide_at: String = "") -> void:
 	if dreaming:
 		var art: TextureRect = white.get_node("dream_art")
 		if game.day == 1:
-			var path := "res://assets/backgrounds/dream_d1_%s.png" % game.route
+			var art_name := "power_cg" if game.route == "power" else game.route
+			var path := "res://assets/backgrounds/dream_d1_%s.png" % art_name
 			_check(art.texture != null and art.texture.resource_path == path, path)
 			_check(art.get_global_rect() == main.get_global_rect(), "Full screen dream art")
 

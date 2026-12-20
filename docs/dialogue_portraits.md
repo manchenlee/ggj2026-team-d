@@ -9,8 +9,8 @@
 
 作者及授權資訊待團隊補充。
 
-每段對話重新判定立繪。女主「我」回話時延續上一張，旁白、其他角色、筊杯與「？？？」清除立繪。序章保留原本的手與筊杯演出。權慾 D1 的祭司旁白（day_one_power_priest）例外顯示竹馬。一般對話優先使用劇本指定的 portrait 圖片。
+每段對話重新判定立繪。女主「我」回話時延續上一張，旁白、其他角色、筊杯與「？？？」清除立繪。序章保留原本的手與筊杯演出。權慾 D1 的祭司旁白（day_one_power_priest）對應竹馬，播放 CG 時隱藏。一般對話優先使用劇本指定的 portrait 圖片。
 
-scenes/narrative.gd 的 DREAM_CG_CUES 以台詞 ID 指定 CG 起點，持續到夢境結束。CG 取代背景並隱藏所有立繪。D1 愛慾、D1 財慾、D2 愛慾黑線全段使用 CG，D3 權慾白線從 power_dream_3_positive_27 開始使用 CG。D1 權慾神殿與 D2 財慾彩券行是一般背景。
+scenes/narrative.gd 的 DREAM_ART_CUES 以台詞 ID 指定 CG 起點，持續到夢境結束。CG 取代背景並隱藏所有立繪。D1 三條路線與 D2 愛慾黑線全段使用 CG，D3 權慾白線從 power_dream_3_positive_27 開始使用 CG。其他場景的神殿與 D2 財慾彩券行是一般背景。
 
 執行 `godot --headless -s tests/portrait_test.gd` 檢查角色切換和動畫。
