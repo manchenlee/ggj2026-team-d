@@ -127,6 +127,9 @@ func _power_line(id: String, shadow: Color, duration: float) -> void:
 			_cover(Color.BLACK, black_duration)
 		"power_dream_3_negative_21":
 			_cover(Color.BLACK, 0.0)
+		"power_ending_positive_01":
+			_cover(Color.BLACK, 0.0)
+			_uncover(duration)
 		"power_ending_positive_04":
 			_shake_background()
 			_cover(Color.WHITE, flash_duration)

@@ -192,6 +192,11 @@ func _check_power(screen: Node, power: Dictionary) -> void:
 		var ending: bool = "_ending_" in branch[0].id
 		var art: TextureRect = screen.get_node("%background" if ending else "%dream_art")
 		screen.play(branch, GameManager.Phase.ENDING if ending else GameManager.Phase.DREAM)
+		if branch[0].id == "power_ending_positive_01":
+			_game._check(curtain.visible and curtain.color == Color.BLACK, "Warehouse starts black")
+			await _game.create_timer(screen.fade_duration * 0.5).timeout
+			_game._check(0 < curtain.color.a and curtain.color.a < 1, "Warehouse fades in")
+			await _game.create_timer(screen.fade_duration).timeout
 		_game._check(not curtain.visible and not tint.visible, "Reset power effects")
 		for i in range(1, branch.size()):
 			screen.index = i
