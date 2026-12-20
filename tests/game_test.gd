@@ -56,7 +56,8 @@ func _check_hand_position(hand: TextureRect) -> void:
 	)
 
 
-func _read(lines: Array) -> void:
+func _read(lines: Array, hide_at: String = "") -> void:
+	var holding := not hide_at.is_empty()
 	var white: ColorRect = main.get_node("narrative").get_node("%dream_background")
 	var dreaming := game.phase == PHASE.DREAM
 	_check(white.is_visible_in_tree() == dreaming, "Dream backdrop only during dreams")
@@ -106,7 +107,11 @@ func _read(lines: Array) -> void:
 				hand.is_visible_in_tree() and hand.get_index() < blocks.get_index(),
 				"Hand behind blocks"
 			)
+		elif holding and line.get("id") != hide_at:
+			_check(hand.is_visible_in_tree() and blocks.is_visible_in_tree(), line.id)
+			_check(main.get_node("narrative/%reveal").modulate.a == 1.0, "Fully visible")
 		elif line.get("id") == "prologue_intro_devotion" or game.phase != PHASE.PROLOGUE:
+			holding = false
 			_check(
 				not blocks.is_visible_in_tree() and not hand.is_visible_in_tree(),
 				"Hide hand and blocks outside reveal"
@@ -222,7 +227,8 @@ func _test_prologue() -> void:
 			main.get_node("narrative").get_node("%" + action).text == story.choices[action], action
 		)
 		_press("narrative", action)
-		_read(story.branches[action].slice(0, -1))
+		var hide_at := "prologue_burn_lighter" if action == "burn" else "prologue_eat_cook"
+		_read(story.branches[action].slice(0, -1), hide_at)
 		var fade := main.get_node("black_fade")
 		var label: Label = fade.get_node("bad_end")
 		_check(fade.visible and not label.visible, "Fade before BAD END")

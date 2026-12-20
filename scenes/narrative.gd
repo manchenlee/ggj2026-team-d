@@ -23,7 +23,9 @@ var _fade: Tween
 func play(dialogue: Array, phase: GameManager.Phase, backdrop: Texture2D = null) -> void:
 	if _fade:
 		_fade.kill()
-	%reveal.visible = false
+	var first_id: String = dialogue.front().get("id", "")
+	%reveal.visible = first_id in ["prologue_burn_fear", "prologue_eat_hunger"]
+	%reveal.modulate.a = 1.0
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
 	%dream_art.texture = backdrop
@@ -56,6 +58,8 @@ func _show_line() -> void:
 		%reveal.show()
 		_fade = create_tween()
 		_fade.tween_property(%reveal, "modulate:a", 1.0, fade_duration)
+	elif id in ["prologue_burn_lighter", "prologue_eat_cook"]:
+		%reveal.hide()
 	_show_words(line.text, id == "prologue_intro_devotion")
 	var background := NarrativeLoader.texture(line.get("background", ""))
 	%background.texture = background if background else _default_background
