@@ -79,7 +79,8 @@ func render(game: GameManager, ui: Dictionary) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not %typewriter.accepts_confirm(event):
+	# Godot maps the primary touch to a mouse click. Handle only that event.
+	if not event is InputEventMouseButton or not %typewriter.accepts_confirm(event):
 		return
 	for button: Button in [%roll, %proceed, %finish]:
 		if button.is_visible_in_tree() and not button.disabled:

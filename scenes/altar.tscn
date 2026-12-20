@@ -275,6 +275,7 @@ size_flags_horizontal = 4
 theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "擲筊"
+focus_mode = 0
 script = ExtResource("text_button")
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
@@ -286,6 +287,7 @@ size_flags_horizontal = 4
 theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "繼續"
+focus_mode = 0
 script = ExtResource("text_button")
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
@@ -297,6 +299,7 @@ size_flags_horizontal = 4
 theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "繼續"
+focus_mode = 0
 script = ExtResource("text_button")
 
 [editable path="environment/background"]

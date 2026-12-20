@@ -1,5 +1,6 @@
 extends SceneTree
 
+const TOUCH := preload("res://tests/touch_input.gd")
 const MAIN_SCENE := preload("res://scenes/main.tscn")
 const PHASE := GameManager.Phase
 
@@ -179,7 +180,7 @@ func _read(lines: Array, hide_at: String = "") -> void:
 		if words.get_total_character_count() > 0 and words.visible_characters != -1:
 			var index: int = main.get_node("narrative").index
 			if line.speaker.is_empty():
-				_click(Vector2(500, 900))
+				TOUCH.tap(root, Vector2(500, 900))
 			else:
 				var key := InputEventKey.new()
 				key.keycode = KEY_ENTER
@@ -396,7 +397,7 @@ func _start_prologue() -> void:
 	var art: TextureRect = title.get_node("%title_art")
 	await create_timer(title.entrance_duration + 0.05).timeout
 	_check(art.position == Vector2.ZERO and art.scale == Vector2.ONE, "Reset title artwork")
-	_press("title", "start")
+	TOUCH.tap(root, title.get_node("%start").get_global_rect().get_center())
 	_check(title.get_node("%start").disabled and title.visible, "Lock start during exit")
 	await create_timer(title.rebound_duration).timeout
 	_check(art.scale.x > 1.0, "Title rebounds before shrinking")
@@ -422,7 +423,7 @@ func _test_prologue() -> void:
 		var count := words.visible_characters
 		_click(close.get_global_rect().get_center())
 		_check(not panel.visible and words.visible_characters == count, "Hide without skipping")
-		_click(Vector2(500, 900))
+		TOUCH.tap(root, Vector2(500, 900))
 		_check(panel.visible and main.get_node("narrative").index == 0, "Restore same line")
 		_read(story.dialogue)
 		_check(game.phase == PHASE.PROLOGUE_CHOICE, "Wait for choice")
@@ -636,7 +637,7 @@ func _play(route: String, good: bool) -> void:
 	if route == "lust" and good:
 		await create_timer(narrative.fade_duration + 0.1).timeout
 		_check(reveal.modulate.a == 1.0, "Fade completes")
-	_press("narrative", "cast")
+	TOUCH.tap(root, narrative.get_node("%cast").get_global_rect().get_center())
 	_read(story.prologue.branches.cast)
 	_check(game.phase == PHASE.ROUTE_SELECTION and game.history.is_empty(), "Wish selection")
 	var curtain: ColorRect = narrative.get_node("%curtain")
@@ -825,12 +826,9 @@ func _play(route: String, good: bool) -> void:
 		var result := "positive" if (day % 2 == 1) == good else "negative"
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_check_music("dark_slow_to_beat")
-		if day == 1:
-			_debug_key(KEY_ENTER)
-		elif day == 2:
-			_click(Vector2(50, 50))
-		else:
-			_press("altar", "roll")
+		_debug_key(KEY_ENTER)
+		_check(altar.get_node("%roll").is_visible_in_tree(), "Enter advanced roll")
+		TOUCH.tap(root, Vector2(50, 50))
 		_check_effect("jiaobei")
 		_check_music("dark_slow_to_beat")
 		_check(main.music_player == offering_music, "Keep offering music through roll")
@@ -853,12 +851,9 @@ func _play(route: String, good: bool) -> void:
 		for picture in blocks.get_children():
 			_check(picture.size == picture.texture.get_size(), "Original block size")
 			_check(picture.is_visible_in_tree() == (picture.name == "jiaobei_" + result), "Blocks")
-		if day == 1:
-			_click(Vector2(50, 50))
-		elif day == 2:
-			_debug_key(KEY_ENTER)
-		else:
-			_press("altar", "proceed")
+		_debug_key(KEY_ENTER)
+		_check(altar.get_node("%proceed").is_visible_in_tree(), "Enter advanced proceed")
+		TOUCH.tap(root, Vector2(50, 50))
 		if day == 1:
 			_check(game.phase == PHASE.OFFERING_REPLY, "After roll")
 			_read(story.day_one[game.offering].dialogue.slice(1))
@@ -913,7 +908,7 @@ func _play(route: String, good: bool) -> void:
 			var picture := objects.get_node(item.id)
 			_check(picture.is_visible_in_tree(), item.id)
 			_check(picture is TextureRect, "Miracle art without placeholder text")
-		_press("altar", "finish")
+		_click(Vector2(50, 50))
 		game.finish_miracle()
 	var ending := route + ("_good" if good else "_bad")
 	_check(game.phase == PHASE.ENDING and game.ending_id() == ending, ending)
