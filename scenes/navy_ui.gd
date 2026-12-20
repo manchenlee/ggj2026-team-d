@@ -1,14 +1,21 @@
 extends RefCounted
 
+const OUTLINE_SIZE := 16
 const DIRECTORY := "res://assets/ui/navy/"
 
 
 static func install(screen: Control, narrative: Control) -> Texture2D:
+	if not screen.theme:
+		screen.theme = Theme.new()
+	screen.theme.set_type_variation("OutlinedLabel", "Label")
+	screen.theme.set_type_variation("TextButton", "Button")
+	for variation in ["OutlinedLabel", "TextButton"]:
+		screen.theme.set_color("font_color", variation, Color.WHITE)
+		screen.theme.set_color("font_outline_color", variation, Color.BLACK)
+		screen.theme.set_constant("outline_size", variation, OUTLINE_SIZE)
 	# A checkout without the licensed pack uses the prototype's default theme.
 	if not ResourceLoader.exists(DIRECTORY + "pattern.png"):
 		return null
-	if not screen.theme:
-		screen.theme = Theme.new()
 	var panel := StyleBoxTexture.new()
 	panel.texture = load(DIRECTORY + "log_panel.png")
 	panel.set_texture_margin_all(20)

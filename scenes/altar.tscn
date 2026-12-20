@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c6mtrojbu25x0"]
 
+[ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 [ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
 [ext_resource type="Script" uid="uid://b0go2l65uw7jr" path="res://scenes/probability_bar.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
@@ -56,8 +57,7 @@ z_index = 2
 layout_mode = 0
 offset_left = 40.0
 offset_top = 32.0
-theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
-theme_override_constants/outline_size = 8
+theme_type_variation = &"OutlinedLabel"
 theme_override_font_sizes/font_size = 44
 
 [node name="probability_bar" type="Control" parent="." unique_id=1329199343]
@@ -174,8 +174,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
-theme_override_constants/outline_size = 8
+theme_type_variation = &"OutlinedLabel"
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
@@ -205,9 +204,7 @@ unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
+theme_type_variation = &"OutlinedLabel"
 theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -217,6 +214,8 @@ unique_name_in_owner = true
 script = ExtResource("typing")
 
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
+script = ExtResource("text_button")
+theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)
@@ -226,6 +225,8 @@ theme_override_font_sizes/font_size = 40
 text = "擲筊"
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
+script = ExtResource("text_button")
+theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)
@@ -235,6 +236,8 @@ theme_override_font_sizes/font_size = 40
 text = "繼續"
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
+script = ExtResource("text_button")
+theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)

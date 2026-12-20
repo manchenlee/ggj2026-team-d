@@ -310,7 +310,7 @@ func _run() -> void:
 		quit(1)
 		return
 	if ResourceLoader.exists("res://assets/ui/navy/pattern.png"):
-		var buttons := [start, main.get_node("altar/%roll"), main.get_node("narrative/%cast")]
+		var buttons := [main.get_node("narrative/%cast"), main.get_node("altar/%good")]
 		for button: Button in buttons:
 			var normal := button.get_theme_stylebox("normal") as StyleBoxTexture
 			_check(normal.texture.resource_path.ends_with("/log_panel.png"), button.name + " frame")
@@ -318,6 +318,21 @@ func _run() -> void:
 				var style := button.get_theme_stylebox(state) as StyleBoxTexture
 				_check(style.texture == normal.texture, button.name + " " + state)
 				_check(style.modulate_color != normal.modulate_color, button.name + " feedback")
+	for button: Button in [
+		start,
+		main.get_node("altar/%roll"),
+		main.get_node("altar/%proceed"),
+		main.get_node("altar/%finish")
+	]:
+		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+			_check(button.get_theme_stylebox(state) is StyleBoxEmpty, button.name + " text only")
+		_check(button.get_theme_constant("outline_size") > 10, button.name + " outline")
+	start.mouse_entered.emit()
+	await create_timer(0.2).timeout
+	_check(start.scale.x > 1.0 and start.pivot_offset == start.size / 2, "Centered hover")
+	start.mouse_exited.emit()
+	await create_timer(0.2).timeout
+	_check(start.scale == Vector2.ONE, "Restore button size")
 	var heading: Label = main.get_node("title").get_node("%heading")
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")

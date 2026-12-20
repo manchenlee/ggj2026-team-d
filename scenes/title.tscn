@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 
 [node name="title" type="VBoxContainer"]
 custom_minimum_size = Vector2(1240, 0)
@@ -8,14 +9,15 @@ theme_override_constants/separation = 26
 [node name="heading" type="Label" parent="."]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 94
-theme_override_colors/font_outline_color = Color(0.15, 0.13, 0.16, 1)
-theme_override_constants/outline_size = 10
+theme_type_variation = &"OutlinedLabel"
 theme_override_constants/line_spacing = 28
 text = "黑天額魔神教！\n～我的筊杯居然是霸道總裁？！～"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="start" type="Button" parent="."]
+script = ExtResource("text_button")
+theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 40
 text = "開始遊戲"
