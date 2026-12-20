@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="GameConfig" format=3]
+[gd_resource type="Resource" script_class="GameConfig" format=3 uid="uid://d1s5onyjrqe2h"]
 
-[ext_resource type="Script" path="res://config/game_config.gd" id="1"]
+[ext_resource type="Script" uid="uid://b0o85ewch8ssa" path="res://config/game_config.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
+debug_enabled = true

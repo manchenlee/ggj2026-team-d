@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c6mtrojbu25x0"]
 
-[ext_resource type="Script" path="res://scenes/typewriter.gd" id="typing"]
 [ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
-[ext_resource type="Script" path="res://scenes/probability_bar.gd" id="2"]
+[ext_resource type="Script" uid="uid://b0go2l65uw7jr" path="res://scenes/probability_bar.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
 [ext_resource type="Script" uid="uid://dkuxuo3302al" path="res://scenes/environment_layer.gd" id="environment"]
 [ext_resource type="PackedScene" path="res://scenes/hand.tscn" id="hand"]
 [ext_resource type="Texture2D" uid="uid://bxjvfgtsdllsx" path="res://assets/divination/jiaobei_default.png" id="jiaobei_default"]
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
-[ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
+[ext_resource type="Script" uid="uid://batcgwm05if4q" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
+[ext_resource type="Script" uid="uid://dv16lvyxqjd0e" path="res://scenes/typewriter.gd" id="typing"]
 
 [sub_resource type="AtlasTexture" id="frame_jiaobei_default"]
 atlas = ExtResource("jiaobei_default")
@@ -48,6 +48,7 @@ anchors_preset = 15
 
 [node name="hand" parent="." unique_id=2018196741 instance=ExtResource("hand")]
 unique_name_in_owner = true
+layout_mode = 0
 
 [node name="status" type="Label" parent="." unique_id=606761536]
 unique_name_in_owner = true
@@ -130,6 +131,30 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("looping_sheet")
 
+[node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei" unique_id=1007361120]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("frame_jiaobei_positive")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("looping_sheet")
+
+[node name="jiaobei_negative" type="TextureRect" parent="content/display/jiaobei" unique_id=2012389909]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("frame_jiaobei_negative")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("looping_sheet")
+
 [node name="choices" type="Control" parent="content/display" unique_id=578540751]
 unique_name_in_owner = true
 z_index = 2
@@ -165,30 +190,6 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 40
 text = "黑供品"
 
-[node name="jiaobei_positive" type="TextureRect" parent="content/display/jiaobei" unique_id=1007361120]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture = SubResource("frame_jiaobei_positive")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("looping_sheet")
-
-[node name="jiaobei_negative" type="TextureRect" parent="content/display/jiaobei" unique_id=2012389909]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture = SubResource("frame_jiaobei_negative")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("looping_sheet")
-
 [node name="message" type="Label" parent="content" unique_id=278219950]
 unique_name_in_owner = true
 z_index = 2
@@ -201,7 +202,7 @@ theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="typewriter" type="Node" parent="content/message"]
+[node name="typewriter" type="Node" parent="content/message" unique_id=2120480303]
 unique_name_in_owner = true
 script = ExtResource("typing")
 
