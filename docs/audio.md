@@ -17,3 +17,23 @@
 | G 危機，序章燒掉與吃掉分支、權慾黑線 D2 雷鳴、D3 警告與黑天鵝結局巨影出現 | 徹夜明けのイライラ気分.mp3 | tetsuya_ake_no_iraira_kibun.ogg |
 
 八首皆由團隊提供，以 FFmpeg libvorbis 品質 5 轉檔。作者標籤分別為 Noel 的 Sound Of Incense、優しい呼吸で的蒲鉾さちこ、徹夜明けのイライラ気分的荒木パカ。其餘作者與八首授權條件待確認。
+
+## 短音效
+
+主場景的 `sfx` 使用 SFX 匯流排，預設 -10 dB。整體音量可調整該節點的 Volume dB，單檔補償見 `scenes/sound_effects.gd` 的 `TRIM_DB`。選供品播放一次確認音，擲筊結果出現時播放落地聲。劇情依 `LINE_CUES` 的對白 ID 觸發。新音效會取代上一個，普通換句不出聲，回標題停止。
+
+原檔來自團隊提供的 `drive-download-20261220T071915Z-1-001.zip`，僅取下列 MP3，保留原音訊。個別作者、授權及署名要求待確認。
+
+| 壓縮檔分類 | 原檔名 | 遊戲檔名 |
+| --- | --- | --- |
+| UI音效/2.確認與選供品 | `決定ボタンを押す48.mp3` | confirm.mp3 |
+| 劇情音效/1.筊杯落地 | `toss  jiaobei.mp3` | jiaobei.mp3 |
+| 劇情音效/10.糖紙摩擦 | `お菓子の袋を開ける.mp3` | wrapper.mp3 |
+| 劇情音效/11.鐵盒開蓋 | `40109345_vintage-35mm-metal-film-can-open-01.mp3` | tin_lid.mp3 |
+| 劇情音效/12.翅膀拍擊與黑羽掃掠 | `flap1.mp3` | wing.mp3 |
+| 劇情音效/13.靈魂碎開 | `ガラスが割れる3.mp3` | shatter.mp3 |
+| 劇情音效/14.紅包與付款提示 | `金額表示.mp3` | payment.mp3 |
+| 劇情音效/2.筊杯碎裂 | `木の板を折る.mp3` | wood_break.mp3 |
+| 劇情音效/3.公寓門鈴 | `ドアチャイム1.mp3` | doorbell.mp3 |
+| 劇情音效/4.溜滑梯金屬聲 | `金属.mp3` | metal.mp3 |
+| 劇情音效/6.雷劈 | `雷魔法4.mp3` | thunder.mp3 |

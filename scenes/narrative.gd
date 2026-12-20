@@ -4,7 +4,7 @@ signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
 # 每天的共同事件 B4, B9, B50, B63. CSV exports omit rich text colors.
-const RED_OFFERINGS := {
+const HIGHLIGHTED_OFFERINGS := {
 	"day_one_good_chocolate": "一小顆有點融化的巧克力",
 	"day_one_bad_chips": "一包只剩下碎屑的洋芋片",
 	"day_3_good_before_01": "整隻已經片好的烤鵝",
@@ -190,7 +190,7 @@ func _show_words(text: String, id: String) -> void:
 		text = text.left(first_break + 1) + text.substr(first_break + 1).replace("\n", "")
 	var parts := text.split("！", true, 2)
 	var step := _fit_emphasis(id == "prologue_intro_devotion" and parts.size() == 3)
-	var offering: String = RED_OFFERINGS.get(id, "")
+	var offering: String = HIGHLIGHTED_OFFERINGS.get(id, "")
 	var start := text.find(offering) if not offering.is_empty() else -1
 	if step > 0:
 		var base := words.get_theme_font_size("normal_font_size")
@@ -205,7 +205,7 @@ func _show_words(text: String, id: String) -> void:
 		words.add_text(parts[2].substr(last.length()))
 	elif start >= 0:
 		words.add_text(text.left(start))
-		words.push_color(Color("#cc0000"))
+		words.push_color(Color("#ffdf44"))
 		words.add_text(offering)
 		words.pop()
 		words.add_text(text.substr(start + offering.length()))

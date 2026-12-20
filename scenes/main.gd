@@ -55,8 +55,10 @@ func _ready() -> void:
 		button.text = story.prologue.routes[route]
 		button.pressed.connect(game.choose_route.bind(route))
 	$narrative.line_shown.connect(_on_line_shown)
+	$narrative.line_shown.connect($sfx.on_line_shown)
 	$narrative.completed.connect(_on_dialogue_completed)
 	$altar.offered.connect(game.offer)
+	$altar.offered.connect($sfx.on_offered)
 	$altar.rolled.connect(game.roll)
 	$altar.dream_requested.connect(game.enter_dream)
 	$altar.miracle_finished.connect(game.finish_miracle)
@@ -90,6 +92,7 @@ func _on_dialogue_completed(source: GameManager.Phase) -> void:
 
 
 func _on_game_changed() -> void:
+	$sfx.on_game_changed(game)
 	if (
 		game.phase in [PHASE.DREAM, PHASE.WAKE]
 		or (game.phase == PHASE.MIRACLE and game.day > 2)

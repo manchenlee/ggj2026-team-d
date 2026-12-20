@@ -131,6 +131,15 @@ func _test_music_fade() -> void:
 	_check(not first.playing, "Stop after fade to silence")
 
 
+func _check_effect(effect: String) -> void:
+	var player: AudioStreamPlayer = main.get_node("sfx")
+	_check(player.playing and player.bus == &"SFX", "Play effect " + effect)
+	_check(
+		player.stream != null and player.stream.resource_path.ends_with("/" + effect + ".mp3"),
+		effect
+	)
+
+
 func _check_music(track: String) -> void:
 	var player: AudioStreamPlayer = main.music_player
 	_check(player.playing and player.stream.loop, "Looping music " + track)
@@ -179,6 +188,10 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			_check_music("breath_tenderly")
 			_check(main.music_player == memory_player, "Keep memory music until dream ends")
 		match line.get("id"):
+			"day_two_wake_chime":
+				_check_effect("doorbell")
+			"prologue_cast_throw":
+				_check_effect("jiaobei")
 			"day_one_intro_request", "day_2_intro_01", "day_3_intro_02", "day_3_intro_03":
 				_check_music("dark_slow_to_beat")
 			"lust_reality_3_positive_03":
@@ -337,6 +350,8 @@ func _run() -> void:
 	_check(heading.text == ProjectSettings.get_setting("application/config/name"), "Game title")
 	_check(main.get_node("altar/environment").visible, "Title altar lighting")
 	_check(not main.get_node("altar").visible, "Hide altar controls on title")
+	for id in main.get_node("sfx").LINE_CUES:
+		_check(main.story.ids.has(id), "Unknown sound cue " + id)
 	await _test_music_fade()
 	await _test_art_fade()
 	_test_story_branches()
@@ -792,6 +807,7 @@ func _play(route: String, good: bool) -> void:
 		game.roll()
 		_check(game.result == "", "Early roll")
 		_press("altar", "bad" if good else "good")
+		_check_effect("confirm")
 		if day <= 3:
 			game.roll()
 			_check(game.result == "" and game.phase == PHASE.PRESENT_OFFERING, "Before roll")
@@ -824,6 +840,7 @@ func _play(route: String, good: bool) -> void:
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_check_music("dark_slow_to_beat")
 		_press("altar", "roll")
+		_check_effect("jiaobei")
 		_check_music("dark_slow_to_beat")
 		_check(main.music_player == offering_music, "Keep offering music through roll")
 		var outcome: Control = blocks.get_node("jiaobei_" + result)

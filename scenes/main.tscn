@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
 [ext_resource type="PackedScene" path="res://scenes/black_fade.tscn" id="fade"]
+[ext_resource type="Script" path="res://scenes/sound_effects.gd" id="sfx"]
 
 [node name="main" type="MarginContainer"]
 anchors_preset = 15
@@ -17,6 +18,11 @@ script = ExtResource("1")
 [node name="bgm" type="AudioStreamPlayer" parent="."]
 bus = &"BGM"
 playback_type = 1
+
+[node name="sfx" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+bus = &"SFX"
+script = ExtResource("sfx")
 
 [node name="backdrop" type="CanvasLayer" parent="."]
 layer = -2
