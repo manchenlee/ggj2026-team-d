@@ -18,13 +18,9 @@ func _run() -> void:
 	root.add_child(scene)
 	var portrait := scene.get_node("%portrait") as TextureRect
 	var deity := portrait.get_node("deity") as TextureRect
-	var lines: Array = (
-		JSON
-		. parse_string(FileAccess.get_file_as_string("res://data/later_days.json"))
-		. lust
-		. dream_2
-		. positive
-	)
+	var story := NarrativeLoader.new()
+	_check(story.load_all(), "Load dialogue")
+	var lines: Array = story.later.lust.dream_2.positive
 	var by_id := {}
 	for line in lines:
 		by_id[line.id] = line
@@ -48,4 +44,39 @@ func _run() -> void:
 	_check(not deity.visible and not portrait.texture, "New dialogue resets portrait")
 	portrait.show_line({"speaker": "？？？", "id": "prologue_intro_voice"}, false)
 	_check(not deity.visible and not portrait.texture, "Prologue voice stays hidden")
+	for speaker in ["服務生", "祭司？", "執事"]:
+		portrait.show_line({"speaker": speaker}, true)
+		_check(portrait.texture == portrait.FRIEND, speaker)
+	for line in story.day_one.power.dialogue:
+		if line.id == "day_one_power_priest":
+			scene.play([line], GameManager.Phase.DREAM)
+			_check(portrait.texture == portrait.FRIEND, "Priest narration")
+	_check_dreams(scene, story)
 	quit(int(failures > 0))
+
+
+func _check_dreams(scene: Node, story: NarrativeLoader) -> void:
+	var portrait := scene.get_node("%portrait") as TextureRect
+	var deity := portrait.get_node("deity") as TextureRect
+	for route in ["wealth", "lust"]:
+		scene.play(story.day_one[route].dialogue, GameManager.Phase.DREAM)
+		for i in scene.lines.size():
+			scene.index = i
+			scene._show_line()
+			_check(not portrait.visible, scene.lines[i].id)
+	var branch: Array = story.later.lust.dream_2.negative
+	scene.play(branch, GameManager.Phase.DREAM)
+	_check(not portrait.visible, "CG hides portraits")
+	for i in branch.size():
+		if branch[i].speaker == "黑天額魔神":
+			scene.index = i
+			scene._show_line()
+			_check(not portrait.visible, "CG takes priority over deity")
+	for result in ["positive", "negative"]:
+		for line in story.dreams.wealth["2"][result].dialogue:
+			if line.speaker != "彩券行老闆":
+				continue
+			scene.play([line], GameManager.Phase.DREAM)
+			_check(portrait.visible, "Lottery shop restores portraits")
+			_check(deity.visible == (result == "negative"), line.id)
+			_check((portrait.texture == portrait.FRIEND) == (result == "positive"), line.id)

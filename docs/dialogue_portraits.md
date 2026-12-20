@@ -1,14 +1,16 @@
 # 對話立繪
 
-在 scenes/dialogue_portrait.tscn 的 deity 節點調整循環速度，預設每秒 6 格。神的圖集橫排三格，每格 824 × 474，等比例置中適配畫面。竹馬使用 1920 × 1080 靜圖。
+在 scenes/dialogue_portrait.tscn 的 deity 節點調整循環速度，預設每秒 6 格。神的圖集橫排三格，每格 824 × 474，顯示上方 824 × 462 的區域以去除底部透明留白，等比例放大貼齊畫面下緣。竹馬使用 1920 × 1080 靜圖。
 
 | 劇本發話者 | 團隊提供的原圖 | assets/portraits/ |
 | --- | --- | --- |
-| 黑天額魔神、邪神 | 神_spritesheet_3f.png | deity_sheet.png |
-| 青梅竹馬 | 竹馬.png | childhood_friend.png |
+| 黑天額魔神、邪神、財慾 D2 黑線彩券行老闆 | 神_spritesheet_3f.png | deity_sheet.png |
+| 青梅竹馬、服務生、祭司？、執事、財慾 D2 白線彩券行老闆 | 竹馬.png | childhood_friend.png |
 
 作者及授權資訊待團隊補充。
 
-每段對話重新判定立繪。女主「我」回話時延續上一張，旁白、其他角色、筊杯與「？？？」清除立繪。序章保留原本的手與筊杯演出。劇本明確指定的 portrait 圖片優先。
+每段對話重新判定立繪。女主「我」回話時延續上一張，旁白、其他角色、筊杯與「？？？」清除立繪。序章保留原本的手與筊杯演出。權慾 D1 的祭司旁白（day_one_power_priest）例外顯示竹馬。一般對話優先使用劇本指定的 portrait 圖片。
+
+scenes/narrative.gd 的 DREAM_CG_CUES 以台詞 ID 指定 CG 起點，持續到夢境結束。CG 取代背景並隱藏所有立繪。D1 愛慾、D1 財慾、D2 愛慾黑線全段使用 CG，D3 權慾白線從 power_dream_3_positive_27 開始使用 CG。D1 權慾神殿與 D2 財慾彩券行是一般背景。
 
 執行 `godot --headless -s tests/portrait_test.gd` 檢查角色切換和動畫。

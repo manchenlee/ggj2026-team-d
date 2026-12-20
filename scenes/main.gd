@@ -10,12 +10,6 @@ const DAY_ONE_MUSIC := {
 }
 const DAY_TWO_MORNING := preload("res://assets/audio/bgm/asa_no_machinami.ogg")
 
-const DAY_ONE_BACKGROUNDS := {
-	"wealth": preload("res://assets/backgrounds/dream_d1_wealth.png"),
-	"power": preload("res://assets/backgrounds/dream_d1_power.png"),
-	"lust": preload("res://assets/backgrounds/dream_d1_lust.png"),
-}
-
 @export var settings: GameConfig = preload("res://config/game_config.tres")
 var game: GameManager
 var story := NarrativeLoader.new()
@@ -126,8 +120,7 @@ func _render() -> void:
 		PHASE.REQUEST_OFFERING, PHASE.PRESENT_OFFERING, PHASE.OFFERING_REPLY:
 			$narrative.play(story.offering_lines(game), game.phase)
 		PHASE.DREAM:
-			var backdrop: Texture2D = DAY_ONE_BACKGROUNDS.get(game.route) if game.day == 1 else null
-			$narrative.play(story.dream_lines(game), game.phase, backdrop)
+			$narrative.play(story.dream_lines(game), game.phase)
 		PHASE.WAKE:
 			var wake: Array = (
 				story.day_two_wake.dialogue if game.day == 1 else story.later.common["3"].wake

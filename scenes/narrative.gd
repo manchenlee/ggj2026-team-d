@@ -4,7 +4,9 @@ signal completed(source: GameManager.Phase)
 
 const TYPEWRITER := preload("res://scenes/typewriter.gd")
 
-const DREAM_CUES := {
+const DREAM_CG_CUES := {
+	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
+	"day_one_wealth_opening": preload("res://assets/backgrounds/dream_d1_wealth.png"),
 	"lust_dream_2_negative_01": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),
 	"power_dream_3_positive_27": preload("res://assets/backgrounds/dream_d3_power_positive.png"),
 }
@@ -12,6 +14,7 @@ const ROOM := preload("res://assets/backgrounds/protagonist_room.png")
 const SCENE_ART := {
 	"主角房間": ROOM,
 	"女主房間": ROOM,
+	"彩券行": preload("res://assets/backgrounds/lottery_shop.png"),
 	"公園": preload("res://assets/backgrounds/park.png"),
 	"餐廳": preload("res://assets/backgrounds/fine_dining_restaurant.png"),
 	"神殿": preload("res://assets/backgrounds/dream_d1_power.png"),
@@ -32,7 +35,6 @@ var lines: Array
 var index: int
 var source: GameManager.Phase
 
-var _dream_backdrop: Texture2D
 var _art_fade: Tween
 var _dream_cg: Texture2D
 var _fade: Tween
@@ -43,7 +45,7 @@ var _fade: Tween
 @onready var _default_background: Texture2D = %background.texture
 
 
-func play(dialogue: Array, phase: GameManager.Phase, backdrop: Texture2D = null) -> void:
+func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	if _fade:
 		_fade.kill()
 	var first_id: String = dialogue.front().get("id", "")
@@ -51,7 +53,6 @@ func play(dialogue: Array, phase: GameManager.Phase, backdrop: Texture2D = null)
 	%reveal.modulate.a = 1.0
 	source = phase
 	%dream_background.visible = phase == GameManager.Phase.DREAM
-	_dream_backdrop = backdrop
 	_dream_cg = null
 	%background.visible = not %dream_background.visible
 	lines = dialogue
@@ -86,7 +87,9 @@ func _show_line() -> void:
 		%reveal.hide()
 	_show_words(line.text, id == "prologue_intro_devotion")
 	_show_art(line, id)
-	%portrait.show_line(line, index == 0)
+	%portrait.visible = _dream_cg == null
+	if %portrait.visible:
+		%portrait.show_line(line, index == 0)
 
 
 func _show_art(line: Dictionary, id: String) -> void:
@@ -94,11 +97,9 @@ func _show_art(line: Dictionary, id: String) -> void:
 	if not background:
 		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
 	if %dream_background.visible:
-		if DREAM_CUES.has(id):
-			_dream_cg = DREAM_CUES[id]
-		_crossfade(
-			%dream_art, _dream_cg if _dream_cg else (background if background else _dream_backdrop)
-		)
+		if DREAM_CG_CUES.has(id):
+			_dream_cg = DREAM_CG_CUES[id]
+		_crossfade(%dream_art, _dream_cg if _dream_cg else background)
 		%background.texture = _default_background
 	else:
 		_crossfade(%background, background if background else _default_background)

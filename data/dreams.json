@@ -114,16 +114,282 @@
       "positive": {
         "dialogue": [
           {
-            "speaker": "？？？",
-            "text": "【暫代】財慾・第 2 天・正向結果・夢境"
+            "id": "wealth_dream_2_intro_01",
+            "speaker": "我",
+            "text": "……",
+            "scene": "",
+            "cue": "張開眼睛黑幕淡出"
+          },
+          {
+            "id": "wealth_dream_2_intro_02",
+            "speaker": "我",
+            "text": "睜眼，眼前是曾搭載我夢想、許久未踏足的彩券行。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_03",
+            "speaker": "我",
+            "text": "我曾經的夢想是中頭獎，一輩子高枕無憂，直到我連吃飯的錢都不夠，買夢想的錢就更不用說了，餬口都成問題。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_04",
+            "speaker": "我",
+            "text": "這是夢吧。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_05",
+            "speaker": "我",
+            "text": "夢裡我可以為所欲為，對吧！",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_01",
+            "speaker": "我",
+            "text": "拿起空白單子，圈起幾個有fu的號碼：13、14、17、5、2、7\n特別號：47",
+            "scene": "彩券行",
+            "cue": "【白線】"
+          },
+          {
+            "id": "wealth_dream_2_positive_02",
+            "speaker": "我",
+            "text": "拿起空白單子，圈起幾個有fu的號碼，雖說我的fu似乎從未準確過......",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_03",
+            "speaker": "我",
+            "text": "此時的我，有做夢的本錢哈哈哈哈哈！",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_04",
+            "speaker": "我",
+            "text": "拿著我的「夢想號碼」去結帳(≧▽≦)",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_05",
+            "speaker": "彩券行老闆",
+            "text": "「祝您中獎！」",
+            "scene": "彩券行",
+            "cue": "彩券行老闆aka青梅竹馬"
+          },
+          {
+            "id": "wealth_dream_2_positive_06",
+            "speaker": "我",
+            "text": "「謝.....」抬眼對上老闆，話未說完，就對老闆感到十分眼熟，然而我只是呆呆站著，像被定格，卻怎麼都想不起來。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_07",
+            "speaker": "彩券行老闆",
+            "text": "「老闆.....是我臉上有什麼嗎？」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_08",
+            "speaker": "我",
+            "text": "聽到彩券行對客人的特別稱呼「老闆」，我才從恍惚中被推回現實。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_09",
+            "speaker": "彩券行老闆",
+            "text": "「這張彩券肯定能為您帶來好運的。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_10",
+            "speaker": "我",
+            "text": "「喔......好，謝謝。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_11",
+            "speaker": "彩券行老闆",
+            "text": "「推薦老闆也能將這個好運分給其他不幸的人，」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_12",
+            "speaker": "我",
+            "text": "「嗯......」不幸的人，是在說現實中，連飯都有一餐、沒一頓的我嗎？",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_13",
+            "speaker": "彩券行老闆",
+            "text": "「或是信徒。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_14",
+            "speaker": "我",
+            "text": "「什、什麼！你是誰派來的？」他怎麼會知道我在經營教團！？難道說，他是黃易派來的？",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_positive_15",
+            "speaker": "我",
+            "text": "他好像張嘴說著什麼，只見他嘴皮上下開闔，我和他中間，像有道透明、厚重的牆，頓時消音，聽不清——",
+            "scene": "彩券行",
+            "cue": ""
           }
         ]
       },
       "negative": {
         "dialogue": [
           {
-            "speaker": "？？？",
-            "text": "【暫代】財慾・第 2 天・負向結果・夢境"
+            "id": "wealth_dream_2_intro_01",
+            "speaker": "我",
+            "text": "……",
+            "scene": "",
+            "cue": "張開眼睛黑幕淡出"
+          },
+          {
+            "id": "wealth_dream_2_intro_02",
+            "speaker": "我",
+            "text": "睜眼，眼前是曾搭載我夢想、許久未踏足的彩券行。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_03",
+            "speaker": "我",
+            "text": "我曾經的夢想是中頭獎，一輩子高枕無憂，直到我連吃飯的錢都不夠，買夢想的錢就更不用說了，餬口都成問題。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_04",
+            "speaker": "我",
+            "text": "這是夢吧。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_intro_05",
+            "speaker": "我",
+            "text": "夢裡我可以為所欲為，對吧！",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_01",
+            "speaker": "我",
+            "text": "拿起空白單子，圈起幾個有fu的號碼：17、4、44、5、9、13\n特別號：24",
+            "scene": "彩券行",
+            "cue": "【黑線】"
+          },
+          {
+            "id": "wealth_dream_2_negative_02",
+            "speaker": "我",
+            "text": "拿起空白單子，圈起幾個有fu的號碼，雖說我的fu似乎從未準確過......",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_03",
+            "speaker": "我",
+            "text": "此時的我，有做夢的本錢哈哈哈哈哈！",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_04",
+            "speaker": "我",
+            "text": "拿著我的「夢想號碼」去結帳(≧▽≦)",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_05",
+            "speaker": "彩券行老闆",
+            "text": "「女人，你會中獎的。」",
+            "scene": "彩券行",
+            "cue": "彩券行老闆aka黑天額魔神"
+          },
+          {
+            "id": "wealth_dream_2_negative_06",
+            "speaker": "我",
+            "text": "「謝.....」抬眼對上老闆，話未說完，就對老闆感到十分熟悉，然而我只是呆呆站著，像被定格，卻怎麼都想不起來。",
+            "scene": "彩券行",
+            "cue": "",
+            "note": "「」"
+          },
+          {
+            "id": "wealth_dream_2_negative_07",
+            "speaker": "彩券行老闆",
+            "text": "「女人.....我臉上除了帥氣，沒有其它的了，用不著癡迷地欣賞。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_08",
+            "speaker": "我",
+            "text": "聽到彩券行對我的奇怪稱呼「女人」，我才從恍惚中被推回現實。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_09",
+            "speaker": "彩券行老闆",
+            "text": "「好好收下這張彩券吧，女人。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_10",
+            "speaker": "我",
+            "text": "「喔......好，謝謝。」最近會這樣稱呼我的存在，好像只有一個。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_11",
+            "speaker": "彩券行老闆",
+            "text": "「這樣教團和女人你的生活就衣食無憂了。」",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_12",
+            "speaker": "我",
+            "text": "「什、什麼！你是誰派來的？」我故作震驚，突然想講個老哏，如果是他肯定知道的。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_13",
+            "speaker": "我",
+            "text": "他好像張嘴說著什麼，只見他嘴皮上下開闔，我和他中間，像有道透明、厚重的牆，頓時消音，聽不清。",
+            "scene": "彩券行",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_2_negative_14",
+            "speaker": "我",
+            "text": "但我心中有答案，我看得清，嘴型是「黃易派來的」——",
+            "scene": "彩券行",
+            "cue": ""
           }
         ]
       }

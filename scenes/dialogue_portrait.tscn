@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="deity_frame"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 0, 824, 474)
+region = Rect2(0, 0, 824, 462)
 filter_clip = true
 
 [node name="portrait" type="TextureRect"]

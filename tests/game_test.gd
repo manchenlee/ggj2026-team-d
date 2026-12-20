@@ -62,6 +62,7 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 		{
 			"主角房間": "protagonist_room",
 			"女主房間": "protagonist_room",
+			"彩券行": "lottery_shop",
 			"公園": "park",
 			"神殿": "dream_d1_power",
 			"餐廳": "fine_dining_restaurant",
