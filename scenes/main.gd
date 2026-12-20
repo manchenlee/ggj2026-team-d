@@ -57,8 +57,8 @@ func _on_dialogue_completed(source: GameManager.Phase) -> void:
 
 
 func _on_game_changed() -> void:
-	if game.phase in [PHASE.DREAM, PHASE.MIRACLE]:
-		# Keep the first line of the dream paused until the curtain clears.
+	if game.phase in [PHASE.DREAM, PHASE.WAKE] or (game.phase == PHASE.MIRACLE and game.day > 1):
+		# Keep the first line of dialogue paused until the curtain clears.
 		$narrative.process_mode = Node.PROCESS_MODE_DISABLED
 		$black_fade.play(_render)
 		await $black_fade.finished
@@ -82,6 +82,7 @@ func _render() -> void:
 			PHASE.PRESENT_OFFERING,
 			PHASE.OFFERING_REPLY,
 			PHASE.DREAM,
+			PHASE.WAKE,
 			PHASE.ENDING
 		]
 	)
@@ -116,6 +117,8 @@ func _render() -> void:
 		PHASE.DREAM:
 			var backdrop: Texture2D = DAY_ONE_BACKGROUNDS.get(game.route) if game.day == 1 else null
 			$narrative.play(story.daily(story.dreams, game).dialogue, game.phase, backdrop)
+		PHASE.WAKE:
+			$narrative.play(story.day_two_wake.dialogue, game.phase)
 		PHASE.MIRACLE:
 			$altar.display_objects(
 				story.daily(story.miracles, game).objects, game.config.replace_miracles
@@ -128,7 +131,7 @@ func _update_music() -> void:
 	var track: AudioStream
 	if game.day == 1 and game.phase == PHASE.DREAM:
 		track = DAY_ONE_MUSIC.get(game.route)
-	elif game.day == 1 and game.phase == PHASE.MIRACLE:
+	elif game.day == 1 and game.phase in [PHASE.WAKE, PHASE.MIRACLE]:
 		track = DAY_TWO_MORNING
 	elif game.day == 2 and game.phase in [PHASE.OFFERING, PHASE.DIVINATION]:
 		track = DAY_TWO_MORNING

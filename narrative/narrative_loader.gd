@@ -3,6 +3,7 @@ extends RefCounted
 
 var prologue: Dictionary
 var day_one: Dictionary
+var day_two_wake: Dictionary
 var dreams: Dictionary
 var miracles: Dictionary
 var endings: Dictionary
@@ -29,6 +30,7 @@ func load_all() -> bool:
 	ids.clear()
 	prologue = _read("prologue")
 	day_one = _read("day_one")
+	day_two_wake = _read("day_two_wake")
 	dreams = _read("dreams")
 	miracles = _read("miracles")
 	endings = _read("endings")
@@ -40,6 +42,8 @@ func load_all() -> bool:
 			return _invalid("ui/" + key)
 	if not _valid_prologue():
 		return _invalid("prologue")
+	if not _identified_dialogue(day_two_wake):
+		return _invalid("day_two_wake")
 	return _load_day_one() and _valid_routes()
 
 

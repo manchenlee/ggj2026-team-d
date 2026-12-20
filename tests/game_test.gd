@@ -288,6 +288,8 @@ func _test_sequence(choices: Array, chances: Array, updated: Array) -> void:
 			if run.day == 1:
 				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
+			if run.day == 1:
+				run.finish_dialogue(PHASE.WAKE)
 			run.finish_miracle()
 		run.finish_dialogue(PHASE.ENDING)
 
@@ -338,6 +340,8 @@ func _test_carryover() -> void:
 			if run.day == 1:
 				run.finish_dialogue(PHASE.OFFERING_REPLY)
 			run.finish_dialogue(PHASE.DREAM)
+			if run.day == 1:
+				run.finish_dialogue(PHASE.WAKE)
 			run.finish_miracle()
 			run.offer("good")
 			run.roll()
@@ -364,8 +368,8 @@ func _check_fade(destination: GameManager.Phase) -> void:
 		await fade.finished
 	_check(not fade.visible and curtain.color.a == 0.0, "Curtain cleared")
 	_check(game.phase == destination, "Transition consumes clicks")
-	if destination == PHASE.DREAM:
-		_check(main.get_node("narrative").index == 0, "First dream line preserved")
+	if destination in [PHASE.DREAM, PHASE.WAKE]:
+		_check(main.get_node("narrative").index == 0, "First dialogue line preserved")
 
 
 func _play(route: String, good: bool) -> void:
@@ -587,8 +591,14 @@ func _play(route: String, good: bool) -> void:
 			_read(story.day_one[route].dialogue)
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
-		await _check_fade(PHASE.MIRACLE)
+			await _check_fade(PHASE.MIRACLE)
 		if day == 1:
+			await _check_fade(PHASE.WAKE)
+			_check(background.is_visible_in_tree(), "Morning uses altar background")
+			_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
+			_check(bgm.stream == main.DAY_TWO_MORNING, "Morning music starts at wake")
+			_read(story.day_two_wake.dialogue)
+			_check(game.phase == PHASE.MIRACLE and game.result == result, "Wake to miracle")
 			_check(
 				bgm.playing and bgm.stream.resource_path.ends_with("/asa_no_machinami.ogg"),
 				"Morning music"

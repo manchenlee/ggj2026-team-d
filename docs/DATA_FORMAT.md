@@ -1,6 +1,6 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON。序章及部分第一天劇本已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。序章、第一天劇本與第二天起床對話已同步，其他章節仍使用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
 
 ## 更新序章
 
@@ -25,6 +25,16 @@ python3 -B tools/import_day_one.py common.csv power.csv lust.csv wealth.csv --go
 ```
 
 共同事件只讀到第 17 列，三張夢境讀取全部台詞。data/day_one.json 的 intro 為共同開場，good 為巧克力，bad 為洋芋片，bedtime 為兩種供品共用的睡前對話，power、lust、wealth 分別為權慾、愛慾、財慾夢境。空白角色名保留為空字串。scene 與 cue 保存場景及演出註記。增刪或重排台詞時同步檢查 NAMES 語意 ID，匯入失敗會保留舊檔。
+
+## 更新第二天起床對話
+
+將「DAY2_起床」工作頁匯出為 UTF-8 CSV，執行以下指令。
+
+```sh
+python3 -B tools/import_day_two_wake.py wake.csv --godot /Applications/Godot.app/Contents/MacOS/Godot
+```
+
+匯入器依序讀取 A–E 欄的角色、對話、場景、演出和備註。主角房間 15 句、神明廳 9 句，旁白角色名為空字串。增刪或重排時需核對 ROOM 和 ALTAR 的語意 ID。通過 LocalizationSync 逐字核對後才會替換 data/day_two_wake.json。
 
 ## 劇本
 

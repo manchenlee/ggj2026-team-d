@@ -15,6 +15,7 @@ enum Phase {
 	DIVINATION,
 	OFFERING_REPLY,
 	DREAM,
+	WAKE,
 	MIRACLE,
 	ENDING
 }
@@ -71,6 +72,8 @@ func finish_dialogue(source: Phase) -> void:
 		Phase.OFFERING_REPLY:
 			_enter(Phase.DREAM)
 		Phase.DREAM:
+			_enter(Phase.WAKE if day == 1 else Phase.MIRACLE)
+		Phase.WAKE:
 			_enter(Phase.MIRACLE)
 		Phase.ENDING:
 			_enter(Phase.TITLE)

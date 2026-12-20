@@ -1,0 +1,173 @@
+{
+  "dialogue": [
+    {
+      "id": "day_two_wake_opening",
+      "text": "……",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": "張開眼睛黑幕淡出"
+    },
+    {
+      "id": "day_two_wake_sunlight",
+      "text": "日光耀眼地隔著眼皮刺入眼中，意識逐漸恢復。",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_morning",
+      "text": "……已經早上了喔……",
+      "scene": "主角房間",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_blanket",
+      "text": "我把棉被拉過頭，閉上眼睛，想看看能不能接著做剛才的夢。",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_footsteps",
+      "text": "結果只隱約聽見樓下踏著樓梯上來的聲音。",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_dream",
+      "text": "再讓我夢一下嘛──好不容易事情都照我所想的發展的──",
+      "scene": "主角房間",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_memory",
+      "text": "我試著回想夢裡的細節，卻發現愈想，記得的東西愈少。",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_happiness",
+      "text": "……算了，我只記得醒來的時候，還覺得很開心。",
+      "scene": "主角房間",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_bell",
+      "text": "這時候，本從沒響過的門鈴竟然響了。",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_chime",
+      "text": "叮咚──",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_visitor",
+      "text": "請問……這裡是黑天額魔神教的聚會地點嗎？",
+      "scene": "主角房間",
+      "speaker": "？？？",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_surprise",
+      "text": "？！！！",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_believer",
+      "text": "是我的信徒嗎？！",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_growth",
+      "text": "我做夢也不敢奢望的信徒，居然真的增加了！！！",
+      "scene": "主角房間",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_answer",
+      "text": "馬上來！！稍等一下！！",
+      "scene": "主角房間",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_door",
+      "text": "我用最快的速度換好衣服後，用蹦跳的小跑步到門口替信徒開門。",
+      "scene": "神明廳",
+      "speaker": "",
+      "cue": "",
+      "note": "思考是否換成門口背景?"
+    },
+    {
+      "id": "day_two_wake_crowd",
+      "text": "沒想到一打開門，好幾位信徒蜂擁而入，換好拖鞋後一個個虔誠地跪在祭壇前祈禱。",
+      "scene": "神明廳",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_invitation",
+      "text": "教主大人，由您來帶我們祭拜吧。",
+      "scene": "神明廳",
+      "speaker": "信徒",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_reply",
+      "text": "啊、喔、好的！",
+      "scene": "神明廳",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_prayer",
+      "text": "我走到祭壇前合掌，心裡還惦記著昨晚的夢。",
+      "scene": "神明廳",
+      "speaker": "",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_wish",
+      "text": "（黑天額魔神啊，祢真的實現了我的願望。）",
+      "scene": "神明廳",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_gratitude",
+      "text": "（我的信徒真的變多了，真的非常非常感謝祢的施惠。）",
+      "scene": "神明廳",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_devotion",
+      "text": "（今後我會更加虔誠為祢禱告、侍奉於祢。）",
+      "scene": "神明廳",
+      "speaker": "我",
+      "cue": ""
+    },
+    {
+      "id": "day_two_wake_mural",
+      "text": "我祈禱完後，放下手，深深望著祭壇中央的壁畫。",
+      "scene": "神明廳",
+      "speaker": "",
+      "cue": ""
+    }
+  ]
+}
