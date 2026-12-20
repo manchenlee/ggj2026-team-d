@@ -38,3 +38,4 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates /tmp/web
           godot --headless --export-release Web /tmp/web/index.html
           test -s /tmp/web/index.pck
+          godot --headless --main-pack /tmp/web/index.pck -s "$PWD/tests/portrait_test.gd"

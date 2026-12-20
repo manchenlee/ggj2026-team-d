@@ -20,6 +20,7 @@ func _run() -> void:
 	var deity := portrait.get_node("deity") as TextureRect
 	var story := NarrativeLoader.new()
 	_check(story.load_all(), "Load dialogue")
+	_check_deity_layout(scene, story)
 	_check_prop_reveals(scene, story)
 	var lines: Array = story.later.lust.dream_2.positive
 	var by_id := {}
@@ -88,6 +89,36 @@ func _run() -> void:
 			_check(portrait.texture == portrait.FRIEND, "Priest narration")
 	_check_dreams(scene, story)
 	quit(int(failures > 0))
+
+
+func _check_deity_layout(scene: Control, story: NarrativeLoader) -> void:
+	var deity := scene.get_node("%portrait/deity") as TextureRect
+	var dreams := [
+		story.dreams.wealth["2"].negative.dialogue,
+		story.dreams.wealth["3"].negative.dialogue,
+		story.later.lust.dream_2.positive,
+		story.later.lust.dream_3.negative,
+		story.later.power.dream_3.negative,
+	]
+	for lines: Array in dreams:
+		scene.play(lines, GameManager.Phase.DREAM)
+		var found := false
+		for i in lines.size():
+			scene.index = i
+			scene._show_line()
+			if lines[i].speaker not in ["彩券行老闆", "黑天額魔神", "邪神"]:
+				continue
+			found = true
+			_check(deity.is_visible_in_tree() and deity.is_processing(), lines[i].id)
+			_check(
+				(
+					deity.get_global_rect().has_area()
+					and deity.get_global_rect() == scene.get_global_rect()
+				),
+				"Deity fills viewport at " + lines[i].id
+			)
+			break
+		_check(found, "Missing deity dialogue in " + lines[0].id)
 
 
 func _check_dreams(scene: Node, story: NarrativeLoader) -> void:

@@ -14,7 +14,7 @@
 2. 第一天選願望後播放共同事件第 2–3 列。選巧克力或洋芋片後先播第 4 或 9 列，擲筊後按繼續，播放第 5–8 或 10–13 列，兩條分支都接第 14–17 列的睡前對話，再進入夢境。權慾、愛慾與財慾第一天各自共用一版夢境，正負結果仍分開記錄。
    altar 每日只接受一份供品。左白、右黑依序為第一天巧克力與洋芋片、第二天滷肉飯與豬血湯、第三天烤鵝與魚翅羹。選供品時隱藏手和筊，準備擲筊時手貼齊畫面下緣。手與筊均以單幀原尺寸顯示。祭壇顯示「擲筊」或「繼續」時，按 Enter 或用滑鼠左鍵點擊畫面任一處即可推進一步。擲筊一次後就記錄結果，按繼續播放供品後續及睡前對話，再進入夢境。
 3. DAY2、DAY3 起床後，三條路線都直接播放前一晚擲筊決定的現實劇情。之後播放共同事件的供品前對話。DAY2 在第 19 列後選供品，第 20 或 25 列後擲筊。DAY3 在第 49 列後選供品，第 53 或 67 列後擲筊。
-4. 當晚的結果決定夢境，以及 DAY3 睡前對話。正向進白線，負向進黑線。愛慾線 DAY2 夢境的牛奶糖對話與 DAY3 現實的回憶會參照 DAY2 現實是否走白線。
+4. 正向為白，負向為黑。DAY2 夢境與 DAY3 睡前對話各依當晚擲筊結果分支。三條路線的 DAY3 夢境先比較前兩天的黑白次數，兩白走白線，兩黑走黑線，一白一黑才由第三天擲筊決定。愛慾線 DAY2 夢境的牛奶糖對話與 DAY3 現實的回憶會參照 DAY2 現實是否走白線。
 5. 三條路線最後一晚夢醒直接進結局。正向次數過半進白天鵝結局，否則進黑天鵝結局。正式結局最後一段對白讀完後淡入黑幕，右下角靠右分兩行顯示路線與天鵝結局、腳本指定的 END 類型（去掉兩側破折號），確認後回標題。下次開始時清空紀錄及奇蹟。
 
 core/game_manager.gd 集中管理狀態與階段，正向與負向結果的次數分別用 history.count("positive") 和 history.count("negative") 取得。core/divination.gd 獨立擲筊，可設定 rng.seed 重播亂數。scenes/main.gd 串接畫面訊號和資料。narrative/narrative_loader.gd 啟動時驗證離線內容。資料規格見 [DATA_FORMAT.md](DATA_FORMAT.md)。
@@ -69,7 +69,7 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 ## 對話與夢境背景
 
-財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。匯入「財慾線_DAY3夢境」時加上 `--day 3`。第三晚依當晚結果播放白線（神明廳）或黑線（前兩句使用 mansion.png，第 20 列起切換為「教堂.png」匯入的 church.png）。
+財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。匯入「財慾線_DAY3夢境」時加上 `--day 3`。第三晚依上述夢境判定播放白線（神明廳）或黑線（前兩句使用 mansion.png，第 20 列起切換為「教堂.png」匯入的 church.png）。
 
 對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 

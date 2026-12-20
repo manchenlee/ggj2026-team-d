@@ -54,9 +54,10 @@ func route_lines(game: GameManager, event: String, result: String) -> Array:
 
 
 func dream_lines(game: GameManager) -> Array:
+	var branch := game.dream_result()
 	if game.day in [2, 3] and later[game.route].has("dream_" + str(game.day)):
-		return route_lines(game, "dream_" + str(game.day), game.result)
-	return daily(dreams, game).dialogue
+		return route_lines(game, "dream_" + str(game.day), branch)
+	return dreams[game.route][str(game.day)][branch].dialogue
 
 
 func ending_lines(game: GameManager) -> Array:

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c6mtrojbu25x0"]
 
-[ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 [ext_resource type="Script" uid="uid://cm21llx3l4fe1" path="res://scenes/altar.gd" id="1"]
 [ext_resource type="Script" uid="uid://b0go2l65uw7jr" path="res://scenes/probability_bar.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/altar_background.tscn" id="background"]
@@ -10,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b23noe0t8qyeg" path="res://assets/divination/jiaobei_negative.png" id="jiaobei_negative"]
 [ext_resource type="Texture2D" uid="uid://4g8tadnuc5nb" path="res://assets/divination/jiaobei_positive.png" id="jiaobei_positive"]
 [ext_resource type="Script" uid="uid://batcgwm05if4q" path="res://scenes/looping_sheet.gd" id="looping_sheet"]
+[ext_resource type="Script" path="res://scenes/text_button.gd" id="text_button"]
 [ext_resource type="Script" uid="uid://dv16lvyxqjd0e" path="res://scenes/typewriter.gd" id="typing"]
 
 [sub_resource type="AtlasTexture" id="frame_jiaobei_default"]
@@ -50,6 +50,16 @@ anchors_preset = 15
 [node name="hand" parent="." unique_id=2018196741 instance=ExtResource("hand")]
 unique_name_in_owner = true
 layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 824.0
+offset_bottom = 666.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="status" type="Label" parent="." unique_id=606761536]
 unique_name_in_owner = true
@@ -169,11 +179,10 @@ offset_right = 230.0
 offset_bottom = 348.0
 mouse_filter = 2
 
-[node name="offering_hint" type="Label" parent="content/display/choices"]
+[node name="offering_hint" type="Label" parent="content/display/choices" unique_id=89913201]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-mouse_filter = 2
 theme_type_variation = &"OutlinedLabel"
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
@@ -214,37 +223,37 @@ unique_name_in_owner = true
 script = ExtResource("typing")
 
 [node name="roll" type="Button" parent="content" unique_id=1906886808]
-script = ExtResource("text_button")
-theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "擲筊"
+script = ExtResource("text_button")
 
 [node name="proceed" type="Button" parent="content" unique_id=1094005541]
-script = ExtResource("text_button")
-theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "繼續"
+script = ExtResource("text_button")
 
 [node name="finish" type="Button" parent="content" unique_id=2087375041]
-script = ExtResource("text_button")
-theme_type_variation = &"TextButton"
 unique_name_in_owner = true
 z_index = 2
 custom_minimum_size = Vector2(280, 84)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"TextButton"
 theme_override_font_sizes/font_size = 40
 text = "繼續"
+script = ExtResource("text_button")
 
 [editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]

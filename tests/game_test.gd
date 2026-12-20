@@ -970,14 +970,31 @@ func _test_story_branches() -> void:
 	run.day = 3
 	run.history.assign(["negative", "negative", "positive"])
 	_check(run.ending_result() == "negative", "Majority differs from final roll")
+	for route in GameManager.ROUTES:
+		run.route = route
+		for first in GameManager.RESULTS:
+			for second in GameManager.RESULTS:
+				for third in GameManager.RESULTS:
+					run.history.assign([first, second, third])
+					var expected: String = first if first == second else third
+					var lines: Array
+					if route == "wealth":
+						lines = story.dreams.wealth["3"][expected].dialogue
+					else:
+						var parts: Dictionary = story.later[route].dream_3
+						lines = parts.intro + parts[expected]
+					_check(
+						story.dream_lines(run) == lines, "%s DAY3 dream %s" % [route, run.history]
+					)
+					_check(run.result == third, "Dream preserves the roll")
 	run.route = "wealth"
-	var white := story.dream_lines(run)
-	_check(white.size() == 15 and white[0].scene == "神明廳", "Wealth DAY3 white dream")
-	_check(white[13].speaker.is_empty(), "Wealth DAY3 unnamed speaker")
-	run.history.assign(["positive", "positive", "negative"])
+	run.history.assign(["negative", "negative", "positive"])
 	var black := story.dream_lines(run)
 	_check(black.size() == 6 and black[0].scene == "豪宅", "Wealth DAY3 black dream")
 	_check(black[1].scene == "豪宅" and black[2].scene == "教堂", "Wedding scene change")
-	_check(story.ending_caption(run) == "財慾．白天鵝結局\nGOOD END", "Wealth majority white")
-	run.history.assign(["negative", "negative", "positive"])
 	_check(story.ending_caption(run) == "財慾．黑天鵝結局\nBAD END", "Wealth majority black")
+	run.history.assign(["positive", "positive", "negative"])
+	var white := story.dream_lines(run)
+	_check(white.size() == 15 and white[0].scene == "神明廳", "Wealth DAY3 white dream")
+	_check(white[13].speaker.is_empty(), "Wealth DAY3 unnamed speaker")
+	_check(story.ending_caption(run) == "財慾．白天鵝結局\nGOOD END", "Wealth majority white")

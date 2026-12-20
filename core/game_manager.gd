@@ -167,6 +167,12 @@ func _next_day() -> void:
 	_enter(Phase.REQUEST_OFFERING if day <= 3 else Phase.OFFERING)
 
 
+func dream_result() -> String:
+	if day == 3 and history.size() >= 2 and history[0] == history[1]:
+		return history[0]
+	return result
+
+
 func ending_result() -> String:
 	var good := history.count("positive") > config.total_days * config.positive_ratio_threshold
 	return "positive" if good else "negative"
