@@ -15,6 +15,9 @@ const MEMORY := preload("res://assets/audio/bgm/breath_tenderly.ogg")
 const CONFLICT := preload("res://assets/audio/bgm/rise_of_will.ogg")
 const THREAT := preload("res://assets/audio/bgm/tetsuya_ake_no_iraira_kibun.ogg")
 const MUSIC_CUES := {
+	"day_one_intro_request": DIVINATION_MUSIC,
+	"day_2_intro_01": DIVINATION_MUSIC,
+	"day_3_intro_02": DIVINATION_MUSIC,
 	"lust_reality_3_positive_03": MEMORY,
 	"lust_dream_3_intro_03": CONFLICT,
 	"lust_dream_3_positive_15": MEMORY,
@@ -169,7 +172,10 @@ func _update_music() -> void:
 			track = null
 		PHASE.PROLOGUE_BRANCH:
 			track = DIVINATION_MUSIC if game.prologue_action == "cast" else THREAT
-		PHASE.ROUTE_SELECTION, PHASE.PRESENT_OFFERING, PHASE.DIVINATION:
+		PHASE.REQUEST_OFFERING:
+			# Keep the previous track through narration until the divination blocks speak.
+			return
+		PHASE.ROUTE_SELECTION, PHASE.OFFERING, PHASE.PRESENT_OFFERING, PHASE.DIVINATION:
 			track = DIVINATION_MUSIC
 		PHASE.DREAM, PHASE.ENDING:
 			track = ROUTE_MUSIC[game.route]

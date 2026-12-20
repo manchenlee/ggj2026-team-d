@@ -7,8 +7,8 @@
 
 | 資料夾與時機 | 原始 MP3 | OGG 檔名 |
 | --- | --- | --- |
-| A 日常，序章開場、夢醒、現實、奇蹟、請求與選供品、擲筊後對話及睡前 | 朝の町並み.mp3 | asa_no_machinami.ogg |
-| B 擲筊，序章擲筊至選願望、每日獻供品至擲筊結果 | dark slow to beat.mp3 | dark_slow_to_beat.ogg |
+| A 日常，序章開場、夢醒、現實、奇蹟、擲筊後對話及睡前 | 朝の町並み.mp3 | asa_no_machinami.ogg |
+| B 擲筊，序章擲筊起延續至首日擲筊結果；每日筊杯開口請求供品後，選供品、獻供品至擲筊結果連續播放 | dark slow to beat.mp3 | dark_slow_to_beat.ogg |
 | C 愛慾，各晚夢境與結局 | Shallow_Night_Blue.mp3 | shallow_night_blue.ogg |
 | D 財慾，各晚夢境與結局 | 夢のような時間.mp3 | yume_no_youna_jikan.ogg |
 | E 權慾，各晚夢境與結局 | BGM_-_070_-__Noel.mp3 | noel.ogg |

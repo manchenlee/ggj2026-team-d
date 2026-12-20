@@ -168,6 +168,8 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			_check_music("breath_tenderly")
 			_check(main.music_player == memory_player, "Keep memory music until dream ends")
 		match line.get("id"):
+			"day_one_intro_request", "day_2_intro_01", "day_3_intro_02", "day_3_intro_03":
+				_check_music("dark_slow_to_beat")
 			"lust_reality_3_positive_03":
 				_check_music("breath_tenderly")
 			"lust_dream_3_intro_03":
@@ -656,6 +658,8 @@ func _play(route: String, good: bool) -> void:
 		if day in [2, 3]:
 			_check(game.phase == PHASE.REQUEST_OFFERING, "Request after reality")
 			_read(story.later.common[str(day)].intro)
+		_check_music("dark_slow_to_beat")
+		var offering_music: AudioStreamPlayer = main.music_player
 		await process_frame
 		await process_frame
 		_check(
@@ -781,6 +785,8 @@ func _play(route: String, good: bool) -> void:
 		_debug_key(KEY_1 if result == "positive" else KEY_2)
 		_check_music("dark_slow_to_beat")
 		_press("altar", "roll")
+		_check_music("dark_slow_to_beat")
+		_check(main.music_player == offering_music, "Keep offering music through roll")
 		var outcome: Control = blocks.get_node("jiaobei_" + result)
 		_check(not hand.is_visible_in_tree(), "Hide hand at result")
 		_check(outcome.position.y == roll_y, "Start at ready position")
