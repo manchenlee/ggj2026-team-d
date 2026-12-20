@@ -25,7 +25,16 @@ const LINE_CUES := {
 	"lust_dream_3_negative_03": WING,
 	"lust_dream_3_negative_10": preload("res://assets/audio/sfx/shatter.mp3"),
 }
-const TRIM_DB := {CONFIRM: -4, DOORBELL: -4, METAL: -6, THUNDER: -7, WING: -11, WRAPPER: 3}
+const TRIM_DB := {
+	CONFIRM: 5,
+	JIAOBEI: 1,
+	THUNDER: 3,
+	DOORBELL: -3,
+	METAL: -3,
+	WING: -7,
+	WRAPPER: 5,
+	PAYMENT: 2,
+}
 
 @onready var _base_db := volume_db
 

@@ -73,6 +73,8 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 
+權慾 D2 夢境黑線從「轟隆──！！！」（power_dream_2_negative_11）起套用與黑結局相同的暗紅遮罩，在「我若無其事地將羽毛收回懷中。」（power_dream_2_negative_16）出現時開始淡出，沿用 fade_duration（預設 0.6 秒）。
+
 權慾白、黑結局共用的前兩句旁白使用黑幕並隱藏立繪，第三句起顯示各分支背景。權慾黑結局從 power_ending_negative_05 起在神殿背景疊上暗紅濾鏡（narrative 的 temple_shadow）。「……」（power_ending_negative_09）起切至黑幕並隱藏立繪，保留對話文字直到結局字幕。
 
 D1 三條路線全程使用 CG。權慾使用 assets/backgrounds/dream_d1_power_cg.png（原圖「權慾夢境1.png」），原有 dream_d1_power.png 保留為一般神殿背景。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。

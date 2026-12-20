@@ -146,21 +146,24 @@ func _check_music(track: String) -> void:
 	_check(player.stream.resource_path.ends_with("/%s.ogg" % track), "Playing " + track)
 
 
-func _check_ending_filter(id: String) -> void:
+func _check_background_filter(id: String) -> void:
 	var overlay: ColorRect = main.get_node("narrative/%ending_filter")
-	var step := (
-		id.trim_prefix("power_ending_negative_").to_int()
-		if id.begins_with("power_ending_negative_")
-		else 0
-	)
+	var step := id.get_slice("_", 3).to_int() if id.begins_with("power_ending_negative_") else 0
 	var intro := id in ["power_ending_intro_01", "power_ending_intro_02"]
 	if id in ["power_ending_positive_01", "power_ending_negative_01"]:
 		_check(not main.get_node("narrative/%previous_art").visible, "No hidden backdrop flash")
-	_check(overlay.visible == (intro or step >= 5), "Ending filter visibility " + id)
+	var dream_step := (
+		id.get_slice("_", 4).to_int() if id.begins_with("power_dream_2_negative_") else 0
+	)
+	if dream_step >= 16:
+		# Rapid clicks can advance the dialogue while the shadow is fading.
+		return
+	var shadow := dream_step >= 11
+	_check(overlay.visible == (shadow or intro or step >= 5), "Background filter visibility " + id)
 	if intro or step >= 9:
 		_check(overlay.color == Color.BLACK, "Black screen " + id)
 		_check(not main.get_node("narrative/%portrait").visible, "Hide portrait " + id)
-	elif step >= 5:
+	elif shadow or step >= 5:
 		var tint := overlay.color
 		_check(tint.r > tint.g and tint.r > tint.b and tint.a > 0 and tint.a < 1, "Red tint " + id)
 
@@ -198,9 +201,12 @@ func _read(lines: Array, hide_at: String = "") -> void:
 				_check_music("breath_tenderly")
 			"lust_dream_3_intro_03":
 				_check_music("rise_of_will")
-			"power_dream_2_negative_11", "power_ending_negative_05":
+			"power_dream_2_negative_11":
+				_check_effect("thunder")
 				_check_music("tetsuya_ake_no_iraira_kibun")
-		_check_ending_filter(line.get("id", ""))
+			"power_ending_negative_05":
+				_check_music("tetsuya_ake_no_iraira_kibun")
+		_check_background_filter(line.get("id", ""))
 		_check_scene_art(line, dreaming)
 		var displayed: RichTextLabel = main.get_node("narrative/%words")
 		var inset := displayed.get_theme_stylebox("normal").content_margin_top
@@ -304,6 +310,18 @@ func _test_art_fade() -> void:
 		_check(overlay.modulate.a > 0 and overlay.modulate.a < 1, "Art crossfade in progress")
 		await create_timer(screen.fade_duration).timeout
 		_check(not overlay.visible, "Art crossfade finished")
+	var shadow: ColorRect = screen.get_node("%ending_filter")
+	var cues := ["power_dream_2_negative_11", "power_dream_2_negative_16"]
+	var dream: Array = main.story.later.power.dream_2.negative
+	screen.play(dream.filter(func(line): return line.id in cues), PHASE.DREAM)
+	var alpha := shadow.color.a
+	_click(Vector2(50, 50))
+	if screen.index == 0:
+		_click(Vector2(50, 50))
+	await create_timer(screen.fade_duration * 0.5).timeout
+	_check(shadow.visible and shadow.color.a > 0 and shadow.color.a < alpha, "Shadow fading")
+	await create_timer(screen.fade_duration).timeout
+	_check(not shadow.visible, "Shadow fade finished")
 	screen.free()
 
 

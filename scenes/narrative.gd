@@ -116,7 +116,11 @@ func _show_line() -> void:
 	_show_words(line.text, id)
 	_show_art(line, id)
 	match id:
-		"power_ending_negative_05":
+		"power_dream_2_negative_16":
+			_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_fade.tween_property(%ending_filter, "color:a", 0.0, fade_duration)
+			_fade.tween_callback(%ending_filter.hide)
+		"power_dream_2_negative_11", "power_ending_negative_05":
 			%ending_filter.color = temple_shadow
 			%ending_filter.show()
 		"power_ending_positive_01", "power_ending_negative_01":

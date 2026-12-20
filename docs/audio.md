@@ -20,7 +20,7 @@
 
 ## 短音效
 
-主場景的 `sfx` 使用 SFX 匯流排，預設 -10 dB。整體音量可調整該節點的 Volume dB，單檔補償見 `scenes/sound_effects.gd` 的 `TRIM_DB`。選供品播放一次確認音，擲筊結果出現時播放落地聲。劇情依 `LINE_CUES` 的對白 ID 觸發。新音效會取代上一個，普通換句不出聲，回標題停止。
+主場景的 `sfx` 使用 SFX 匯流排，預設 0 dB。主場景的 `bgm` 預設 -8 dB，危機曲另由 `THREAT_TRIM_DB` 降低 6 dB，讓雷聲在換曲時仍能聽清楚。音效整體音量可調整該節點的 Volume dB，單檔補償見 `scenes/sound_effects.gd` 的 `TRIM_DB`。選供品播放一次確認音，擲筊結果出現時播放落地聲。劇情依 `LINE_CUES` 的對白 ID 觸發。新音效會取代上一個，普通換句不出聲，回標題停止。
 
 原檔來自團隊提供的 `drive-download-20261220T071915Z-1-001.zip`，僅取下列 MP3，保留原音訊。個別作者、授權及署名要求待確認。
 

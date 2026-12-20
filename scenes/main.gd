@@ -14,6 +14,7 @@ const DIVINATION_MUSIC := preload("res://assets/audio/bgm/dark_slow_to_beat.ogg"
 const MEMORY := preload("res://assets/audio/bgm/breath_tenderly.ogg")
 const CONFLICT := preload("res://assets/audio/bgm/rise_of_will.ogg")
 const THREAT := preload("res://assets/audio/bgm/tetsuya_ake_no_iraira_kibun.ogg")
+const THREAT_TRIM_DB := -6.0
 const MUSIC_CUES := {
 	"day_one_intro_request": DIVINATION_MUSIC,
 	"day_2_intro_01": DIVINATION_MUSIC,
@@ -214,7 +215,8 @@ func _play_music(track: AudioStream) -> void:
 		music_player.stream = track
 		music_player.volume_linear = 0.0
 		music_player.play()
-	_fade_music(music_player, _music_gain)
+	var trim := db_to_linear(THREAT_TRIM_DB) if track == THREAT else 1.0
+	_fade_music(music_player, _music_gain * trim)
 
 
 func _fade_music(player: AudioStreamPlayer, gain: float) -> void:
