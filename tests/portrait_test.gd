@@ -24,6 +24,25 @@ func _run() -> void:
 	var by_id := {}
 	for line in lines:
 		by_id[line.id] = line
+	var candy := scene.get_node("%milk_candy") as PanelContainer
+	for line in story.later.lust.reality_2.positive:
+		if line.id == "lust_reality_2_positive_05":
+			scene.play([line], GameManager.Phase.REALITY)
+	_check(candy.visible, "Reality candy cue")
+	scene.play(
+		[by_id.lust_dream_2_positive_11, by_id.lust_dream_2_positive_12], GameManager.Phase.DREAM
+	)
+	_check(candy.visible, "Dream candy cue")
+	scene.index = 1
+	scene._show_line()
+	_check(not candy.visible, "Clear candy on next line")
+	var variant: Dictionary = by_id.lust_dream_2_positive_11.duplicate()
+	variant.cue = "顯示道具：牛奶糖"
+	scene.play([variant], GameManager.Phase.DREAM)
+	_check(candy.visible, "Alternate candy cue")
+	variant.id = "wealth_dream_2_test"
+	scene.play([variant], GameManager.Phase.DREAM)
+	_check(not candy.visible, "Only the lust route shows candy")
 	scene.play([by_id.lust_dream_2_positive_18], GameManager.Phase.DREAM)
 	_check(deity.visible and not portrait.texture, "Deity shown")
 	var frame := deity.texture as AtlasTexture

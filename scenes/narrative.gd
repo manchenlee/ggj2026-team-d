@@ -72,6 +72,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	index += 1
 	if index == lines.size():
+		%milk_candy.hide()
 		completed.emit(source)
 	else:
 		_show_line()
@@ -82,6 +83,10 @@ func _show_line() -> void:
 	%speaker.text = line.speaker
 	%speaker_divider.visible = %speaker_divider.texture != null
 	var id: String = line.get("id", "")
+	var cue: String = line.get("cue", "")
+	%milk_candy.visible = (
+		id.begins_with("lust_") and "牛奶糖" in cue and ("出現" in cue or "顯示" in cue or "展示" in cue)
+	)
 	line_shown.emit(id)
 	if id == "prologue_intro_dizzy":
 		%reveal.modulate.a = 0.0

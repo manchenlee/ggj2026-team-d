@@ -398,16 +398,173 @@
       "positive": {
         "dialogue": [
           {
-            "speaker": "？？？",
-            "text": "【暫代】財慾・第 3 天・正向結果・夢境"
+            "id": "wealth_dream_3_positive_01",
+            "speaker": "我",
+            "text": "奇怪，怎會突然有封我的掛號信。",
+            "scene": "神明廳",
+            "cue": "張開眼睛黑幕淡出",
+            "note": "【白線】",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_02",
+            "speaker": "我",
+            "text": "拆開信件，赫然發現是份......遺囑？",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_03",
+            "speaker": "我",
+            "text": "名字：■■■\n要不是附了張照片，還真認不出是我的小時玩伴！",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_04",
+            "speaker": "我",
+            "text": "遺囑中寫道：由他繼承的財產，在他死後全數給我！！！！！",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_05",
+            "speaker": "我",
+            "text": "等、等一下，我的黑天額啊！\n事隔多年，怎麼久違得知小時玩伴的消息，竟是死訊。",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_06",
+            "speaker": "我",
+            "text": "甚至.....還把遺產留給我？？？",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_07",
+            "speaker": "我",
+            "text": "我何德何能啊！",
+            "scene": "神明廳",
+            "cue": "",
+            "note": "「」",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_08",
+            "speaker": "我",
+            "text": "啾斗我的黑天額，難不成，前幾天夢中的模糊人影，就、是、他！",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_09",
+            "speaker": "我",
+            "text": "原來他出身富裕家族，罹患絕症，所以再也無法兌現小時候與我的約定，",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_10",
+            "speaker": "我",
+            "text": "他不是不想見我......",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_11",
+            "speaker": "我",
+            "text": "太好、太好、太好了......！",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_12",
+            "speaker": "我",
+            "text": "我還以為是我，讓他討厭了.....",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_13",
+            "speaker": "我",
+            "text": "生命的最後，還把自己當成我的血包，幫我補血一輩子。\n",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_14",
+            "speaker": "",
+            "text": "不需要什麼名貴的香水，",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
+          },
+          {
+            "id": "wealth_dream_3_positive_15",
+            "speaker": "我",
+            "text": "錢香味，就是最棒的香味。",
+            "scene": "神明廳",
+            "cue": "",
+            "background": "res://assets/backgrounds/altar_background.png"
           }
         ]
       },
       "negative": {
         "dialogue": [
           {
-            "speaker": "？？？",
-            "text": "【暫代】財慾・第 3 天・負向結果・夢境"
+            "id": "wealth_dream_3_negative_01",
+            "speaker": "黑天額魔神",
+            "text": "「等很久了吧，女人。」",
+            "scene": "豪宅",
+            "cue": "",
+            "note": "【黑線】"
+          },
+          {
+            "id": "wealth_dream_3_negative_02",
+            "speaker": "黑天額魔神",
+            "text": "「我會讓你，富貴一生，享受吧，女人。」",
+            "scene": "豪宅",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_3_negative_03",
+            "speaker": "我",
+            "text": "眨眼間，我們雙雙換上雪白禮服，白西裝在他身上有種詭異的協調感，西裝布料的紋理，竟比我黑天額大人的五官還清晰。",
+            "scene": "豪宅",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_3_negative_04",
+            "speaker": "我",
+            "text": "可在這種神聖的瞬間，五官清不清晰只是枝微末節，不再重要。",
+            "scene": "豪宅",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_3_negative_05",
+            "speaker": "我",
+            "text": "獻上無比清晰的誓約之吻，潔白的一切，像被雙巨大的手包裹，瞬時被成片的漆黑羽毛團團包圍……",
+            "scene": "豪宅",
+            "cue": ""
+          },
+          {
+            "id": "wealth_dream_3_negative_06",
+            "speaker": "我",
+            "text": "兩具身影，沒入陰影的暗黑之中——",
+            "scene": "豪宅",
+            "cue": ""
           }
         ]
       }

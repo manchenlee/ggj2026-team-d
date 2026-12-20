@@ -69,7 +69,7 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 ## 對話與夢境背景
 
-財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。
+財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。匯入「財慾線_DAY3夢境」時加上 `--day 3`。第三晚依當晚結果播放白線（神明廳）或黑線（豪宅，暫用預設夢境背景）。
 
 對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 

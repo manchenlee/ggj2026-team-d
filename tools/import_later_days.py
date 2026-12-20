@@ -7,7 +7,7 @@ from pathlib import Path
 from import_prologue import ROOT, sync_catalog
 
 # Counts per route (lust, power, wealth): shared intro, white, black.
-# Wealth DAY2 dream uses import_wealth_dream.py and the daily dream table.
+# Wealth DAY2 and DAY3 dreams use import_wealth_dream.py and the daily dream table.
 SHEETS = {
     "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
@@ -53,10 +53,11 @@ def branch(prefix, rows, counts):
     for row in rows:
         if not any(row):
             continue
-        # Some sheets mark the first spoken line in column D instead of a heading.
+        # Some sheets mark the first spoken line in column D or E instead of a heading.
         heading = row[1] in ("白線", "黑線")
-        if heading or row[3] in ("【白線】", "【黑線】"):
-            marker = row[1] if heading else row[3][1:-1]
+        marker = next((v for v in row[3:5] if v in ("【白線】", "【黑線】")), "")
+        if heading or marker:
+            marker = row[1] if heading else marker[1:-1]
             current = "positive" if marker == "白線" else "negative"
             if current in parts:
                 raise ValueError(f"{prefix}: duplicate {current}")

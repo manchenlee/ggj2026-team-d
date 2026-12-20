@@ -1,6 +1,6 @@
 # 編劇與美術交接
 
-data 內為 UTF-8 JSON。已同步序章、三天共同事件、第二天起床、三條第一天夢境，愛慾和權慾的第二天至結局，以及財慾線第二天現實、第二天夢境及第三天現實。財慾線第三天夢境、結局與延長測試天數的內容仍用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
+data 內為 UTF-8 JSON。已同步序章、三天共同事件、第二天起床、三條第一天夢境，愛慾和權慾的第二天至結局，以及財慾線第二、三天的現實與夢境。財慾線結局與延長測試天數的內容仍用暫代資料。請勿手改試算表或同步產物。遊戲本身不連網。
 
 ## 更新序章
 
@@ -55,7 +55,7 @@ python3 -B tools/import_later_days.py ~/Downloads --godot /Applications/Godot.ap
 - endings.json 使用路線加 _good 或 _bad，例如 wealth_good。
 - ui.json 管理祭壇的動態文字，day 依序保留 %d、%d、%s。固定按鈕文字在各場景。
 
-財慾第二天夢境使用獨立匯入器。將「財慾線_DAY2夢境.csv」放入同一資料夾後執行 `python3 -B tools/import_wealth_dream.py ~/Downloads --godot /Applications/Godot.app/Contents/MacOS/Godot`，同步到 dreams.json 的 wealth → "2"。
+財慾第二、三天夢境使用獨立匯入器。將「財慾線_DAY2夢境.csv」放入同一資料夾後執行 `python3 -B tools/import_wealth_dream.py ~/Downloads --godot /Applications/Godot.app/Contents/MacOS/Godot`，同步到 dreams.json 的 wealth → "2"。匯入「財慾線_DAY3夢境.csv」時加上 `--day 3`，只更新 wealth → "3"。E 欄標示兩條分支的第一句，第 17 列只有角色名，略過不播放。
 
 尚未同步的夢境可以以下列格式編輯。依序新增每句，speaker 可為空字串，text 不可空白。每句可指定 background 與 portrait，未填就清除該圖。
 

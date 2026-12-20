@@ -85,6 +85,8 @@ func _check_scene_art(line: Dictionary, dreaming: bool) -> void:
 		expected = "dream_d2_lust_negative"
 	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
 		expected = "dream_d3_power_positive"
+	elif id.begins_with("wealth_dream_3_positive_"):
+		expected = "altar_background"
 	var node := "%dream_art" if dreaming else "%background"
 	var art: TextureRect = main.get_node("narrative").get_node(node)
 	if expected:
@@ -915,3 +917,10 @@ func _test_story_branches() -> void:
 	run.day = 3
 	run.history.assign(["negative", "negative", "positive"])
 	_check(run.ending_result() == "negative", "Majority differs from final roll")
+	run.route = "wealth"
+	var white := story.dream_lines(run)
+	_check(white.size() == 15 and white[0].scene == "神明廳", "Wealth DAY3 white dream")
+	_check(white[13].speaker.is_empty(), "Wealth DAY3 unnamed speaker")
+	run.history.assign(["positive", "positive", "negative"])
+	var black := story.dream_lines(run)
+	_check(black.size() == 6 and black[0].scene == "豪宅", "Wealth DAY3 black dream")

@@ -33,3 +33,8 @@ in `scenes/altar.tscn`. It covers the canvas while keeping its aspect ratio.
 
 For enlarged text, use the top inset first, then up to half the line spacing.
 Limit the font increase to that budget to preserve the space below line two.
+
+On the lust route, a line whose cue contains 牛奶糖 and 出現, 顯示 or 展示
+shows the supplied artwork (`牛奶糖.png`, stored as `assets/props/milk_candy.png`)
+in a Navy log panel centered in the space above the dialogue. The panel clears
+on the next unmarked line or when dialogue ends. Dialogue text alone never triggers it.
