@@ -86,6 +86,13 @@ func check_scene_art(line: Dictionary, dreaming: bool) -> void:
 func check_line(id: String) -> void:
 	var overlay: ColorRect = _game.main.get_node("narrative/%ending_filter")
 	var step := id.get_slice("_", 3).to_int() if id.begins_with("power_ending_negative_") else 0
+	if step == 8:
+		# Leave an effect playing to exercise the cut on the next line.
+		_game.main.get_node("sfx").on_offered("good")
+	elif step >= 9:
+		for player in _game.main.get_children():
+			if player is AudioStreamPlayer and player.bus in [&"BGM", &"SFX"]:
+				_game._check(not player.playing, "Silent blackout: " + id + " " + player.name)
 	var intro := id in ["power_ending_intro_01", "power_ending_intro_02"]
 	if id in ["power_ending_positive_01", "power_ending_negative_01"]:
 		_game._check(

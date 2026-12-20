@@ -1,5 +1,6 @@
 extends SceneTree
 
+const COMMON := preload("res://tests/common_checks.gd")
 const TOUCH := preload("res://tests/touch_input.gd")
 const MAIN_SCENE := preload("res://scenes/main.tscn")
 const PHASE := GameManager.Phase
@@ -117,23 +118,19 @@ func _read(lines: Array, hide_at: String = "") -> void:
 		if memory_player:
 			_check_music("breath_tenderly")
 			_check(main.music_player == memory_player, "Keep memory music until dream ends")
+		COMMON.check_sound(line.get("id", ""), _check_effect)
 		match line.get("id"):
-			"day_two_wake_chime":
-				_check_effect("doorbell")
-			"prologue_cast_throw":
-				_check_effect("jiaobei")
 			"day_one_intro_request", "day_2_intro_01", "day_3_intro_02", "day_3_intro_03":
 				_check_music("dark_slow_to_beat")
 			"lust_reality_3_positive_03":
 				_check_music("breath_tenderly")
 			"lust_dream_3_intro_03":
 				_check_music("rise_of_will")
-			"power_reality_2_intro_01":
-				_check_effect("phone_ring")
-			"power_dream_2_negative_11":
-				_check_effect("thunder")
-				_check_music("tetsuya_ake_no_iraira_kibun")
-			"power_ending_negative_05":
+			"power_dream_2_positive_04":
+				_check_effect("crowd_cheer")
+			"power_dream_2_negative_11", "power_ending_negative_05":
+				if line.id == "power_ending_negative_05":
+					_check(not main.get_node("sfx").playing, "Silence crowd at temple shadow")
 				_check_music("tetsuya_ake_no_iraira_kibun")
 		filter_checks.check_line(line.get("id", ""))
 		filter_checks.check_scene_art(line, dreaming)
@@ -894,7 +891,7 @@ func _play(route: String, good: bool) -> void:
 				)
 				_read(story.day_two_wake.dialogue)
 			else:
-				preload("res://tests/common_checks.gd").run(story.later.common, _check)
+				COMMON.run(story.later.common, _check)
 				_read(story.later.common["3"].wake)
 			_check(game.phase == PHASE.REALITY and game.result == result, "Wake to reality")
 			_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))

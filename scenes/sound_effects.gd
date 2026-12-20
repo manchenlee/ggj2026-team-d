@@ -8,7 +8,18 @@ const WRAPPER := preload("res://assets/audio/sfx/wrapper.mp3")
 const METAL := preload("res://assets/audio/sfx/metal.mp3")
 const WING := preload("res://assets/audio/sfx/wing.mp3")
 const THUNDER := preload("res://assets/audio/sfx/thunder.mp3")
+const CROWD_CHEER := preload("res://assets/audio/sfx/crowd_cheer.mp3")
 const LINE_CUES := {
+	"day_one_power_call": CROWD_CHEER,
+	"day_one_power_chant": CROWD_CHEER,
+	"day_one_power_praise": CROWD_CHEER,
+	"power_dream_2_positive_03": CROWD_CHEER,
+	"power_dream_2_negative_02": CROWD_CHEER,
+	"power_dream_2_negative_07": CROWD_CHEER,
+	"power_dream_2_negative_09": CROWD_CHEER,
+	"power_dream_2_negative_18": CROWD_CHEER,
+	"power_ending_negative_03": CROWD_CHEER,
+	"wealth_reality_3_negative_04": CROWD_CHEER,
 	"prologue_cast_throw": JIAOBEI,
 	"day_two_wake_chime": DOORBELL,
 	"lust_ending_positive_11": DOORBELL,
@@ -41,7 +52,9 @@ const TRIM_DB := {
 
 
 func on_line_shown(id: String) -> void:
-	if LINE_CUES.has(id):
+	if id == "power_ending_negative_05" and stream == CROWD_CHEER:
+		stop()
+	elif LINE_CUES.has(id):
 		_play_effect(LINE_CUES[id])
 
 

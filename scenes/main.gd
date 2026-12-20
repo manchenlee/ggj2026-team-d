@@ -192,7 +192,14 @@ func _update_music() -> void:
 
 
 func _on_line_shown(id: String) -> void:
-	if MUSIC_CUES.has(id):
+	if id == "power_ending_negative_09":
+		$sfx.stop()
+		music_player = null
+		# Rapid advances can leave both sides of a crossfade playing.
+		for player in _music_fades.keys():
+			_music_fades[player].kill()
+			_stop_music(player)
+	elif MUSIC_CUES.has(id):
 		_play_music(MUSIC_CUES[id])
 
 
