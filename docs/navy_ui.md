@@ -26,6 +26,13 @@ During dialogue, the background covers the 16:9 canvas and may crop at the
 edges. Lines without background art show the default pattern. Portraits keep
 their proportions behind the inset bottom dialogue panel. Dialogue starts at the top and fits two lines with 12 px spacing.
 Only the first manual line break is retained on screen. Click to advance unless a choice is pending.
+
+The dialogue controls share the right inset of the dialogue text. AUTO waits
+for typing to finish before advancing. SKIP only advances lines already read
+in this session and stops at the first unread line. Advancing past a line
+marks its story ID as read. Returning to the title clears LOG and retains
+read IDs until the game closes or the browser reloads. LOG shows this run's
+dialogue on a single full-screen mask. Close it with × or Escape.
 The top-right × uses the Navy close, close2 and close3 textures for normal,
 hover and pressed states. It hides the dialogue panel and keeps choices
 available. Click outside the choices or press confirm to restore the same line.

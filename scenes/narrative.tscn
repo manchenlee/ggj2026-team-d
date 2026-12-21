@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/dialogue_controls.gd" id="controls"]
+
 [ext_resource type="Script" path="res://scenes/narrative_curtain.gd" id="curtain"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/navy/close.png" id="close"]
@@ -226,6 +228,38 @@ texture_hover = ExtResource("close_hover")
 texture_pressed = ExtResource("close_pressed")
 stretch_mode = 0
 
+[node name="controls" type="HBoxContainer" parent="dialogue/overlay"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 26.0
+offset_bottom = 78.0
+offset_right = -192.0
+offset_left = -192.0
+grow_horizontal = 0
+theme_override_constants/separation = 28
+script = ExtResource("controls")
+
+[node name="auto" type="Button" parent="dialogue/overlay/controls"]
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 29
+text = "AUTO"
+toggle_mode = true
+
+[node name="skip" type="Button" parent="dialogue/overlay/controls"]
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 29
+text = "SKIP"
+toggle_mode = true
+
+[node name="log" type="Button" parent="dialogue/overlay/controls"]
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 29
+text = "LOG"
+
 [node name="actions" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -268,6 +302,40 @@ theme_override_font_sizes/font_size = 40
 unique_name_in_owner = true
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 40
+
+[node name="history" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.04, 0.76)
+
+[node name="entries" type="RichTextLabel" parent="history"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 252.0
+offset_top = 72.0
+offset_right = -252.0
+offset_bottom = -72.0
+theme_override_fonts/normal_font = SubResource("dialogue_font")
+theme_override_font_sizes/normal_font_size = 36
+scroll_following = true
+
+[node name="close_history" type="TextureButton" parent="history"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -86.0
+offset_top = 34.0
+offset_right = -38.0
+offset_bottom = 82.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("close")
+texture_hover = ExtResource("close_hover")
+texture_pressed = ExtResource("close_pressed")
+stretch_mode = 0
 
 [editable path="environment/background"]
 [editable path="environment/background/ambient_lighting"]

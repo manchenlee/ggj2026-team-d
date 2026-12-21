@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bx538tqskb2b3"]
 
-[ext_resource type="Script" path="res://scenes/main.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
-[ext_resource type="PackedScene" path="res://scenes/altar.tscn" id="altar"]
-[ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
+[ext_resource type="Script" uid="uid://c61ste3ysokv2" path="res://scenes/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c6mtrojbu25x0" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/black_fade.tscn" id="fade"]
-[ext_resource type="Script" path="res://scenes/sound_effects.gd" id="sfx"]
+[ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
+[ext_resource type="Script" uid="uid://cc2bkerdoml8s" path="res://scenes/sound_effects.gd" id="sfx"]
+[ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
 
-[node name="main" type="MarginContainer"]
+[node name="main" type="MarginContainer" unique_id=1924458413]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,44 +15,46 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="bgm" type="AudioStreamPlayer" parent="."]
+[node name="bgm" type="AudioStreamPlayer" parent="." unique_id=1208052018]
 volume_db = -8.0
-bus = &"BGM"
 playback_type = 1
 
-[node name="sfx" type="AudioStreamPlayer" parent="."]
-bus = &"SFX"
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=1119568562]
 script = ExtResource("sfx")
 
-[node name="backdrop" type="CanvasLayer" parent="."]
+[node name="backdrop" type="CanvasLayer" parent="." unique_id=1185735786]
 layer = -2
 
-[node name="pattern" type="TextureRect" parent="backdrop"]
+[node name="pattern" type="TextureRect" parent="backdrop" unique_id=1144611758]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 1
 
-[node name="title" parent="." instance=ExtResource("title")]
+[node name="title" parent="." unique_id=2010648951 instance=ExtResource("title")]
+visible = false
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-visible = false
 
-[node name="altar" parent="." instance=ExtResource("altar")]
+[node name="altar" parent="." unique_id=1236785142 instance=ExtResource("altar")]
 visible = false
+layout_mode = 2
 
-[node name="narrative" parent="." instance=ExtResource("narrative")]
+[node name="narrative" parent="." unique_id=606537998 instance=ExtResource("narrative")]
 visible = false
+layout_mode = 2
 
-[node name="error" type="Label" parent="."]
-size_flags_horizontal = 4
-size_flags_vertical = 4
+[node name="error" type="Label" parent="." unique_id=380852312]
 unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "資料載入失敗，請查看錯誤紀錄。"
 horizontal_alignment = 1
 vertical_alignment = 1
-visible = false
 
-[node name="black_fade" parent="." instance=ExtResource("fade")]
+[node name="black_fade" parent="." unique_id=1027743897 instance=ExtResource("fade")]

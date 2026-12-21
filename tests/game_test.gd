@@ -418,6 +418,7 @@ func _test_prologue() -> void:
 		_check(game.prologue_action.is_empty(), "Reset prologue")
 		await process_frame
 		await process_frame
+		await preload("res://tests/dialogue_checks.gd").run(self, action == "eat")
 		var panel: Control = main.get_node("narrative/%dialogue")
 		var close: Control = main.get_node("narrative/%close_dialogue")
 		var words: RichTextLabel = main.get_node("narrative/%words")

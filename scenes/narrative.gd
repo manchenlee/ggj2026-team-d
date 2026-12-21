@@ -69,6 +69,7 @@ var lines: Array
 var index: int
 var source: GameManager.Phase
 
+var _read_ids: Dictionary[String, bool] = {}
 var _art_fade: Tween
 var _dream_art_cue := ""
 var _fade: Tween
@@ -80,10 +81,21 @@ var _fade: Tween
 
 
 func _ready() -> void:
-	%typewriter.excluded_button = %close_dialogue
+	%typewriter.excluded_controls.assign([%close_dialogue, %controls, %history])
+	%controls.setup(%typewriter)
+	%controls.advance_requested.connect(_advance)
+	%actions.visibility_changed.connect(_update_controls)
+	%history.visibility_changed.connect(_update_controls)
+
+
+func _update_controls() -> void:
+	%dialogue.modulate.a = 0.0 if %history.visible else 1.0
+	%controls.visible = not %actions.visible and index < lines.size()
+	%typewriter.set_process_input(not %history.visible and %typewriter.is_processing())
 
 
 func reset_background() -> void:
+	%controls.reset()
 	_clear_previous_art()
 	%previous_art/image.texture = null
 	%background.texture = _default_background
@@ -91,6 +103,8 @@ func reset_background() -> void:
 
 
 func play(dialogue: Array, phase: GameManager.Phase) -> void:
+	%controls.stop()
+	%history.hide()
 	%dialogue.show()
 	if _fade:
 		_fade.kill()
@@ -104,11 +118,17 @@ func play(dialogue: Array, phase: GameManager.Phase) -> void:
 	%background.visible = not %dream_background.visible
 	lines = dialogue
 	index = 0
+	_update_controls()
 	_show_line()
 
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
+		return
+	if %history.visible:
+		if event.is_action_pressed("ui_cancel"):
+			%history.hide()
+			get_viewport().set_input_as_handled()
 		return
 	if not %typewriter.accepts_confirm(event):
 		return
@@ -119,11 +139,20 @@ func _input(event: InputEvent) -> void:
 	if %actions.visible or index >= lines.size():
 		return
 	get_viewport().set_input_as_handled()
+	%controls.stop()
+	_advance()
+
+
+func _advance() -> void:
+	var id: String = lines[index].get("id", "")
+	if not id.is_empty():
+		_read_ids[id] = true
 	index += 1
 	if index == lines.size():
 		%prop_panel.hide()
 		if lines.back().get("id", "") == "prologue_cast_desire":
 			%curtain.finish_wish_prompt()
+		%controls.hide()
 		completed.emit(source)
 	else:
 		_show_line()
@@ -158,6 +187,7 @@ func _show_line() -> void:
 	elif id in ["prologue_burn_lighter", "prologue_eat_cook"]:
 		%reveal.hide()
 	_show_words(line.text, id)
+	%controls.record(line, _read_ids.has(id))
 	_show_art(line, id)
 	%curtain.show_line(id, temple_shadow, fade_duration)
 	match id:
