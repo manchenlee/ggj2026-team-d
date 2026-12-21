@@ -129,8 +129,6 @@ func _read(lines: Array, hide_at: String = "") -> void:
 			"power_dream_2_positive_04":
 				_check_effect("crowd_cheer")
 			"power_dream_2_negative_11", "power_ending_negative_05":
-				if line.id == "power_ending_negative_05":
-					_check(not main.get_node("sfx").playing, "Silence crowd at temple shadow")
 				_check_music("tetsuya_ake_no_iraira_kibun")
 		filter_checks.check_line(line.get("id", ""))
 		filter_checks.check_scene_art(line, dreaming)

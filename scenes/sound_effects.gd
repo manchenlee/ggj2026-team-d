@@ -19,6 +19,7 @@ const LINE_CUES := {
 	"power_dream_2_negative_09": CROWD_CHEER,
 	"power_dream_2_negative_18": CROWD_CHEER,
 	"power_ending_negative_03": CROWD_CHEER,
+	"power_ending_negative_05": THUNDER,
 	"wealth_reality_3_negative_04": CROWD_CHEER,
 	"prologue_cast_throw": JIAOBEI,
 	"day_two_wake_chime": DOORBELL,
@@ -52,9 +53,7 @@ const TRIM_DB := {
 
 
 func on_line_shown(id: String) -> void:
-	if id == "power_ending_negative_05" and stream == CROWD_CHEER:
-		stop()
-	elif LINE_CUES.has(id):
+	if LINE_CUES.has(id):
 		_play_effect(LINE_CUES[id])
 
 

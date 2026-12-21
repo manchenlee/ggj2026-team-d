@@ -30,5 +30,5 @@ static func check_sound(id: String, check_effect: Callable) -> void:
 			check_effect.call("jiaobei")
 		"power_reality_2_intro_01":
 			check_effect.call("phone_ring")
-		"power_dream_2_negative_11":
+		"power_dream_2_negative_11", "power_ending_negative_05":
 			check_effect.call("thunder")
