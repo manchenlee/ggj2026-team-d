@@ -3724,14 +3724,56 @@
         {
           "id": "power_ending_negative_04",
           "speaker": "我",
-          "text": "從今以後，可得改口稱呼我為神明大人啦！",
+          "text": "從今以後，可得改口稱呼哀家為神明大人啦！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04b",
+          "speaker": "",
+          "text": "「好！」「神明大人！！」「神明大人偉大！！！」",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04c",
+          "speaker": "我",
+          "text": "（啊哈，太舒服了。那隻鳥實在蠢極，火侯不到就來威脅哀家，\n祂絕對料不到我隔天醒來立刻封印了筊杯。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04d",
+          "speaker": "我",
+          "text": "（祂曾經擁有的一切，現在全是我的了！\n神啊，我一定會替您享受眾人的愛戴，請安息吧。）",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04e",
+          "speaker": "我",
+          "text": "汝等聽好了！今日，哀家將飛升成神，\n而黑天額魔神教也將迎來新生！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04f",
+          "speaker": "我",
+          "text": "如同父母為嬰兒命名，\n哀家亦將為這全新的信仰賜予名諱！",
+          "scene": "神殿",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_04g",
+          "speaker": "我",
+          "text": "往後承載吾教全新信仰與精神的神聖名諱便是──",
           "scene": "神殿",
           "cue": ""
         },
         {
           "id": "power_ending_negative_05",
           "speaker": "",
-          "text": "語音剛落，一道巨大的黑影驀然籠罩了整座神殿。",
+          "text": "語音未落，一道巨大的黑影驀然籠罩了整座神殿。",
           "scene": "神殿",
           "cue": ""
         },
@@ -3752,7 +3794,7 @@
         {
           "id": "power_ending_negative_08",
           "speaker": "我",
-          "text": "哎呀，區區雞翅也敢來給哀家──",
+          "text": "逃出來了？區區雞翅也敢來給哀家──",
           "scene": "神殿",
           "cue": ""
         },
@@ -3766,7 +3808,7 @@
         {
           "id": "power_ending_negative_10",
           "speaker": "我",
-          "text": "奇怪，我怎麼看不見東西了──",
+          "text": "奇怪，哀家怎麼看不見東西了──",
           "scene": "",
           "cue": ""
         },

@@ -22,7 +22,7 @@ static func check_sound(id: String, check_effect: Callable) -> void:
 			check_effect.call("crowd_cheer")
 		"power_dream_2_negative_02", "power_dream_2_negative_07", "power_dream_2_negative_09":
 			check_effect.call("crowd_cheer")
-		"power_dream_2_negative_18", "power_ending_negative_03":
+		"power_dream_2_negative_18", "power_ending_negative_03", "power_ending_negative_04b":
 			check_effect.call("crowd_cheer")
 		"day_two_wake_chime":
 			check_effect.call("doorbell")

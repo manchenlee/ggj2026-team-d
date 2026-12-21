@@ -15,6 +15,7 @@ const POWER_SHOUTS := [
 	"power_dream_2_negative_11",
 	"power_dream_2_negative_18",
 	"power_ending_negative_03",
+	"power_ending_negative_04b",
 ]
 const HIGHLIGHTED_OFFERINGS := {
 	"day_one_good_chocolate": "一小顆有點融化的巧克力",

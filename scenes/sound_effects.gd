@@ -19,6 +19,7 @@ const LINE_CUES := {
 	"power_dream_2_negative_09": CROWD_CHEER,
 	"power_dream_2_negative_18": CROWD_CHEER,
 	"power_ending_negative_03": CROWD_CHEER,
+	"power_ending_negative_04b": CROWD_CHEER,
 	"power_ending_negative_05": THUNDER,
 	"wealth_reality_3_negative_04": CROWD_CHEER,
 	"prologue_cast_throw": JIAOBEI,
