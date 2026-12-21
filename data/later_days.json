@@ -210,7 +210,7 @@
         {
           "id": "day_3_intro_01",
           "speaker": "",
-          "text": "這時候，筊杯又說話了",
+          "text": "這時候，筊杯又說話了：",
           "scene": "神明廳",
           "cue": "DAY3供品"
         },
@@ -2193,7 +2193,7 @@
           "speaker": "",
           "text": "突然，祭壇上的 xphone 響了。",
           "scene": "神明廳",
-          "cue": ""
+          "cue": "出現道具_xphone"
         },
         {
           "id": "power_reality_2_intro_02",
@@ -2404,7 +2404,7 @@
           "speaker": "",
           "text": "今天的神殿也一如既往地熱鬧。\n不過，這回我可不是來激情演講的。",
           "scene": "神殿",
-          "cue": ""
+          "cue": "施展奇蹟的女主"
         },
         {
           "id": "power_dream_2_intro_03",
@@ -2826,7 +2826,7 @@
           "speaker": "",
           "text": "然而，一份蓋滿紅色印章的文件引起了我的注意。",
           "scene": "神明廳",
-          "cue": ""
+          "cue": "出現道具_建築文件"
         },
         {
           "id": "power_reality_3_positive_06",
@@ -2975,7 +2975,7 @@
           "speaker": "",
           "text": "祭壇正中央端坐著一尊我的青銅像，\n兩旁還擺著好幾幅大小不一的肖像畫。",
           "scene": "神明廳",
-          "cue": ""
+          "cue": "出現道具_主角青銅像"
         },
         {
           "id": "power_reality_3_negative_04b",
