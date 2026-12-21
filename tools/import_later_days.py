@@ -13,7 +13,7 @@ SHEETS = {
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
     "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 26), (11, 2, 7)),
     "dream_3": ("DAY3夢境", (5, 30, 19), (2, 35, 21)),
-    "ending": ("DAY4結局", (0, 19, 19), (2, 18, 15), (0, 8, 8)),
+    "ending": ("DAY4結局", (0, 19, 19), (2, 18, 17), (0, 8, 8)),
 }
 CONDITIONS = {"if DAY2現實_白 =1": "positive", "if DAY2現實_白 =0": "negative"}
 
@@ -34,6 +34,10 @@ INSERTIONS = {"power_reality_3_negative": 5, "power_dream_3_positive": 9}
 
 
 def line_id(prefix, number):
+    if prefix == "power_ending_negative" and number > 10:
+        if number <= 12:
+            return prefix + ("_10b" if number == 11 else "_10c")
+        number -= 2
     insertion = INSERTIONS.get(prefix)
     if insertion and number >= insertion:
         number -= 1

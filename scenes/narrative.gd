@@ -60,6 +60,11 @@ const AUDITORIUM_LINES := [
 	"lust_reality_3_negative_22",
 ]
 
+@export var erosion_strength: Dictionary[String, float] = {
+	"power_ending_negative_07": 0.12,
+	"power_ending_negative_10b": 0.38,
+	"power_ending_negative_10c": 0.78,
+}
 @export var temple_shadow := Color(0.25, 0.0, 0.0, 0.65)
 @export_range(1, 20) var emphasis_step := 12
 
@@ -281,7 +286,12 @@ func _show_words(text: String, id: String) -> void:
 	var step := _fit_emphasis(2 if crescendo else int(shout))
 	var offering: String = HIGHLIGHTED_OFFERINGS.get(id, "")
 	var start := text.find(offering) if not offering.is_empty() else -1
-	if shout:
+	if id in erosion_strength:
+		var effect := preload("res://scenes/text_erosion.gd").new()
+		words.push_customfx(effect, {"strength": erosion_strength[id]})
+		words.add_text(text)
+		words.pop()
+	elif shout:
 		words.push_font_size(words.get_theme_font_size("normal_font_size") + step)
 		words.add_text(text)
 		words.pop()

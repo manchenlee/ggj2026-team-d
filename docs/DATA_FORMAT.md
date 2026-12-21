@@ -88,3 +88,5 @@ miracles.json 使用與夢境相同的索引。每個分支至少一個物件，
 調整 scenes/narrative.tscn 的 stage、scenes/altar.tscn 的 display 或標題與路線場景即可更換版面。保留腳本使用的唯一節點名稱與訊號。修改後執行 GAME_DESIGN.md 的驗證指令。若啟動失敗，依 JSON_INVALID 行號或 CONTENT_INVALID 分支修正資料。
 
 序章祈求句依驚嘆號分段，第二、三次重複依序增加一倍、兩倍 emphasis_step（可在 narrative 場景調整）。驚嘆號跟隨前面的字級。下一句在畫面正中央淡入預設筊杯（fade_duration 預設 0.6 秒），直到選定動作。
+
+權慾線黑結局的兩句重複台詞沿用前一句編號加後綴（power_ending_negative_10b、10c），後續 ID 維持不變。可在 narrative 場景的 erosion_strength 依 ID 調整遮蔽比例（0 到 1）。前兩字保留，符號只影響畫面。執行 godot --headless -s tests/erosion_test.gd 檢查三階段侵蝕與換行。

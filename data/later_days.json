@@ -3738,7 +3738,7 @@
         {
           "id": "power_ending_negative_07",
           "speaker": "黑天額魔神",
-          "text": "女人，妳做得比我預想的還要出色嘛。",
+          "text": "女人，時候到了。",
           "scene": "神殿",
           "cue": ""
         },
@@ -3760,6 +3760,20 @@
           "id": "power_ending_negative_10",
           "speaker": "我",
           "text": "奇怪，我怎麼看不見東西了──",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_10b",
+          "speaker": "",
+          "text": "黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你",
+          "scene": "",
+          "cue": ""
+        },
+        {
+          "id": "power_ending_negative_10c",
+          "speaker": "",
+          "text": "黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你黑天額找到了你",
           "scene": "",
           "cue": ""
         },
