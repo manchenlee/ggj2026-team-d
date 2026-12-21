@@ -3329,14 +3329,21 @@
         {
           "id": "power_dream_3_positive_25",
           "speaker": "青梅竹馬",
-          "text": "反正你現在這麼強。",
+          "text": "反正也用不上這東西了吧？你現在這麼強。",
+          "scene": "主角房間",
+          "cue": ""
+        },
+        {
+          "id": "power_dream_3_positive_25b",
+          "speaker": "我",
+          "text": "……",
           "scene": "主角房間",
           "cue": ""
         },
         {
           "id": "power_dream_3_positive_26",
           "speaker": "",
-          "text": "我只能乾看他的身軀化為光點消逝。\n明明掌握了千萬生靈心之所向，卻連重要的人都留不住……",
+          "text": "我只能乾看他的身軀化為光點消逝。\n明明掌握了千萬生靈心之所向，卻連最重要的人都沒辦法留住──",
           "scene": "主角房間",
           "cue": ""
         },

@@ -12,7 +12,7 @@ SHEETS = {
     "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
     "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 26), (11, 2, 7)),
-    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 35, 21)),
+    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 36, 21)),
     "ending": ("DAY4結局", (0, 19, 19), (2, 18, 17), (0, 8, 8)),
 }
 CONDITIONS = {"if DAY2現實_白 =1": "positive", "if DAY2現實_白 =0": "negative"}
@@ -30,7 +30,7 @@ def read(directory, title):
 
 
 # Insertions keep existing localization, music and staging keys intact.
-INSERTIONS = {"power_reality_3_negative": 5, "power_dream_3_positive": 9}
+INSERTIONS = {"power_reality_3_negative": (5,), "power_dream_3_positive": (9, 27)}
 
 
 def line_id(prefix, number):
@@ -38,10 +38,12 @@ def line_id(prefix, number):
         if number <= 12:
             return prefix + ("_10b" if number == 11 else "_10c")
         number -= 2
-    insertion = INSERTIONS.get(prefix)
-    if insertion and number >= insertion:
+    position = number
+    for insertion in INSERTIONS.get(prefix, ()):
+        if position < insertion:
+            break
         number -= 1
-        if number == insertion - 1:
+        if position == insertion:
             return f"{prefix}_{number:02}b"
     # The two closing thoughts traded places on both paths.
     if prefix in ("power_reality_3_positive", "power_reality_3_negative"):
