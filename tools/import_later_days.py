@@ -12,7 +12,7 @@ SHEETS = {
     "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
     "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
     "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 26), (11, 2, 7)),
-    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 36, 21)),
+    "dream_3": ("DAY3夢境", (5, 30, 19), (2, 37, 21)),
     "ending": ("DAY4結局", (0, 19, 19), (2, 18, 23), (0, 8, 8)),
 }
 CONDITIONS = {"if DAY2現實_白 =1": "positive", "if DAY2現實_白 =0": "negative"}
@@ -30,7 +30,7 @@ def read(directory, title):
 
 
 # Insertions keep existing localization, music and staging keys intact.
-INSERTIONS = {"power_reality_3_negative": (5,), "power_dream_3_positive": (9, 27)}
+INSERTIONS = {"power_reality_3_negative": (5,), "power_dream_3_positive": (9, 13, 28)}
 POWER_BLACK_KEYS = (
     "01 02 03 04 04b 04c 04d 04e 04f 04g 05 06 07 08 09 10 10b 10c 11 12 13 14 15"
 ).split()

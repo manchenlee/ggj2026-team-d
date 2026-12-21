@@ -234,7 +234,7 @@ func _check_power(screen: Node, power: Dictionary) -> void:
 					_game._check(art.scale.y > 1.0 and curtain.color == Color.WHITE, id)
 					await _game.create_timer(0.2).timeout
 					_game._check(not curtain.visible and tint.color == screen.temple_shadow, id)
-				"power_dream_3_positive_11", "power_ending_positive_17":
+				"power_dream_3_positive_11", "power_dream_3_positive_11b", "power_ending_positive_17":
 					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
 				"power_dream_3_positive_33", "power_ending_positive_04":
 					await _game.create_timer(0.2).timeout
