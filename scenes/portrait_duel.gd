@@ -4,12 +4,14 @@ extends TextureRect
 @export_range(0.1, 1.0) var movement_duration := 0.32
 @export_range(0.1, 2.0) var dissolve_duration := 0.75
 
+var active := false
 var _motion: Tween
 
 
 func reset(deity: TextureRect) -> void:
-	if not visible:
+	if not active:
 		return
+	active = false
 	if _motion:
 		_motion.kill()
 	hide()
@@ -28,21 +30,30 @@ func stage(id: String, deity: TextureRect) -> bool:
 	var step := id.get_slice("_", 4).to_int()
 	if step < 1 or step > (10 if dark else 14):
 		return false
-	show()
-	deity.show()
+	active = true
+	visible = dark or step not in range(3, 6)
+	deity.visible = dark or step != 6
 	pivot_offset = size * Vector2(0.5, 1.0)
 	deity.pivot_offset = pivot_offset
 	material.set_shader_parameter("blurred", dark)
 	material.set_shader_parameter("glow", 0.35 if dark and step >= 7 else 0.0)
 	# Reconstruct the pose on each line so skipping never leaves a half-finished move.
 	var strike := 3 if dark else 2
-	var fallen := step >= strike and (dark or step < 6)
+	var fallen := step == strike or (dark and step > strike)
 	var blocking := not dark and step in range(7, 10)
 	position = size * (Vector2(-0.12, 0.17) if fallen else Vector2(-0.24, 0))
 	rotation = -0.48 if fallen else 0.0
 	scale = Vector2.ONE * 0.89
 	deity.position = size * Vector2(0.15 if step == strike else 0.22, 0)
-	deity.scale = Vector2.ONE * (1.08 if not dark and step in [5, 6] else 0.89)
+	deity.scale = Vector2.ONE * (1.08 if not dark and step == 5 else 0.89)
+	if not dark:
+		if step == strike:
+			position.y = size.y
+		elif step in range(3, 6):
+			deity.position.x = 0.0
+		elif step == 6:
+			position = Vector2.ZERO
+			scale = Vector2.ONE
 	if blocking:
 		position.x = -0.09 * size.x
 		deity.position.x = 0.12 * size.x
@@ -51,6 +62,8 @@ func stage(id: String, deity: TextureRect) -> bool:
 		_move(self, "position:x", -0.24 * size.x, position.x)
 		_move(self, "position:y", 0.0, position.y)
 		_move(self, "rotation", 0.0, rotation)
+		if not dark:
+			_motion.chain().tween_callback(hide)
 	elif not dark and step == 5:
 		_move(deity, "scale", Vector2.ONE * 0.89, deity.scale)
 	elif not dark and step in [7, 10]:

@@ -21,7 +21,7 @@ func _run() -> void:
 	var story := NarrativeLoader.new()
 	_check(story.load_all(), "Load dialogue")
 	_check_deity_layout(scene, story)
-	_check_lust_dream(scene, story.later.lust.dream_3)
+	await _check_lust_dream(scene, story.later.lust.dream_3)
 	_check_prop_reveals(scene, story)
 	var lines: Array = story.later.lust.dream_2.positive
 	var by_id := {}
@@ -177,12 +177,24 @@ func _check_lust_dream(scene: Node, dream: Dictionary) -> void:
 			var active := (
 				not id.contains("_intro_") and step <= (14 if result == "positive" else 10)
 			)
-			_check(duel.visible == active, id)
+			var white: bool = result == "positive"
+			_check(duel.visible == (active and not (white and step in range(3, 6))), id)
 			if active:
-				_check(deity.is_visible_in_tree() and deity.is_processing(), id)
-				_check(duel.position.x < deity.position.x, id)
+				var god_visible := not white or step != 6
+				_check(deity.is_visible_in_tree() == god_visible, id)
+				_check(deity.is_processing() == god_visible, id)
+				if duel.visible and god_visible:
+					_check(duel.position.x < deity.position.x, id)
 				_check(duel.material.get_shader_parameter("blurred") == (result == "negative"), id)
 			match id:
+				"lust_dream_3_positive_02":
+					await create_timer(duel.movement_duration + 0.1).timeout
+					_check(not duel.visible and deity.visible, "Friend falls out of frame")
+				"lust_dream_3_positive_05":
+					await create_timer(duel.movement_duration + 0.1).timeout
+					_check(deity.scale.x > 1.0 and not duel.visible and not portrait.texture, id)
+				"lust_dream_3_positive_06":
+					_check(duel.visible and duel.position == Vector2.ZERO and not deity.visible, id)
 				"lust_dream_3_positive_15", "lust_dream_3_positive_16", "lust_dream_3_positive_29":
 					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
 					_check(portrait.self_modulate == Color.WHITE, id)

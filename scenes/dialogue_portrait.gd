@@ -31,7 +31,7 @@ func show_line(line: Dictionary, first_line: bool) -> void:
 	var custom := NarrativeLoader.texture(line.get("portrait", ""))
 	var id: String = line.get("id", "")
 	var speaker: String = line.get("speaker", "")
-	var was_duel: bool = $duel.visible
+	var was_duel: bool = $duel.active
 	$duel.reset($deity)
 	self_modulate = Color.WHITE
 	if not custom and $duel.stage(id, $deity):
