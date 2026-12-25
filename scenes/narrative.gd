@@ -25,7 +25,10 @@ const HIGHLIGHTED_OFFERINGS := {
 }
 # These reveals have no item cue in the imported script.
 const LOTTERY_TICKET := preload("res://assets/props/lottery_ticket.png")
+const RED_ENVELOPE := preload("res://assets/props/red_envelope.png")
 const PROP_REVEALS := {
+	"wealth_reality_2_intro_02": RED_ENVELOPE,
+	"wealth_reality_2_intro_03": RED_ENVELOPE,
 	"lust_reality_3_positive_15": preload("res://assets/props/old_tin_box.png"),
 	"wealth_dream_2_positive_09": LOTTERY_TICKET,
 	"wealth_dream_2_negative_09": LOTTERY_TICKET,

@@ -51,15 +51,23 @@ func _run() -> void:
 	scene.play([variant], GameManager.Phase.DREAM)
 	_check(not panel.visible, "Only the lust route shows candy")
 	var card_seen := false
+	var envelope_lines := 0
 	for line in story.later.wealth.reality_2.intro:
 		scene.play([line], GameManager.Phase.REALITY)
-		if line.id == "wealth_reality_2_intro_04":
+		if line.id in ["wealth_reality_2_intro_02", "wealth_reality_2_intro_03"]:
+			envelope_lines += 1
+			_check(
+				panel.visible and art.texture == preload("res://assets/props/red_envelope.png"),
+				line.id
+			)
+		elif line.id == "wealth_reality_2_intro_04":
 			card_seen = (
 				panel.visible and art.texture == preload("res://assets/props/black_card.png")
 			)
 			_check(panel.get_global_rect().get_center() == scene.size / 2, "Centered prop")
 		else:
 			_check(not panel.visible, line.id)
+	_check(envelope_lines == 2, "Envelope stays visible through the interaction prompt")
 	_check(card_seen, "Black card revealed with the note")
 	scene.play([by_id.lust_dream_2_positive_18], GameManager.Phase.DREAM)
 	_check(deity.visible and not portrait.texture, "Deity shown")

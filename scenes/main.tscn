@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c61ste3ysokv2" path="res://scenes/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://c6mtrojbu25x0" path="res://scenes/altar.tscn" id="altar"]
+[ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="credits"]
 [ext_resource type="PackedScene" path="res://scenes/black_fade.tscn" id="fade"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
 [ext_resource type="Script" uid="uid://cc2bkerdoml8s" path="res://scenes/sound_effects.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
-[ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="credits"]
 
 [node name="main" type="MarginContainer" unique_id=1924458413]
 anchors_preset = 15
@@ -40,7 +40,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="credits" parent="." instance=ExtResource("credits")]
+[node name="credits" parent="." unique_id=1217369767 instance=ExtResource("credits")]
 visible = false
 layout_mode = 2
 

@@ -48,7 +48,9 @@ The Navy log panel displays supplied props at the center of the full viewport.
 Cues containing 出現, 顯示 or 展示 select the artwork by route and item name.
 
 - Lust uses 牛奶糖 (`assets/props/milk_candy.png`).
-- Wealth uses 黑卡 (`assets/props/black_card.png`). The shared Day 2 reality
+- Wealth shows 紅包袋 (`assets/props/red_envelope.png`) on Day 2 reality lines
+  `wealth_reality_2_intro_02` and `wealth_reality_2_intro_03`. Normal dialogue
+  advance reveals 黑卡 (`assets/props/black_card.png`). The shared Day 2 reality
   line `wealth_reality_2_intro_04` cues both the card and the note. Only the
   supplied card artwork is shown.
 
