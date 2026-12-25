@@ -30,12 +30,18 @@ def read(filename, limit=None):
         return [(row + [""] * 4)[:4] for row in islice(reader, limit) if any(row)]
 
 
+DAY_ONE_CG = {"power": "CG_眾信徒聽令", "lust": "CG_酒池肉林", "wealth": "CG_黑卡隨我刷"}
+
+
 def section(key, rows, scene):
     names = NAMES[key].split()
     if len(rows) != len(names):
         raise ValueError(f"{key}: expected {len(names)} lines, got {len(rows)}")
     lines = []
     for name, (speaker, text, location, cue) in zip(names, rows):
+        # DAY1 sheets use CG labels for the existing runtime scenes.
+        if location == DAY_ONE_CG.get(key):
+            location = scene
         if location != scene or not text.strip():
             raise ValueError(f"{key}/{name}: missing text or unexpected scene {location}")
         lines.append(dict(id=f"day_one_{key}_{name}", text=text, scene=location,

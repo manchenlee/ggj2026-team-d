@@ -10,8 +10,8 @@ from import_prologue import ROOT, sync_catalog
 # Wealth DAY2 and DAY3 dreams use import_wealth_dream.py and the daily dream table.
 SHEETS = {
     "reality_2": ("DAY2現實", (0, 16, 16), (9, 10, 9), (10, 11, 13)),
-    "dream_2": ("DAY2夢境", (0, 23, 24), (15, 21, 20)),
-    "reality_3": ("DAY3現實", (0, 29, 32), (0, 22, 26), (11, 2, 7)),
+    "dream_2": ("DAY2夢境", (0, 23, 25), (15, 21, 20)),
+    "reality_3": ("DAY3現實", (0, 29, 33), (0, 22, 26), (11, 2, 7)),
     "dream_3": ("DAY3夢境", (5, 30, 19), (2, 37, 21)),
     "ending": ("DAY4結局", (0, 19, 19), (2, 18, 23), (0, 8, 8)),
 }
@@ -30,7 +30,11 @@ def read(directory, title):
 
 
 # Insertions keep existing localization, music and staging keys intact.
-INSERTIONS = {"power_reality_3_negative": (5,), "power_dream_3_positive": (9, 13, 28)}
+INSERTIONS = {
+    "lust_dream_2_negative": (3,),
+    "power_reality_3_negative": (5,),
+    "power_dream_3_positive": (9, 13, 28),
+}
 POWER_BLACK_KEYS = (
     "01 02 03 04 04b 04c 04d 04e 04f 04g 05 06 07 08 09 10 10b 10c 11 12 13 14 15"
 ).split()
@@ -133,7 +137,7 @@ def apply_common_staging(events):
         line["scene"] = "主角房間"
 
 
-def import_story(directory, godot):
+def import_story(directory, godot, text_only=False):
     story = {"common": common(read(directory, "每天的共同事件"))}
     routes = [("lust", "愛慾線_"), ("power", "權慾線_"), ("wealth", "財慾線_")]
     for index, (route, name) in enumerate(routes, 1):
@@ -155,6 +159,18 @@ def import_story(directory, godot):
     for line in lines:
         line["text"] = catalog[line["id"]]
     output = ROOT / "data/later_days.json"
+    if text_only:
+        previous = json.loads(output.read_text(encoding="utf-8"))
+        by_id = {line["id"]: line for group in previous.values() for event in group.values()
+                 for part in event.values() for line in part}
+        if by_id.keys() - strings.keys():
+            raise ValueError("Text sync would remove existing story IDs")
+        for line in lines:
+            old = by_id.get(line["id"])
+            if old is not None:
+                merged = dict(old, speaker=line["speaker"], text=line["text"])
+                line.clear()
+                line.update(merged)
     temp = output.with_suffix(".tmp")
     temp.write_text(json.dumps(story, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(output)
@@ -165,5 +181,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--godot", default="godot")
+    parser.add_argument("--text-only", action="store_true",
+                        help="Keep existing staging and branch metadata by story ID")
     args = parser.parse_args()
-    import_story(args.directory, args.godot)
+    import_story(args.directory, args.godot, args.text_only)
