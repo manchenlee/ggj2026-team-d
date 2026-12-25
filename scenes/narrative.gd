@@ -258,16 +258,20 @@ func _show_art(line: Dictionary, id: String) -> void:
 			_dream_art_cue = ""
 		elif DREAM_ART_CUES.has(id):
 			_dream_art_cue = id
-		_crossfade(%dream_art, DREAM_ART_CUES.get(_dream_art_cue, background))
+		_crossfade(
+			%dream_art,
+			DREAM_ART_CUES.get(_dream_art_cue, background),
+			id == "power_dream_2_negative_11"
+		)
 		%background.texture = _default_background
 	else:
 		_crossfade(%background, background if background else _default_background)
 		%dream_art.texture = null
 
 
-func _crossfade(target: TextureRect, next: Texture2D) -> void:
+func _crossfade(target: TextureRect, next: Texture2D, instant := false) -> void:
 	# Phase changes already switch behind the full-screen black curtain.
-	if not can_process():
+	if instant or not can_process():
 		_clear_previous_art()
 	elif target.texture == next:
 		return

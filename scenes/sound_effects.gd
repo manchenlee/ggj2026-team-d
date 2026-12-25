@@ -18,6 +18,7 @@ const BOWL_SOUND := preload("res://assets/audio/sfx/bowl.mp3")
 const WOOD_BREAK_SOUND := preload("res://assets/audio/sfx/wood_break.mp3")
 const CHAIR_SOUND := preload("res://assets/audio/sfx/chair.mp3")
 const GRILL_SOUND := preload("res://assets/audio/sfx/grill.mp3")
+const CRACK := preload("res://assets/audio/sfx/crack.mp3")
 const LINE_CUES := {
 	"day_one_wealth_payment": PAYMENT,
 	"wealth_reality_3_positive_02": PAYMENT,
@@ -34,7 +35,7 @@ const LINE_CUES := {
 	"lust_dream_2_negative_10": SWEEP_SOUND,
 	"lust_dream_3_negative_15": SWEEP_SOUND,
 	"wealth_dream_3_negative_05": SWEEP_SOUND,
-	"lust_dream_3_negative_07": preload("res://assets/audio/sfx/crack.mp3"),
+	"lust_dream_3_negative_07": CRACK,
 	"lust_dream_2_negative_23": preload("res://assets/audio/sfx/pour.mp3"),
 	"lust_dream_2_negative_13": CHAIR_SOUND,
 	"lust_reality_3_negative_24": CHAIR_SOUND,
@@ -50,8 +51,7 @@ const LINE_CUES := {
 	"power_dream_2_intro_02": MURMUR_SOUND,
 	"power_dream_2_intro_13": MURMUR_SOUND,
 	"power_dream_2_intro_09": preload("res://assets/audio/sfx/heal.mp3"),
-	"power_dream_3_positive_22": preload("res://assets/audio/sfx/seal.mp3"),
-	"power_dream_3_positive_26": preload("res://assets/audio/sfx/light.mp3"),
+	"power_dream_3_positive_22": CRACK,
 	"power_ending_positive_03": preload("res://assets/audio/sfx/candle.mp3"),
 	"power_ending_positive_04": preload("res://assets/audio/sfx/ritual.mp3"),
 	"day_one_lust_waiter": BOWL_SOUND,

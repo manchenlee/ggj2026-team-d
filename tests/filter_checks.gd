@@ -261,7 +261,16 @@ func _check_power(screen: Node, power: Dictionary) -> void:
 						curtain.visible and is_equal_approx(curtain.color.a, curtain.miracle_alpha),
 						id
 					)
+				"power_dream_2_negative_10":
+					_game._check(art.texture == screen.CROWD, id)
 				"power_dream_2_negative_11":
+					_game._check(
+						(
+							art.texture != screen.CROWD
+							and not screen.get_node("%previous_art").visible
+						),
+						"Thunder cuts directly to temple"
+					)
 					_game._check(art.scale.y > 1.0 and curtain.color == Color.WHITE, id)
 					await _game.create_timer(0.2).timeout
 					_game._check(not curtain.visible and tint.color == screen.temple_shadow, id)

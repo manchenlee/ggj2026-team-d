@@ -30,7 +30,7 @@ static func check_sound(id: String, check_effect: Callable) -> void:
 			check_effect.call("faucet")
 		"day_one_wealth_payment":
 			check_effect.call("payment")
-		"lust_dream_3_negative_07":
+		"lust_dream_3_negative_07", "power_dream_3_positive_22":
 			check_effect.call("crack")
 		"day_two_wake_chime":
 			check_effect.call("doorbell")
