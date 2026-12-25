@@ -8,9 +8,9 @@
 
 序章、夢境與結局的對白預設每秒顯示 20 字，可在 words 下的 typewriter 節點調整 Characters Per Second。按滑鼠左鍵或 ui_accept 可立即顯示整段，再按一次繼續。奇蹟的 message 目前為空，不會延遲繼續按鈕。
 
-入夢時先失焦，再緩緩閉眼。夢醒時快速閉眼，半睜後眨一次眼，再睜開並逐漸對焦。兩者都在完全閉眼時換景，期間攔截輸入並暫停對話打字。夢醒直接進祭壇或結局也使用同一效果。結局字幕仍由 black_fade 處理。
+入夢時畫面先淡至全黑，換景後張眼並逐漸對焦。夢醒時快速閉眼，換景後黑幕逐漸淡去，顯示背景。兩者都在全黑時換景，期間攔截輸入並暫停對話打字。夢醒直接進祭壇或結局也使用同一效果。結局字幕仍由 black_fade 處理。
 
-用 F6 執行 tests/eyelid_preview.tscn，按 Enter dream 或 Wake up 可單獨預覽。可在 scenes/eyelid_transition.tscn 根節點調整各階段秒數、模糊強度、眼瞼弧度與邊緣柔和度。重用時呼叫 play(at_closed, waking)，第一個參數是閉眼時同步換景的函式，第二個參數為 true 表示夢醒。轉場完成後節點會隱藏並發出 finished。
+用 F6 執行 tests/eyelid_preview.tscn，按 Enter dream 或 Wake up 可單獨預覽。可在 scenes/eyelid_transition.tscn 根節點調整各階段秒數、模糊強度、眼瞼弧度與邊緣柔和度。重用時呼叫 play(at_black, waking)，第一個參數是全黑時同步換景的函式，第二個參數為 true 表示夢醒。轉場完成後節點會隱藏並發出 finished。
 
 ## 流程與分工
 

@@ -7,6 +7,7 @@
 resource_local_to_scene = true
 shader = ExtResource("shader")
 shader_parameter/openness = 1.0
+shader_parameter/blackout = 0.0
 shader_parameter/defocus = 0.0
 
 [node name="eyelid_transition" type="CanvasLayer"]
