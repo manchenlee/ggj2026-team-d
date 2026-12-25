@@ -178,16 +178,17 @@ func _check_lust_dream(scene: Node, dream: Dictionary) -> void:
 				not id.contains("_intro_") and step <= (14 if result == "positive" else 10)
 			)
 			var white: bool = result == "positive"
-			_check(duel.visible == (active and not (white and step in range(3, 6))), id)
+			var solo_god := step in range(3, 6) if white else step in range(4, 7)
+			_check(duel.visible == (active and not solo_god), id)
 			if active:
-				var god_visible := not white or step != 6
+				var god_visible := step != 6 if white else step < 7
 				_check(deity.is_visible_in_tree() == god_visible, id)
 				_check(deity.is_processing() == god_visible, id)
 				if duel.visible and god_visible:
 					_check(duel.position.x < deity.position.x, id)
 				_check(duel.material.get_shader_parameter("blurred") == (result == "negative"), id)
 			match id:
-				"lust_dream_3_positive_02":
+				"lust_dream_3_positive_02", "lust_dream_3_negative_03":
 					await create_timer(duel.movement_duration + 0.1).timeout
 					_check(not duel.visible and deity.visible, "Friend falls out of frame")
 				"lust_dream_3_positive_05":
@@ -198,7 +199,13 @@ func _check_lust_dream(scene: Node, dream: Dictionary) -> void:
 				"lust_dream_3_positive_15", "lust_dream_3_positive_16", "lust_dream_3_positive_29":
 					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
 					_check(portrait.self_modulate == Color.WHITE, id)
-				"lust_dream_3_negative_11", "lust_dream_3_negative_14":
+				"lust_dream_3_negative_07", "lust_dream_3_negative_10":
+					_check(duel.position == Vector2.ZERO and not portrait.texture, id)
+					_check(duel.material.get_shader_parameter("glow") > 0.0, id)
+					if step == 10:
+						await create_timer(duel.dissolve_duration + 0.1).timeout
+						_check(duel.material.get_shader_parameter("loss") == 1.0, id)
+				"lust_dream_3_negative_11", "lust_dream_3_negative_14", "lust_dream_3_negative_15":
 					_check(deity.is_visible_in_tree() and not portrait.texture, id)
 					_check(deity.scale == Vector2.ONE and deity.position == Vector2.ZERO, id)
 
