@@ -43,10 +43,31 @@ func check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	):
 		expected = "cinema_auditorium"
 	var id: String = line.get("id", "")
-	if id.begins_with("lust_ending_negative_"):
+	if id.begins_with("day_one_bedtime_"):
+		expected = "protagonist_room"
+	elif id.begins_with("lust_ending_negative_") and id.get_slice("_", 3).to_int() < 8:
+		expected = "protagonist_room"
+	elif id.begins_with("lust_ending_negative_"):
 		expected = "ending_lust_negative"
 		_game._check(not main.get_node("narrative/%portrait").visible, "No portrait over ending CG")
-	elif id.begins_with("day_one_power_"):
+	elif (
+		id
+		in [
+			"day_one_power_gifts",
+			"day_one_power_pottery",
+			"day_one_power_business",
+			"day_one_power_priest",
+			"day_one_power_familiar",
+			"day_one_power_memory",
+			"day_one_power_closing"
+		]
+	):
+		expected = "dream_d1_power"
+	elif (
+		id.begins_with("day_one_power_")
+		or (id.begins_with("power_dream_2_positive_") and id.get_slice("_", 4).to_int() <= 3)
+		or (id.begins_with("power_dream_2_negative_") and id.get_slice("_", 4).to_int() <= 10)
+	):
 		expected = "dream_d1_power_cg"
 	elif (
 		id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() in range(22, 27)
@@ -60,7 +81,9 @@ func check_scene_art(line: Dictionary, dreaming: bool) -> void:
 	elif id.begins_with("lust_dream_3_negative_"):
 		expected = "park"
 	elif id.begins_with("lust_dream_2_negative_"):
-		expected = "dream_d2_lust_negative"
+		expected = (
+			"dream_d2_lust_negative" if id.get_slice("_", 4).to_int() >= 11 else "protagonist_room"
+		)
 	elif id.begins_with("power_dream_3_positive_") and id.get_slice("_", 4).to_int() >= 27:
 		expected = "dream_d3_power_positive"
 	elif id.begins_with("wealth_dream_3_positive_"):
@@ -146,6 +169,7 @@ func check_transitions(screen: Node) -> void:
 	for branch in [
 		story.later.lust.dream_3.positive,
 		story.later.lust.dream_3.negative,
+		story.later.lust.ending.positive,
 		story.later.lust.ending.negative,
 		story.dreams.wealth["3"].positive.dialogue,
 		story.dreams.wealth["3"].negative.dialogue,
@@ -166,7 +190,13 @@ func check_transitions(screen: Node) -> void:
 				"lust_dream_3_negative_07", "lust_ending_negative_06":
 					await _game.create_timer(0.2).timeout
 					_game._check(tint.color == screen.temple_shadow, id)
-				"lust_dream_3_positive_14", "lust_dream_3_negative_10":
+				"lust_dream_3_positive_13", "lust_dream_3_negative_10":
+					if id == "lust_dream_3_negative_10":
+						await (
+							_game
+							. create_timer(screen.get_node("%portrait/duel").dissolve_duration)
+							. timeout
+						)
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
 				"wealth_dream_3_negative_03":
@@ -181,7 +211,7 @@ func check_transitions(screen: Node) -> void:
 				"wealth_dream_3_negative_05":
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.BLACK, id)
-				"wealth_dream_3_positive_12":
+				"lust_ending_positive_18", "wealth_dream_3_positive_12":
 					await _game.create_timer(0.2).timeout
 					_game._check(curtain.visible and curtain.color == Color.WHITE, id)
 				"lust_dream_3_positive_15", "lust_dream_3_negative_11", "wealth_dream_3_positive_13":

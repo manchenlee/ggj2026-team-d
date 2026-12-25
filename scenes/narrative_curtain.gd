@@ -37,11 +37,13 @@ func show_line(id: String, shadow: Color, duration: float) -> void:
 		_power_line(id, shadow, duration)
 		return
 	match id:
+		"lust_ending_positive_18":
+			_cover(Color.WHITE, white_duration)
 		"lust_dream_3_positive_04":
 			_shake_background()
-		"lust_dream_3_positive_13", "lust_dream_3_negative_10":
+		"lust_dream_3_positive_13":
 			_cover(Color.WHITE, flash_duration)
-		"lust_dream_3_positive_15", "lust_dream_3_negative_11", "wealth_dream_3_positive_13":
+		"lust_dream_3_positive_14", "lust_dream_3_negative_11", "wealth_dream_3_positive_13":
 			_uncover(duration)
 		"lust_dream_3_negative_07", "lust_ending_negative_06":
 			_tint_background(shadow, duration)
@@ -56,6 +58,14 @@ func show_line(id: String, shadow: Color, duration: float) -> void:
 			_cover(Color.WHITE, white_duration)
 		"wealth_dream_3_negative_06", "wealth_ending_negative_01":
 			_cover(Color.BLACK, 0.0)
+
+
+func flash_after(delay: float) -> void:
+	_clear_curtain()
+	color = Color(Color.WHITE, 0.0)
+	show()
+	_fade = create_tween()
+	_fade.tween_property(self, "color:a", 1.0, flash_duration).set_delay(delay)
 
 
 func finish_wish_prompt() -> void:

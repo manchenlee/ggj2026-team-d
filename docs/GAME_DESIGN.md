@@ -73,7 +73,7 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。匯入「財慾線_DAY3夢境」時加上 `--day 3`。第三晚依上述夢境判定播放白線（神明廳）或黑線（前兩句使用 mansion.png，第 20 列起切換為「教堂.png」匯入的 church.png）。
 
-對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 黑線全段使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
+對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 夢境黑線先顯示女主房間，第 11 句起使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 
 序章的黑白幕位於翅膀筊杯、對話和選項下方。可在 narrative 場景的 curtain 節點調整開場暗度（dim_alpha）及雞翅特寫倍率（wing_zoom）。
 
@@ -89,9 +89,9 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 | 段落 | 演出 |
 | --- | --- |
-| 愛慾 D3 夢境白線 | 第 04 句「咚！」公園震動，第 13 句「喀啦。」轉白，第 15 句恢復。 |
-| 愛慾 D3 夢境黑線 | 分支第 07 句起暗紅，第 10 句轉白，第 11 句恢復暗紅公園，第 15 句羽翼包覆時轉黑至夢醒。 |
-| 愛慾黑結局 | 全段使用「愛慾4_結局.png」匯入的 ending_lust_negative.png，隱藏立繪。第 06 句暗紅，第 07 句轉黑，第 08 句恢復 CG並保留 30% 暗紅，第 18 句轉黑。 |
+| 愛慾 D3 夢境白線 | 第 04 句「咚！」公園震動，第 13 句「喀啦。」轉白，第 14 句恢復並讓魔神扭曲淡出。 |
+| 愛慾 D3 夢境黑線 | 分支第 07 句起暗紅，第 10 句竹馬碎裂後轉白，第 11 句恢復暗紅公園，第 15 句羽翼包覆時轉黑至夢醒。 |
+| 愛慾黑結局 | 開場顯示女主房間與魔神。第 06 句暗紅，第 07 句轉黑，第 08 句切入 ending_lust_negative.png 並保留 30% 暗紅，第 18 句轉黑。 |
 | 財慾 D3 夢境白線 | 第 10 句「他不是不想見我」淡至白幕，第 13 句恢復。 |
 | 財慾 D3 夢境黑線 | 第 03 句換上禮服時豪宅直接淡到教堂，不閃白，第 05 句誓約之吻轉黑，第 06 句全黑。 |
 | 財慾黑結局 | 從「漆黑之中」到結局字幕維持黑幕。 |
@@ -104,6 +104,6 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 權慾白、黑結局共用的前兩句旁白使用黑幕並隱藏立繪，第三句起顯示各分支背景。權慾黑結局從 power_ending_negative_05 時短暫震動，並在神殿背景疊上暗紅濾鏡（narrative 的 temple_shadow）。「……」（power_ending_negative_09）起切至黑幕並隱藏立繪，保留對話文字直到結局字幕。
 
-D1 三條路線全程使用 CG。權慾使用 assets/backgrounds/dream_d1_power_cg.png（原圖「權慾夢境1.png」），原有 dream_d1_power.png 保留為一般神殿背景。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
+D1 睡前回房間。D1 三條路線以 CG 開場，權慾從信徒獻禮起切回神殿。權慾 D2 現實白線第 06 句模糊背景。愛慾白結局第 18 句轉白。權慾使用 assets/backgrounds/dream_d1_power_cg.png（原圖「權慾夢境1.png」），原有 dream_d1_power.png 保留為一般神殿背景。對話與後續夢境依 scene 套用神殿、公園、主角房間（含女主房間）、餐廳（高級餐廳）與電影院。電影院預設為售票大廳，lust_reality_3_negative_20 至 _22 使用影廳。未指定圖片的場景沿用預設背景，D2 起未對應的夢境使用白幕。原圖由團隊提供，作者及授權待確認。
 
 除錯版本開啟 `config/game_config.tres` 的 `debug_enabled` 後，可在右上角按 Debug，依路線選 Day 1（請求供品對話）、Day 2 或 Day 3（選供品），也可直接播放好結局或壞結局。跳轉會清除當局進度、祭壇物件及指定結果，機率回到初始值。略過的天數從正向開始交替補入正負結果，直接看結局則使用全正向或全負向紀錄。

@@ -32,11 +32,17 @@ const PROP_REVEALS := {
 	"wealth_reality_3_intro_01": LOTTERY_TICKET,
 	"wealth_dream_3_positive_02": preload("res://assets/props/will_letter.png"),
 }
+const CROWD := preload("res://assets/backgrounds/dream_d1_power_cg.png")
+const RETURN_TO_TEMPLE := [
+	"day_one_power_gifts", "power_dream_2_positive_04", "power_dream_2_negative_11"
+]
 const DREAM_ART_CUES := {
-	"day_one_power_opening": preload("res://assets/backgrounds/dream_d1_power_cg.png"),
+	"day_one_power_opening": CROWD,
+	"power_dream_2_positive_01": CROWD,
+	"power_dream_2_negative_01": CROWD,
 	"day_one_lust_opening": preload("res://assets/backgrounds/dream_d1_lust.png"),
 	"day_one_wealth_opening": preload("res://assets/backgrounds/dream_d1_wealth.png"),
-	"lust_dream_2_negative_01": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),
+	"lust_dream_2_negative_11": preload("res://assets/backgrounds/dream_d2_lust_negative.png"),
 	"power_dream_3_positive_22": null,  # Show the white backdrop until the next cue.
 	"power_dream_3_positive_27": preload("res://assets/backgrounds/dream_d3_power_positive.png"),
 }
@@ -196,6 +202,8 @@ func _show_line() -> void:
 	%controls.record(line, _read_ids.has(id))
 	_show_art(line, id)
 	%curtain.show_line(id, temple_shadow, fade_duration)
+	if id == "lust_dream_3_negative_10":
+		%curtain.flash_after(%portrait.get_node("duel").dissolve_duration)
 	match id:
 		"power_dream_2_negative_16":
 			_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -214,14 +222,16 @@ func _show_line() -> void:
 	%portrait.visible = (
 		_dream_art_cue.is_empty() and not blackout and %background.texture != LUST_ENDING_CG
 	)
-	if %portrait.visible:
-		%portrait.show_line(line, index == 0)
+	%portrait.show_line(line if %portrait.visible else {}, index == 0 or not %portrait.visible)
 
 
 func _show_art(line: Dictionary, id: String) -> void:
 	var background := NarrativeLoader.texture(line.get("background", ""))
-	if id.begins_with("lust_ending_negative_") and line.get("scene") == "CG":
-		background = LUST_ENDING_CG
+	%memory_blur.visible = id == "power_reality_2_positive_06"
+	if id.begins_with("lust_ending_negative_"):
+		background = ROOM if id.get_slice("_", 3).to_int() < 8 else LUST_ENDING_CG
+	elif id.begins_with("day_one_bedtime_") or id.begins_with("lust_dream_2_negative_"):
+		background = ROOM
 	elif not background:
 		background = AUDITORIUM if id in AUDITORIUM_LINES else SCENE_ART.get(line.get("scene", ""))
 	if %dream_background.visible:
@@ -229,7 +239,9 @@ func _show_art(line: Dictionary, id: String) -> void:
 			background = SCENE_ART["公園"]
 		if id == "power_dream_3_negative_21":
 			background = ROOM
-		if DREAM_ART_CUES.has(id):
+		if id in RETURN_TO_TEMPLE:
+			_dream_art_cue = ""
+		elif DREAM_ART_CUES.has(id):
 			_dream_art_cue = id
 		_crossfade(%dream_art, DREAM_ART_CUES.get(_dream_art_cue, background))
 		%background.texture = _default_background

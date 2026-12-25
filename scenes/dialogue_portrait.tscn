@@ -4,6 +4,19 @@
 [ext_resource type="Script" path="res://scenes/looping_sheet.gd" id="animation"]
 [ext_resource type="Texture2D" path="res://assets/portraits/deity_sheet.png" id="sheet"]
 
+[ext_resource type="Script" path="res://scenes/portrait_duel.gd" id="duel"]
+[ext_resource type="Texture2D" path="res://assets/portraits/childhood_friend.png" id="friend"]
+[ext_resource type="Shader" path="res://scenes/portrait_duel.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="friend_effect"]
+resource_local_to_scene = true
+shader = ExtResource("effect")
+
+[sub_resource type="ShaderMaterial" id="deity_effect"]
+resource_local_to_scene = true
+shader = ExtResource("effect")
+shader_parameter/deity = true
+
 [sub_resource type="AtlasTexture" id="deity_frame"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 0, 824, 462)
@@ -26,3 +39,15 @@ texture = SubResource("deity_frame")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("animation")
+
+[node name="duel" type="TextureRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("friend")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("duel")
+material = SubResource("friend_effect")
+deity_effect = SubResource("deity_effect")

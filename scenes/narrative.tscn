@@ -41,6 +41,17 @@ content_margin_left = 48.0
 content_margin_top = 14.0
 content_margin_right = 48.0
 
+[sub_resource type="Shader" id="blur_shader"]
+code = "shader_type canvas_item;
+uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+uniform float blur_level : hint_range(0.0, 5.0) = 3.0;
+void fragment() {
+	COLOR = textureLod(screen_tex, SCREEN_UV, blur_level);
+}"
+
+[sub_resource type="ShaderMaterial" id="blur_material"]
+shader = SubResource("blur_shader")
+
 [node name="narrative" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,6 +97,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
+
+[node name="memory_blur" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("blur_material")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="ending_filter" type="ColorRect" parent="."]
 unique_name_in_owner = true

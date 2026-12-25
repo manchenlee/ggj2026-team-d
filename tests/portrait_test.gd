@@ -69,7 +69,7 @@ func _run() -> void:
 	portrait.show_line(by_id.lust_dream_2_positive_19, false)
 	_check(deity.visible and frame.region.position.x > 0, "Animation continues during reply")
 	portrait.show_line(by_id.lust_dream_2_positive_20, false)
-	_check(not deity.visible and not portrait.texture, "Narration clears portrait")
+	_check(deity.visible and not portrait.texture, "Narration keeps staged deity")
 	portrait.show_line({"speaker": "青梅竹馬"}, false)
 	portrait.show_line({"speaker": "我"}, false)
 	_check(portrait.texture != null and not deity.visible, "Friend stays during reply")
@@ -77,7 +77,7 @@ func _run() -> void:
 	_check(not portrait.texture and not deity.visible, "Other speaker clears portrait")
 	portrait.show_line({"speaker": "邪神"}, false)
 	_check(deity.visible, "Deity alias")
-	scene.play([by_id.lust_dream_2_positive_19], GameManager.Phase.DREAM)
+	scene.play([by_id.lust_dream_2_positive_22], GameManager.Phase.DREAM)
 	_check(not deity.visible and not portrait.texture, "New dialogue resets portrait")
 	portrait.show_line({"speaker": "？？？", "id": "prologue_intro_voice"}, false)
 	_check(not deity.visible and not portrait.texture, "Prologue voice stays hidden")
@@ -89,6 +89,7 @@ func _run() -> void:
 			scene.play([line], GameManager.Phase.DREAM)
 			_check(portrait.texture == portrait.FRIEND, "Priest narration")
 	_check_dreams(scene, story)
+	_check_staging(scene, story)
 	quit(int(failures > 0))
 
 
@@ -108,6 +109,8 @@ func _check_deity_layout(scene: Control, story: NarrativeLoader) -> void:
 			scene.index = i
 			scene._show_line()
 			if lines[i].speaker not in ["彩券行老闆", "黑天額魔神", "邪神"]:
+				continue
+			if scene.get_node("%portrait/duel").visible:
 				continue
 			found = true
 			_check(deity.is_visible_in_tree() and deity.is_processing(), lines[i].id)
@@ -130,15 +133,18 @@ func _check_dreams(scene: Node, story: NarrativeLoader) -> void:
 		for i in scene.lines.size():
 			scene.index = i
 			scene._show_line()
-			_check(not portrait.visible, scene.lines[i].id)
+			var temple: bool = route == "power" and i >= 19
+			_check(portrait.visible == temple, scene.lines[i].id)
+			if temple and i in range(22, 25):
+				_check(portrait.texture == portrait.FRIEND, "Priest stays through reply")
 	var branch: Array = story.later.lust.dream_2.negative
 	scene.play(branch, GameManager.Phase.DREAM)
-	_check(not portrait.visible, "CG hides portraits")
 	for i in branch.size():
-		if branch[i].speaker == "黑天額魔神":
-			scene.index = i
-			scene._show_line()
-			_check(not portrait.visible, "CG takes priority over deity")
+		scene.index = i
+		scene._show_line()
+		var step: int = branch[i].id.get_slice("_", 4).to_int()
+		_check(portrait.visible == (step < 11), branch[i].id)
+		_check(deity.is_visible_in_tree() == (step in range(5, 10)), branch[i].id)
 	for result in ["positive", "negative"]:
 		for line in story.dreams.wealth["2"][result].dialogue:
 			if line.speaker != "彩券行老闆":
@@ -158,18 +164,49 @@ func _check_lust_dream(scene: Node, dream: Dictionary) -> void:
 			scene.index = i
 			scene._show_line()
 			var id: String = scene.lines[i].id
+			var duel := portrait.get_node("duel") as TextureRect
+			var step := id.get_slice("_", 4).to_int()
+			var active := (
+				not id.contains("_intro_") and step <= (14 if result == "positive" else 10)
+			)
+			_check(duel.visible == active, id)
+			if active:
+				_check(deity.is_visible_in_tree() and deity.is_processing(), id)
+				_check(duel.position.x < deity.position.x, id)
+				_check(duel.material.get_shader_parameter("blurred") == (result == "negative"), id)
 			match id:
-				"lust_dream_3_positive_01", "lust_dream_3_positive_16", "lust_dream_3_positive_29":
+				"lust_dream_3_positive_15", "lust_dream_3_positive_16", "lust_dream_3_positive_29":
 					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
 					_check(portrait.self_modulate == Color.WHITE, id)
-				"lust_dream_3_negative_01", "lust_dream_3_negative_09":
-					_check(portrait.texture == portrait.FRIEND and not deity.visible, id)
-					_check(portrait.self_modulate == Color.BLACK, id)
-				"lust_dream_3_positive_09", "lust_dream_3_negative_11", "lust_dream_3_negative_14":
-					_check(deity.is_visible_in_tree() and deity.is_processing(), id)
-					_check(not portrait.texture, id)
-				"lust_dream_3_positive_12", "lust_dream_3_negative_10":
-					_check(not portrait.texture and not deity.visible, id)
+				"lust_dream_3_negative_11", "lust_dream_3_negative_14":
+					_check(deity.is_visible_in_tree() and not portrait.texture, id)
+					_check(deity.scale == Vector2.ONE and deity.position == Vector2.ZERO, id)
+
+
+func _check_staging(scene: Node, story: NarrativeLoader) -> void:
+	var portrait := scene.get_node("%portrait") as TextureRect
+	for line in story.later.lust.reality_3.negative:
+		scene.play([line], GameManager.Phase.REALITY)
+		var step: int = line.id.get_slice("_", 4).to_int()
+		var shown := step in range(5, 14) or step in range(18, 20) or step in range(25, 33)
+		_check(portrait.get_node("deity").visible == shown, line.id)
+	for line in story.later.power.reality_2.positive:
+		scene.play([line], GameManager.Phase.REALITY)
+		_check(
+			scene.get_node("%memory_blur").visible == (line.id == "power_reality_2_positive_06"),
+			line.id
+		)
+	for line in story.later.lust.ending.positive:
+		scene.play([line], GameManager.Phase.ENDING)
+		if line.id in ["lust_ending_positive_08", "lust_ending_positive_09"]:
+			_check(portrait.texture == portrait.FRIEND and portrait.self_modulate.a == 0.5, line.id)
+		else:
+			_check(portrait.self_modulate.a == 1.0, line.id)
+	for line in story.later.lust.ending.negative:
+		scene.play([line], GameManager.Phase.ENDING)
+		var step: int = line.id.get_slice("_", 3).to_int()
+		_check(portrait.get_node("deity").is_visible_in_tree() == (step <= 6), line.id)
+		_check(portrait.visible == (step < 8), line.id)
 
 
 func _check_prop_reveals(scene: Node, story: NarrativeLoader) -> void:
