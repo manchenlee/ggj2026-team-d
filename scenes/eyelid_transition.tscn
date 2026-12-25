@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/eyelid_transition.gd" id="script"]
+[ext_resource type="Shader" path="res://scenes/eyelid.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="eyelids"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/openness = 1.0
+shader_parameter/defocus = 0.0
+
+[node name="eyelid_transition" type="CanvasLayer"]
+layer = 100
+visible = false
+script = ExtResource("script")
+
+[node name="screen_copy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="overlay" type="ColorRect" parent="."]
+material = SubResource("eyelids")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

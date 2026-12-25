@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c6mtrojbu25x0" path="res://scenes/altar.tscn" id="altar"]
 [ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="credits"]
 [ext_resource type="PackedScene" path="res://scenes/black_fade.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/eyelid_transition.tscn" id="eyelids"]
 [ext_resource type="PackedScene" path="res://scenes/narrative.tscn" id="narrative"]
 [ext_resource type="Script" uid="uid://cc2bkerdoml8s" path="res://scenes/sound_effects.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/title.tscn" id="title"]
@@ -65,3 +66,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="black_fade" parent="." unique_id=1027743897 instance=ExtResource("fade")]
+
+[node name="eyelid_transition" parent="." instance=ExtResource("eyelids")]

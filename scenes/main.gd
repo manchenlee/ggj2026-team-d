@@ -108,10 +108,10 @@ func _on_game_changed() -> void:
 		or (game.phase == PHASE.MIRACLE and game.day > 2)
 		or (game.phase == PHASE.ENDING and $narrative.source == PHASE.DREAM and $narrative.visible)
 	):
-		# Keep the first line of dialogue paused until the curtain clears.
+		# Keep the first line paused until the eyes refocus.
 		$narrative.process_mode = Node.PROCESS_MODE_DISABLED
-		$black_fade.play(_render)
-		await $black_fade.finished
+		$eyelid_transition.play(_render, game.phase != PHASE.DREAM)
+		await $eyelid_transition.finished
 		$narrative.process_mode = Node.PROCESS_MODE_INHERIT
 	else:
 		_render()

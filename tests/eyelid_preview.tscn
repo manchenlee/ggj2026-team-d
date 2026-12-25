@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/eyelid_transition.tscn" id="eyes"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/warehouse.png" id="awake"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/lottery_shop.png" id="dream"]
+[ext_resource type="Script" path="res://tests/eyelid_preview.gd" id="script"]
+
+[node name="eyelid_preview" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("awake")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("script")
+dream = ExtResource("dream")
+
+[node name="controls" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -112.0
+offset_bottom = -40.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="enter" type="Button" parent="controls"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "  Enter dream  "
+
+[node name="wake" type="Button" parent="controls"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "  Wake up  "
+
+[node name="eyelid_transition" parent="." instance=ExtResource("eyes")]

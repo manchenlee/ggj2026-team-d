@@ -8,7 +8,9 @@
 
 序章、夢境與結局的對白預設每秒顯示 20 字，可在 words 下的 typewriter 節點調整 Characters Per Second。按滑鼠左鍵或 ui_accept 可立即顯示整段，再按一次繼續。奇蹟的 message 目前為空，不會延遲繼續按鈕。
 
-進入夢境與夢醒回祭壇時，畫面會先轉黑，全黑後換景，再顯示新畫面。轉場期間暫停對話輸入與打字。可在主場景的 black_fade 節點調整 Fade Duration，預設每段 0.6 秒，合計 1.2 秒。其他畫面也可重用 scenes/black_fade.tscn，呼叫 play 時傳入全黑時要執行的同步函式。
+入夢時先失焦，再緩緩閉眼。夢醒時快速閉眼，半睜後眨一次眼，再睜開並逐漸對焦。兩者都在完全閉眼時換景，期間攔截輸入並暫停對話打字。夢醒直接進祭壇或結局也使用同一效果。結局字幕仍由 black_fade 處理。
+
+用 F6 執行 tests/eyelid_preview.tscn，按 Enter dream 或 Wake up 可單獨預覽。可在 scenes/eyelid_transition.tscn 根節點調整各階段秒數、模糊強度、眼瞼弧度與邊緣柔和度。重用時呼叫 play(at_closed, waking)，第一個參數是閉眼時同步換景的函式，第二個參數為 true 表示夢醒。轉場完成後節點會隱藏並發出 finished。
 
 ## 流程與分工
 
@@ -73,7 +75,7 @@ python3 -m http.server 8096 --bind 127.0.0.1 --directory /tmp/ggj_web
 
 財慾 DAY2 夢境的白線與黑線從第二句睜眼起使用彩券行（lottery_shop.png）。將「財慾線_DAY2夢境」分頁匯出為同名 CSV 後，執行 `python3 tools/import_wealth_dream.py <CSV所在目錄> --godot <Godot執行檔>`，只更新 data/dreams.json 的財慾第二天夢境。匯入「財慾線_DAY3夢境」時加上 `--day 3`。第三晚依上述夢境判定播放白線（神明廳）或黑線（前兩句使用 mansion.png，第 20 列起切換為「教堂.png」匯入的 church.png）。
 
-對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境沿用黑幕。愛慾 D2 夢境黑線先顯示女主房間，第 11 句起使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
+對話中更換背景或 CG 時，舊圖與新圖交叉淡化，沿用 narrative 的 fade_duration（預設 0.6 秒）。同圖不重播，進出夢境使用閉眼轉場。愛慾 D2 夢境黑線先顯示女主房間，第 11 句起使用 dream_d2_lust_negative.png。權慾 D3 白線在 power_dream_3_positive_22 淡至白幕並隱藏立繪，維持至切入 CG。從「喂……」（power_dream_3_positive_27）起至夢境結束使用 dream_d3_power_positive.png。
 
 序章的黑白幕位於翅膀筊杯、對話和選項下方。可在 narrative 場景的 curtain 節點調整開場暗度（dim_alpha）及雞翅特寫倍率（wing_zoom）。
 

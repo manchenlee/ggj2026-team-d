@@ -1,5 +1,6 @@
 extends SceneTree
 
+const EYELIDS := preload("res://tests/eyelid_checks.gd")
 const COMMON := preload("res://tests/common_checks.gd")
 const TOUCH := preload("res://tests/touch_input.gd")
 const MAIN_SCENE := preload("res://scenes/main.tscn")
@@ -263,6 +264,7 @@ func _run() -> void:
 	main.settings = main.settings.duplicate()
 	main.settings.debug_enabled = true
 	main.get_node("black_fade").fade_duration = 0.05
+	EYELIDS.speed_up(main)
 	root.add_child(main)
 	var start: Button = main.get_node("title").get_node("%start")
 	var regular := preload("res://assets/fonts/gen_wan_min_2_tw/gen_wan_min_2_tw_regular.otf")
@@ -583,30 +585,6 @@ func _test_carryover() -> void:
 		_check(absf(positives / 10000.0 - expected) < 0.02, "Carryover " + first)
 
 
-func _check_fade(destination: GameManager.Phase) -> void:
-	var fade := main.get_node("black_fade")
-	var curtain: ColorRect = fade.get_node("curtain")
-	_check(game.phase == destination and fade.visible, "Dream transition starts")
-	if not fade.visible:
-		return
-	_check(curtain.get_global_rect() == main.get_global_rect(), "Full screen curtain")
-	_click(Vector2(50, 50))
-	# The tween can round to opaque one frame before its completion callback.
-	var altar := main.get_node("altar") as Control
-	var show_altar := destination == PHASE.MIRACLE
-	while fade.visible and (curtain.color.a < 1.0 or altar.visible != show_altar):
-		await process_frame
-	_check(curtain.color == Color.BLACK, "Fully black at scene change")
-	_check(altar.visible == show_altar, "Switch at black")
-	_click(Vector2(50, 50))
-	if fade.visible:
-		await fade.finished
-	_check(not fade.visible and curtain.color.a == 0.0, "Curtain cleared")
-	_check(game.phase == destination, "Transition consumes clicks")
-	if destination in [PHASE.DREAM, PHASE.WAKE]:
-		_check(main.get_node("narrative").index == 0, "First dialogue line preserved")
-
-
 func _play(route: String, good: bool) -> void:
 	var bar: Control = main.get_node("altar").get_node("%probability_bar")
 	var locked := 50
@@ -867,7 +845,7 @@ func _play(route: String, good: bool) -> void:
 			var common: Dictionary = story.later.common[str(day)]
 			_read(common[game.offering + "_after"])
 			_read(common.bedtime if day == 2 else common[result])
-		await _check_fade(PHASE.DREAM)
+		await EYELIDS.run(self, PHASE.DREAM)
 		var bgm: AudioStreamPlayer = main.music_player
 		_check(bgm.bus == &"BGM" and AudioServer.get_bus_index(&"SFX") > 0, "Audio buses")
 		var tracks := {
@@ -881,10 +859,10 @@ func _play(route: String, good: bool) -> void:
 		else:
 			_read(story.dreams[route][str(day)][result].dialogue)
 		if day == game.config.total_days:
-			await _check_fade(PHASE.ENDING)
+			await EYELIDS.run(self, PHASE.ENDING)
 			break
 		if day <= 2:
-			await _check_fade(PHASE.WAKE)
+			await EYELIDS.run(self, PHASE.WAKE)
 			_check(background.is_visible_in_tree(), "Morning uses dialogue background")
 			if day == 1:
 				_check(story.day_two_wake.dialogue.size() == 24, "Complete morning dialogue")
@@ -900,7 +878,7 @@ func _play(route: String, good: bool) -> void:
 			_read(_expected_branch(story.later[route]["reality_" + str(day + 1)], result))
 			continue
 		else:
-			await _check_fade(PHASE.MIRACLE)
+			await EYELIDS.run(self, PHASE.MIRACLE)
 		_check(game.phase == PHASE.MIRACLE, "Fallback miracle")
 		_check(not hand.is_visible_in_tree(), "No hands during miracle")
 		_check(not bar.is_visible_in_tree(), "Bar hidden during miracle")
