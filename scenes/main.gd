@@ -48,6 +48,7 @@ func _ready() -> void:
 	game = GameManager.new(settings.duplicate())
 	game.changed.connect(_on_game_changed)
 	$title.start_requested.connect(game.start)
+	$credits.bind_start($title.get_node("%start"))
 	for action in GameManager.ACTIONS:
 		var button: Button = $narrative.get_node("%" + action)
 		button.text = story.prologue.choices[action]
@@ -112,6 +113,7 @@ func _on_game_changed() -> void:
 func _render() -> void:
 	_update_music()
 	$title.visible = game.phase == PHASE.TITLE
+	$credits.visible = $title.visible
 	var choosing_route := game.phase == PHASE.ROUTE_SELECTION
 	$narrative.visible = (
 		game.phase

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/credits.gd" id="credits"]
+[ext_resource type="Script" path="res://scenes/credits_button.gd" id="button"]
+
+[node name="credits" type="Control"]
+mouse_filter = 2
+script = ExtResource("credits")
+
+[node name="open" type="Button" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -36.0
+offset_right = -48.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("button")
+
+[node name="page" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.129412, 0.109804, 0.121569, 1)
+
+[node name="back" type="Button" parent="page"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -36.0
+offset_right = -48.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("button")

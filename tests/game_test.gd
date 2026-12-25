@@ -299,6 +299,7 @@ func _run() -> void:
 	_check(art.scale.x > 1.0 and art.pivot_offset == art.size / 2, "Centered title rebound")
 	await create_timer(entrance * 0.5).timeout
 	_check(art.scale == Vector2.ONE, "Title settles at full size")
+	await preload("res://tests/credits_checks.gd").run(self, start, art)
 	start.button_down.emit()
 	_check(art.scale.x < 1.0 and art.modulate.r < 1.0, "Title press feedback")
 	start.button_up.emit()
