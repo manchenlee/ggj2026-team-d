@@ -1,5 +1,7 @@
 extends Control
 
+signal manual_advance
+signal history_closed
 signal line_shown(id: String)
 signal completed(source: GameManager.Phase)
 
@@ -100,6 +102,7 @@ func _ready() -> void:
 	%controls.setup(%typewriter)
 	%controls.advance_requested.connect(_advance)
 	%actions.visibility_changed.connect(_update_controls)
+	%close_history.pressed.connect(history_closed.emit)
 	%history.visibility_changed.connect(_update_controls)
 
 
@@ -142,6 +145,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if %history.visible:
 		if event.is_action_pressed("ui_cancel"):
+			history_closed.emit()
 			%history.hide()
 			get_viewport().set_input_as_handled()
 		return
@@ -155,6 +159,14 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	%controls.stop()
+	if (
+		index + 1 < lines.size()
+		and not (
+			source == GameManager.Phase.ENDING
+			and lines[index].get("id", "").begins_with("power_ending_negative_")
+		)
+	):
+		manual_advance.emit()
 	_advance()
 
 

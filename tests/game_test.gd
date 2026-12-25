@@ -84,7 +84,7 @@ func _test_music_fade() -> void:
 
 
 func _check_effect(effect: String) -> void:
-	var player: AudioStreamPlayer = main.get_node("sfx")
+	var player: AudioStreamPlayer = main.get_node("sfx/ui" if effect == "confirm" else "sfx")
 	_check(player.playing and player.bus == &"SFX", "Play effect " + effect)
 	var file := player.stream.resource_path.get_file() if player.stream else ""
 	_check(file == effect + ".mp3", effect)

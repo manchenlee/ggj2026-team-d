@@ -113,6 +113,7 @@ func check_line(id: String) -> void:
 		# Leave an effect playing to exercise the cut on the next line.
 		_game.main.get_node("sfx").on_offered("good")
 	elif step >= 9:
+		_game._check(not _game.main.get_node("sfx/ui").playing, "Silent UI: " + id)
 		for player in _game.main.get_children():
 			if player is AudioStreamPlayer and player.bus in [&"BGM", &"SFX"]:
 				_game._check(not player.playing, "Silent blackout: " + id + " " + player.name)

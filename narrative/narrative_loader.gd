@@ -141,6 +141,12 @@ func _valid_routes() -> bool:
 				var key := "%s/%s/%s" % [route, day, result]
 				if not _dialogue(_branch(dreams, route, str(day), result)):
 					return _invalid("dreams/" + key)
+				# Both outcomes share the introduction in the wealth dream snapshot.
+				if route == "wealth" and day in [2, 3]:
+					for line in dreams[route][str(day)][result].dialogue:
+						if not _text(line, "id"):
+							return _invalid("dreams/" + key)
+						ids[line.id] = true
 				if not _objects(_branch(miracles, route, str(day), result)):
 					return _invalid("miracles/" + key)
 	return true

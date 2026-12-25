@@ -52,16 +52,23 @@ func _ready() -> void:
 	for action in GameManager.ACTIONS:
 		var button: Button = $narrative.get_node("%" + action)
 		button.text = story.prologue.choices[action]
+		button.pressed.connect($sfx.play_ui)
 		button.pressed.connect(game.choose_action.bind(action))
 	for route in GameManager.ROUTES:
 		var button: Button = $narrative.get_node("%" + route)
 		button.text = story.prologue.routes[route]
+		button.pressed.connect($sfx.play_ui)
 		button.pressed.connect(game.choose_route.bind(route))
 	$narrative.line_shown.connect(_on_line_shown)
 	$narrative.line_shown.connect($sfx.on_line_shown)
 	$narrative.completed.connect(_on_dialogue_completed)
 	$altar.offered.connect(game.offer)
 	$altar.offered.connect($sfx.on_offered)
+	$narrative.manual_advance.connect($sfx.play_ui.bind($sfx.ADVANCE))
+	$narrative.history_closed.connect($sfx.play_ui.bind($sfx.CANCEL))
+	$credits.closed.connect($sfx.play_ui.bind($sfx.CANCEL))
+	$title.start_requested.connect($sfx.play_ui)
+	$altar.dream_requested.connect($sfx.play_ui)
 	$altar.rolled.connect(game.roll)
 	$altar.dream_requested.connect(game.enter_dream)
 	$altar.miracle_finished.connect(game.finish_miracle)
@@ -195,7 +202,7 @@ func _update_music() -> void:
 
 func _on_line_shown(id: String) -> void:
 	if id == "power_ending_negative_09":
-		$sfx.stop()
+		$sfx.silence()
 		music_player = null
 		# Rapid advances can leave both sides of a crossfade playing.
 		for player in _music_fades.keys():

@@ -47,3 +47,29 @@
 | 劇情音效/6.雷劈 | `雷魔法4.mp3` | thunder.mp3 |
 
 權慾 DAY2 早上「突然，祭壇上的 xphone 響了。」（`power_reality_2_intro_01`）播放一次 `phone_ring.mp3`。原檔為團隊提供的 `40183959_telephone-ring-single-02.mp3`，作者與授權待確認。
+
+## 2026-12-25 ????
+
+???? drive-download-20261225T073541Z-1-001.zip???? UI ???????????????????????????????????????? FFmpeg ??????
+
+- light.mp3 ? 劇情音效/18.封印與儀式/ステータス上昇魔法2.mp3
+- pour.mp3 ? 劇情音效/22.倒酒、拉椅與餐具（含愛慾黑結局）/グラスに水を注ぐ.mp3
+- advance.mp3 ? UI音效/1.對話下一句/決定ボタンを押す42.mp3
+- cancel.mp3 ? UI音效/5.返回與關閉選單/キャンセル9.mp3
+- seal.mp3 ? 劇情音效/18.封印與儀式/HP吸収魔法1.mp3
+- chair.mp3 ? 劇情音效/22.倒酒、拉椅與餐具（含愛慾黑結局）/椅子に座る3.mp3
+- bells.mp3 ? 劇情音效/25.教堂鐘聲/教会の鐘2.mp3????
+- crack.mp3 ? 劇情音效/13.靈魂碎開/ガラスにヒビが入る.mp3
+- fire.mp3 ? 劇情音效/26.蠟燭燃燒/39138433_fire-crackling-01.mp3????
+- murmur.mp3 ? 劇情音效/5.群眾歡呼/スタジアムのざわめき.mp3????
+- steps.mp3 ? 劇情音效/9.樓梯腳步/アスファルトの上を歩く1.mp3????
+- page.mp3 ? 劇情音效/24.掛號信拆封與遺囑翻頁/magazine1.mp3
+- heal.mp3 ? 劇情音效/18.封印與儀式/回復魔法2.mp3
+- static.mp3 ? 劇情音效/16.夢境突然消音與短電視雜訊/38902349_antique-tube-radio-being-tuned-01.mp3????
+- faucet.mp3 ? 劇情音效/19.水龍頭與潑水/洗面所の水道.mp3????
+- envelope.mp3 ? 劇情音效/24.掛號信拆封與遺囑翻頁/tearing_papers1.mp3
+- sweep.mp3 ? 劇情音效/12.翅膀拍擊與黑羽掃掠/衣擦れ2.mp3
+- candle.mp3 ? 劇情音效/26.蠟燭燃燒/candle fire.mp3????
+- ritual.mp3 ? 劇情音效/18.封印與儀式/魔法陣を展開.mp3
+- bowl.mp3 ? 劇情音效/7.供品放下/茶碗を置く.mp3
+- grill.mp3 ? 劇情音效/8.火與煎烤/pan_fry_bacon.mp3????

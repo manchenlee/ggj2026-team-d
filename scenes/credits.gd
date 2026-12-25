@@ -1,5 +1,7 @@
 extends Control
 
+signal closed
+
 const COPY := preload("res://config/credits.gd")
 const GOLD := Color("c9ad79")
 const IVORY := Color("e6ddcf")
@@ -49,6 +51,7 @@ func _show_page(opening: bool) -> void:
 	_fade = create_tween()
 	_fade.tween_property(_page, "modulate:a", 1.0 if opening else 0.0, fade_duration)
 	if not opening:
+		closed.emit()
 		_fade.tween_callback(_close)
 
 
