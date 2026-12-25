@@ -1,28 +1,29 @@
 extends Button
 
 const GOLD := Color("c9ad79")
-const IVORY := Color("e6ddcf")
+const IVORY := Color("f2e5c8")
+const HOVER_GOLD := Color("ffda80")
+const SERIF := preload("res://assets/fonts/gen_wan_min_2_tw/gen_wan_min_2_tw_semi_bold.otf")
 
 @export var duration := 0.15
 @export var press_scale := 0.96
 
 var _motion: Tween
-var _line := ColorRect.new()
+var _highlight := 0.0
 
 
 func _ready() -> void:
 	var empty := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
 		add_theme_stylebox_override(state, empty)
-	add_theme_font_size_override("font_size", 32)
-	add_theme_constant_override("outline_size", 3)
+	var bold := FontVariation.new()
+	bold.base_font = SERIF
+	bold.variation_embolden = 0.35
+	add_theme_font_override("font", bold)
+	add_theme_font_size_override("font_size", 40)
+	add_theme_constant_override("outline_size", 4)
 	add_theme_color_override("font_outline_color", Color("211c1f"))
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	_line.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(_line)
-	_line.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_line.offset_top = -3
-	_line.offset_bottom = -2
 	_tint(0.0)
 	for event in [
 		mouse_entered,
@@ -44,11 +45,12 @@ func _animate() -> void:
 	var factor := press_scale if button_pressed else 1.0
 	_motion = create_tween().set_parallel()
 	_motion.tween_property(self, "scale", Vector2.ONE * factor, duration)
-	_motion.tween_method(_tint, _line.color.a, 1.0 if active else 0.0, duration)
+	_motion.tween_method(_tint, _highlight, 1.0 if active else 0.0, duration)
 
 
 func _tint(amount: float) -> void:
-	_line.color = Color(GOLD, amount)
+	_highlight = amount
+	queue_redraw()
 	for state in [
 		"font_color",
 		"font_hover_color",
@@ -56,4 +58,23 @@ func _tint(amount: float) -> void:
 		"font_pressed_color",
 		"font_hover_pressed_color"
 	]:
-		add_theme_color_override(state, IVORY.lerp(GOLD, amount))
+		add_theme_color_override(state, IVORY.lerp(HOVER_GOLD, amount))
+
+
+func _draw() -> void:
+	var extension := 10.0 * _highlight
+	var left := Vector2(-extension, size.y + 8)
+	var right := Vector2(size.x + extension, left.y)
+	draw_line(left, right, GOLD, 2.0)
+	for tip: Vector2 in [left, right]:
+		draw_colored_polygon(
+			PackedVector2Array(
+				[
+					tip + Vector2.UP * 5,
+					tip + Vector2.RIGHT * 5,
+					tip + Vector2.DOWN * 5,
+					tip + Vector2.LEFT * 5
+				]
+			),
+			GOLD
+		)

@@ -15,6 +15,8 @@ static func run(test: SceneTree, start: Button, art: TextureRect) -> void:
 		TOUCH.tap(test.root, button.get_global_rect().get_center())
 		await test.create_timer(credits.fade_duration + 0.05).timeout
 		test._check(back.is_visible_in_tree() and start.disabled, "Credits cover title")
+		test._check(back.text == "Back", "English return label")
+		test._check(back.get_global_rect().end == main.size - Vector2(72, 60), "Back margins")
 		if escape:
 			var key := InputEventKey.new()
 			key.keycode = KEY_ESCAPE

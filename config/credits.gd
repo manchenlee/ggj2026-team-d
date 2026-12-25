@@ -1,7 +1,7 @@
 extends RefCounted
 
 const OPEN := "Credits"
-const BACK := "返回標題 / Back"
+const BACK := "Back"
 const TITLE := "製作團隊"
 const SUBTITLE := "CREDITS"
 const MEMBERS := "組成人員"
